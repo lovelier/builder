@@ -1,0 +1,48 @@
+.phone {
+  position: relative;
+  --app-color-accent: #2f6783;
+  box-shadow: 0 0 0 5px #151515, 0 0 0 6px var(--app-color-accent),
+    0 -7.5px 1.5px rgba(255, 255, 255, 0.4),
+    7.5px 0 1.5px rgba(255, 255, 255, 0.25),
+    -7.5px 0 1.5px rgba(255, 255, 255, 0.4),
+    0 7.5px 1.5px rgba(255, 255, 255, 0.25), 0 0 0 9px var(--app-color-accent),
+    6px 8px 16px rgba(0, 0, 0, 0.25), 20px 32px 72px rgba(0, 0, 0, 0.2);
+  /* left: 0px;
+      top: 0px; */
+  /* width: 293px;
+      height: 452px; */
+  border-radius: 55px;
+  /* scale: 0.5; */
+  /* transform: scale(0.5); */
+}
+
+.phone-inner {
+  clip-path: inset(0px round 55px);
+  border-radius: 55px;
+  overflow: clip;
+  /* position: absolute; */
+  inset: 0px;
+  /* aspect-ratio: 9/19; */
+  /* width: 297px; */
+  width: 393px;
+  height: 852px;
+}
+.phone-statusbar {
+  background-color: transparent;
+  width: 100%;
+  z-index: 45;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  height: 54px;
+  font-family: Roboto;
+}
+
+.phone::after {
+  content: "";
+  position: absolute;
+  inset: 0px;
+  border-radius: 55px;
+  box-shadow: black 0px 0px 0px 1px, black 0px 0px 0px 1px inset;
+  pointer-events: none;
+}

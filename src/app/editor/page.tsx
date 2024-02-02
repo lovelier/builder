@@ -26,7 +26,7 @@ export default function EditorPage() {
                   }}
                   className="flex relative"
                 >
-                  <div className="w-full h-full flex justify-center items-center flex-row box-border">
+                  <div className="w-full h-full flex justify-center items-center flex-row p-10">
                     <Screen />
                   </div>
                 </div>
