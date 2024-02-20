@@ -1,10 +1,11 @@
 import Phone from "./phone";
+import Scaffold from "@/widgets/scaffold";
 
 export default function Screen() {
   return (
-    <div className="flex justify-center items-center">
+    <div className="flex flex-col justify-center items-center">
       <Phone>
-        <div>1111</div>
+        <Scaffold />
       </Phone>
     </div>
   );

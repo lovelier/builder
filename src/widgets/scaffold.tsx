@@ -4,9 +4,9 @@ import BottomBar from "./bottombar";
 export default function Scaffold() {
   return (
     <>
-      <div className="flex flex-row w-full h-full bg-red-300 overflow-hidden">
+      <div className="flex flex-col w-full h-full overflow-hidden">
         <AppBar />
-        <div className=""></div>
+        <div className="flex-1"></div>
         <BottomBar />
       </div>
     </>

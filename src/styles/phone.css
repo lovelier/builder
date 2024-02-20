@@ -36,6 +36,25 @@
   top: 0px;
   height: 54px;
   font-family: Roboto;
+
+  & svg {
+    fill: black;
+  }
+}
+
+.phone-bottombar {
+  background-color: transparent;
+  z-index: 40;
+  left: 0px;
+  bottom: 0px;
+  right: 0px;
+  height: 34px;
+  overflow: hidden;
+  position: absolute;
+
+  & svg {
+    fill: black;
+  }
 }
 
 .phone::after {

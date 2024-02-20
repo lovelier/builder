@@ -12,7 +12,7 @@ export default function EditorPage() {
         </div>
         <div className="flex flex-col flex-grow relative">
           <main className="flex flex-1 w-full flex-col relative">
-            <div className="w-full h-full overflow-scroll touch-pan-x touch-pan-y relative border">
+            <div className="w-full h-full overflow-auto touch-pan-x touch-pan-y relative border">
               <div
                 style={{
                   gridTemplateAreas: `"corner-block horizontal-rulers"
