@@ -18,7 +18,7 @@ export default function EditorPage() {
                   gridTemplateAreas: `"corner-block horizontal-rulers"
                   "vertical-rulers canvas"`,
                 }}
-                className="grid grid-cols-[25px_1fr] grid-rows-[25px_1fr] min-w-full min-h-full absolute pointer-events-none"
+                className="grid grid-cols-[25px_1fr] grid-rows-[25px_1fr] min-w-full min-h-full absolute"
               >
                 <div
                   style={{
