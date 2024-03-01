@@ -2,7 +2,7 @@
 
 import Screen from "@/components/screen";
 
-export default function EditorPage() {
+export default function AppEditor() {
   return (
     <div className="select-none flex flex-col flex-nowrap h-full relative">
       <header></header>
@@ -16,7 +16,7 @@ export default function EditorPage() {
               <div
                 style={{
                   gridTemplateAreas: `"corner-block horizontal-rulers"
-                  "vertical-rulers canvas"`,
+                "vertical-rulers canvas"`,
                 }}
                 className="grid grid-cols-[25px_1fr] grid-rows-[25px_1fr] min-w-full min-h-full absolute"
               >
