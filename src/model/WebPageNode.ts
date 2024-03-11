@@ -1,7 +1,9 @@
 interface WebPageNode {
   id: string;
-  parentId: string | undefined;
+  __class?: string;
+  parentid: string | undefined;
   name: string | undefined;
   baseVariantId: string | undefined;
+  pagePath?: string;
   children: FrameNode[];
 }

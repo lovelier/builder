@@ -1,150 +1,226 @@
 interface BoxShadow {
-  id: string;
-  type: "box" | "realistic";
-  inset: boolean; // "outside" | "inside";
-  color: string;
-  x: number;
-  y: number;
-  blur: number;
-  spread: number;
-  diffusion: number;
-  focus: number;
+  __class?: string;
+  id?: string;
+  type?: "box" | "realistic";
+  inset?: boolean; // "outside" | "inside";
+  color?: string;
+  x?: number;
+  y?: number;
+  blur?: number;
+  spread?: number;
+  diffusion?: number;
+  focus?: number;
 }
 
 interface LinearGradient {
-  alpha: number;
-  angle: number;
-  stops: GradientColorStop[];
+  __class?: string;
+  alpha?: number;
+  angle?: number;
+  stops?: GradientColorStop[];
 }
 
 interface RadialGradient {
-  alpha: number;
-  widthFactor: number;
-  heightFactor: number;
-  centerAnchorX: number;
-  centerAnchorY: number;
-  stops: GradientColorStop[];
+  __class?: string;
+  alpha?: number;
+  widthFactor?: number;
+  heightFactor?: number;
+  centerAnchorX?: number;
+  centerAnchorY?: number;
+  stops?: GradientColorStop[];
 }
 
 interface ConicGradient {
-  alpha: number;
-  angle: number;
-  centerAnchorX: number;
-  centerAnchorY: number;
-  stops: GradientColorStop[];
+  __class?: string;
+  alpha?: number;
+  angle?: number;
+  centerAnchorX?: number;
+  centerAnchorY?: number;
+  stops?: GradientColorStop[];
 }
 
 interface GradientColorStop {
-  id: string;
-  value: string;
-  position: number;
+  __class?: string;
+  id?: string;
+  value?: string;
+  position?: number;
 }
 
+interface PreviewSettings {
+  __class?: string;
+  responsive?: boolean;
+  touch?: boolean;
+}
+
+interface VariantTransition {
+  type?: string;
+  ease?: number[];
+  duration?: number;
+  delay?: number;
+  stiffness?: number;
+  damping?: number;
+  mass?: number;
+}
+
+type _ChildNode = FrameNode | RichTextNode | CodeComponentNode;
+
 interface FrameNode {
-  id: string;
-  name: string;
-  parentId: string;
-  isMaster: boolean;
-  isVariant: boolean;
-  isBreakpoint: boolean;
+  __class?: string;
+  id?: string;
+  name?: string;
+  parentid?: string;
+  originalid?: string;
+  isMaster?: boolean;
+  isVariant?: boolean;
+  isBreakpoint?: boolean;
+
+  duplicatedFrom?: string[];
+  previewSettings?: PreviewSettings;
+  variantTransition?: VariantTransition;
+  // replicaInfo?: {
+  //   master?: string;
+  //   overrides?: Record<string, any>;
+  // };
 
   // position
-  position: "absolute" | "relative" | "fixed" | "sticky";
-  positionStickyTop: number;
-  top: number;
-  left: number;
-  bottom: number;
-  right: number;
-  zIndex: number;
+  position?: "absolute" | "relative" | "fixed" | "sticky";
+  positionStickyTop?: number;
+  top?: number | null;
+  left?: number | null;
+  bottom?: number | null;
+  right?: number | null;
+  zIndex?: number;
+
+  centerAnchorX?: number;
+  centerAnchorY?: number;
 
   // size
-  widthType: "fixed" | "relative" | "fill" | "fit-content";
-  heightType: "fixed" | "relative" | "fill" | "fit-content" | "viewport";
-  width: number;
-  height: number;
-  minWidth: number;
-  maxWidth: number;
-  minHeight: number;
-  maxHeight: number;
-  viewportHeight: number;
+  widthType?: number;
+  heightType?: number;
+  // widthType?: "fixed" | "relative" | "fill" | "fit-content";
+  // heightType?: "fixed" | "relative" | "fill" | "fit-content" | "viewport";
+
+  width?: number;
+  height?: number;
+  minWidth?: number;
+  maxWidth?: number;
+  minHeight?: number;
+  maxHeight?: number;
+  viewportHeight?: number;
+  constraintsLocked?: boolean;
 
   // layout
-  layout: "stack" | "grid";
-  stackAlignment: "start" | "center" | "end";
-  stackDirection: "horizontal" | "vertical";
-  stackDistribution:
+  layout?: "stack" | "grid";
+  gap?: number;
+
+  // stack
+  stackAlignment?: "start" | "center" | "end";
+  stackDirection?: "horizontal" | "vertical";
+  stackDistribution?:
     | "start"
     | "center"
     | "end"
     | "space-between"
     | "space-around"
     | "space-evenly";
-  stackWrapEnabled: boolean;
-  gap: number;
+  stackWrapEnabled?: boolean;
+
+  // grid
+  gridRowCount?: number;
+  gridColumnCount?: number;
+  gridAlignment?: "center";
+  gridColumnWidthType?: "minmax";
+  gridColumnWidth?: number;
+  gridColumnMinWidth?: number;
+  gridRowHeightType?: "auto";
+  gridRowHeight?: number;
+  gridItemFillCellWidth?: boolean;
+  gridItemFillCellHeight?: boolean;
+  gridItemHorizontalAlignment?: "center";
+  gridItemVerticalAlignment?: "center";
+  gridItemColumnSpan?: number;
+  gridItemRowSpan?: number;
 
   // padding
-  padding: number;
-  paddingPerSide: boolean;
-  paddingTop: number;
-  paddingRight: number;
-  paddingBottom: number;
-  paddingLeft: number;
+  padding?: number;
+  paddingPerSide?: boolean;
+  paddingTop?: number;
+  paddingRight?: number;
+  paddingBottom?: number;
+  paddingLeft?: number;
 
   // styles
-  opacity: number;
-  visible: boolean;
-  rotation: number;
-  overflow: "hidden" | "visible" | "scroll";
-  boxShadows: BoxShadow[];
+  opacity?: number;
+  visible?: boolean;
+  rotation?: number;
+  overflow?: "hidden" | "visible" | "scroll";
+  boxShadows?: BoxShadow[];
 
   // fill
-  fillEnabled: false;
-  fillType:
+  fillEnabled?: boolean;
+  fillType?:
     | "solid"
     | "linear-gradient"
     | "radial-gradient"
     | "conic-gradient"
     | "image";
-  fillColor: string;
-  // fillImage: {
-  //   type: "variableReference";
-  //   id: "t0smGGcfp";
-  //   providerId: "mWMkBh0uB";
-  // };
-  fillConicGradient: ConicGradient;
-  fillLinearGradient: LinearGradient;
-  fillRadialGradient: RadialGradient;
+  fillColor?: string;
+  fillImage?: {
+    type?: "variableReference";
+    id?: string;
+    providerId?: string;
+  };
+  fillImageResize?: "fill";
+  blendingMode?: "multiply";
+  fillConicGradient?: ConicGradient;
+  fillLinearGradient?: LinearGradient;
+  fillRadialGradient?: RadialGradient;
 
   // radius
-  radius: number;
-  radiusPerCorner: boolean;
-  radiusTopLeft: number;
-  radiusTopRight: number;
-  radiusBottomRight: number;
-  radiusBottomLeft: number;
+  radius?: number;
+  radiusPerCorner?: boolean;
+  radiusTopLeft?: number;
+  radiusTopRight?: number;
+  radiusBottomRight?: number;
+  radiusBottomLeft?: number;
 
   // border
-  borderEnabled: boolean;
-  borderColor: string;
-  borderStyle: "solid" | "dashed" | "dotted" | "double";
-  borderWidth: number;
-  borderPerSide: false;
-  borderTop: number;
-  borderRight: number;
-  borderBottom: number;
-  borderLeft: number;
+  borderEnabled?: boolean;
+  borderColor?: string;
+  borderStyle?: "solid" | "dashed" | "dotted" | "double";
+  borderWidth?: number;
+  borderPerSide?: false;
+  borderTop?: number;
+  borderRight?: number;
+  borderBottom?: number;
+  borderLeft?: number;
 
-  children: (FrameNode | RichTextNode)[];
+  // link
+  link?: WebPageLink;
+  linkOpenInNewTab?: boolean;
 
-  // codeOverrideEnabled: false;
+  replicaInfo?: {
+    master?: string;
+    overrides?: Record<string, _ChildNode | { _deleted: string[] }>;
+  };
 
-  //   centerAnchorX: 0.4785714285714288;
-  //   centerAnchorY: 0.36644093303235536;
+  children?: _ChildNode[];
 
-  //   collectionFilters: {
-  //     filters: [];
+  dataIdentifier?: string;
+  codeOverrideEnabled?: boolean;
+
+  //   centerAnchorX?: 0.4785714285714288;
+  //   centerAnchorY?: 0.36644093303235536;
+
+  //   collectionFilters?: {
+  //     filters?: [];
   //   };
-  //   collectionFiltersOperator: "all";
-  //   collectionReverse: false;
-  //   constraintsLocked: true;
+  //   collectionFiltersOperator?: "all";
+  //   collectionReverse?: false;
+  //   constraintsLocked?: true;
+}
+
+interface WebPageLink {
+  type: "webPage";
+  webPageId: string;
+  pathVariables?: Record<string, any>;
 }
