@@ -17,3 +17,5 @@ const usePageStore = create<PageStore>((set) => ({
   updateLayer: (layer) =>
     set((state) => ({ layers: { ...state.layers, layer } })),
 }));
+
+export default usePageStore;

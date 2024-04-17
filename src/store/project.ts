@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
+// import pageData from "../../public/project.json";
+
 interface State {
   pages: WebPageNode[];
 }
@@ -1419,3 +1421,5 @@ const useProjectStore = create<State & Actions>()(
     }
   )
 );
+
+export default useProjectStore;
