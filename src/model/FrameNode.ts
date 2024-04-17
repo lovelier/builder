@@ -94,8 +94,8 @@ interface FrameNode {
   centerAnchorY?: number;
 
   // size
-  widthType?: number;
-  heightType?: number;
+  widthType?: number; // 0-fixed, 1-relative, 2-fit-content, 3-fill
+  heightType?: number; // 0-fixed, 1-relative, 2-fit-content, 3-fill, 4-viewport
   // widthType?: "fixed" | "relative" | "fill" | "fit-content";
   // heightType?: "fixed" | "relative" | "fill" | "fit-content" | "viewport";
 
@@ -126,13 +126,15 @@ interface FrameNode {
 
   // grid
   gridRowCount?: number;
-  gridColumnCount?: number;
-  gridAlignment?: "center";
-  gridColumnWidthType?: "minmax";
-  gridColumnWidth?: number;
-  gridColumnMinWidth?: number;
-  gridRowHeightType?: "auto";
-  gridRowHeight?: number;
+  gridColumnCount?: number | 'auto-fill';
+  // gridColumnCount?:
+  gridAlignment?: "start" | "center" | "end";
+  gridColumnWidthType?: "minmax" | "fixed";
+  gridColumnWidth?: number; // fixed
+  gridColumnMinWidth?: number; // minmax
+  gridRowHeightType?: "fixed" | "auto" | "fit";
+  gridRowHeight?: number; // fixed
+
   gridItemFillCellWidth?: boolean;
   gridItemFillCellHeight?: boolean;
   gridItemHorizontalAlignment?: "center";
@@ -158,7 +160,7 @@ interface FrameNode {
   // fill
   fillEnabled?: boolean;
   fillType?:
-    | "solid"
+    | "color"
     | "linear-gradient"
     | "radial-gradient"
     | "conic-gradient"

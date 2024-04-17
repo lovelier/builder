@@ -147,6 +147,7 @@ const initialState: State = {
               borderRight: 1,
               borderBottom: 1,
               borderLeft: 1,
+              fillType: 'color',
               fillColor: "#111",
               layout: "stack",
               gap: 5,
