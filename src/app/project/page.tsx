@@ -20,9 +20,7 @@ const getLayoutStyle = (node: LayoutProps): CSSProperties => {
 
       style.flexDirection =
         node.stackDirection == "horizontal" ? "row" : "column";
-      if (node.stackWrapEnabled) {
-        style.flexWrap = "wrap";
-      }
+      style.flexWrap = node.stackWrapEnabled ? "wrap" : 'nowrap';
 
       style.alignContent = style.alignItems =
         node.stackAlignment == "start"
