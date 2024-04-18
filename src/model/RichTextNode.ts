@@ -1,28 +1,17 @@
-interface RichTextNode {
-  id?: string;
-  __class?: string;
-  duplicatedFrom?: string[];
-  parentid?: string;
-  gridItemFillCellWidth?: boolean;
-  gridItemFillCellHeight?: boolean;
-  left?: number | null;
-  top?: number | null;
-  centerAnchorX?: number;
-  centerAnchorY?: number;
-  widthType?: number;
-  heightType?: number;
-  width?: number;
-  height?: number;
+interface TextProps {
   html?: string;
-  visible?: boolean;
-  userSelect?: "none";
+  paragraphSpacing?: number;
+  shadows?: TextShadow[];
 
   stylePresetHeading1?: string;
   stylePresetHeading2?: string;
   stylePresetHeading3?: string;
+  stylePresetHeading4?: string;
+  stylePresetHeading5?: string;
+  stylePresetHeading6?: string;
   stylePresetParagraph?: string;
-  stylePresetInlineCode?: string;
 
+  stylePresetInlineCode?: string;
   textContent?: {
     type?: "variableReference" | "computedValue";
     id?: string;
@@ -35,6 +24,31 @@ interface RichTextNode {
     };
     transforms?: ValueTransform[];
   };
+}
+
+interface TextShadow {
+  blur: number;
+  color: string;
+  x: number;
+  y: number;
+  id: string;
+}
+
+type RichTextNode = _RichTextNode &
+  PositionProps &
+  SizeProps &
+  StyleProps &
+  TransformProps &
+  CursorProps &
+  ScrollSectionProps &
+  AccessibilityProps &
+  TextProps;
+
+interface _RichTextNode {
+  id?: string;
+  __class?: string;
+  duplicatedFrom?: string[];
+  parentid?: string;
 }
 
 interface ValueTransform {

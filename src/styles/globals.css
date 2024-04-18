@@ -57,3 +57,29 @@
     @apply bg-background text-foreground;
   }
 }
+
+.RichTextContainer > p,
+.RichTextContainer > div,
+.RichTextContainer > h1,
+.RichTextContainer > h2,
+.RichTextContainer > h3,
+.RichTextContainer > h4,
+.RichTextContainer > h5,
+.RichTextContainer > h6,
+.RichTextContainer > li,
+.RichTextContainer > ol,
+.RichTextContainer > ul,
+.RichTextContainer > span:not([data-text-fill]) {
+  font-family: var(--framer-font-family, Inter, Inter Placeholder, sans-serif);
+  font-style: var(--framer-font-style, normal);
+  font-weight: var(--framer-font-weight, 400);
+  color: var(--framer-text-color, #000);
+  font-size: calc(
+    var(--framer-font-size, 16px) * var(--framer-font-size-scale, 1)
+  );
+  letter-spacing: var(--framer-letter-spacing, 0);
+  text-transform: var(--framer-text-transform, none);
+  text-decoration: var(--framer-text-decoration, none);
+  line-height: var(--framer-line-height, 1.2em);
+  text-align: var(--framer-text-alignment, start);
+}
