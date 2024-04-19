@@ -20,7 +20,7 @@ const getLayoutStyle = (node: LayoutProps): CSSProperties => {
 
       style.flexDirection =
         node.stackDirection == "horizontal" ? "row" : "column";
-      style.flexWrap = node.stackWrapEnabled ? "wrap" : 'nowrap';
+      style.flexWrap = node.stackWrapEnabled ? "wrap" : "nowrap";
 
       style.alignContent = style.alignItems =
         node.stackAlignment == "start"
@@ -76,18 +76,28 @@ const getSizeStyle = (node: SizeProps): CSSProperties => {
     style.width = `${node.width! * 100}%`;
   } else if (node.widthType == 2) {
     style.width = "auto";
+    // } else if (node.gridItemFillCellWidth) {
+    //   style.width = "100%";
   } else {
     style.width = node.width;
   }
+
   if (node.heightType == 1 || node.heightType == 3) {
     style.height = `${node.height! * 100}%`;
   } else if (node.heightType == 2) {
     style.height = "auto"; //"min-content";
   } else if (node.heightType == 4) {
     style.height = `${node.height! * 100}vh`;
+    // } else if (node.gridItemFillCellHeight) {
+    //   style.height = "100%";
   } else {
     style.height = node.height;
   }
+
+  if (node.minWidth) style.minWidth = node.minWidth;
+  if (node.maxWidth) style.maxWidth = node.maxWidth;
+  if (node.minHeight) style.minHeight = node.minHeight;
+  if (node.maxHeight) style.maxHeight = node.maxHeight;
 
   if (node.gridItemColumnSpan) {
     if (node.gridItemColumnSpan == "all") {
@@ -104,6 +114,16 @@ const getSizeStyle = (node: SizeProps): CSSProperties => {
     }
   }
 
+  // place-self
+  if (node.gridItemVerticalAlignment) {
+    style.alignSelf = node.gridItemVerticalAlignment;
+    if (node.gridItemFillCellWidth) style.width = "100%";
+  }
+  if (node.gridItemHorizontalAlignment) {
+    style.justifySelf = node.gridItemHorizontalAlignment;
+    if (node.gridItemFillCellHeight) style.height = "100%";
+  }
+
   return style;
 };
 
@@ -111,7 +131,10 @@ const getStylesStyle = (node: StyleProps): CSSProperties => {
   const style: CSSProperties = {};
 
   style.userSelect = "none";
-  if (node.overflow) style.overflow = node.overflow;
+  if (node.overflow || node.overflowX || node.overflowY) {
+    style.overflowX = node.overflowX ?? node.overflow ?? "auto";
+    style.overflowY = node.overflowY ?? node.overflow ?? "auto";
+  }
   if (node.opacity && node.opacity < 1) style.opacity = node.opacity;
 
   // if (node.fillEnabled) {
@@ -162,11 +185,57 @@ const getStylesStyle = (node: StyleProps): CSSProperties => {
     }
   }
 
+  // blending
+  if (node.blendingMode && node.blendingMode != "normal")
+    style.mixBlendMode = node.blendingMode;
+
+  // filter
+  const filters: string[] = [];
+  if (node.brightness) filters.push(`brightness(${node.brightness / 100})`);
+  if (node.contrast) filters.push(`contrast(${node.contrast / 100})`);
+  if (node.grayscale) filters.push(`grayscale(${node.grayscale / 100})`);
+  if (node.hueRotate) filters.push(`hue-rotate(${node.hueRotate}deg)`);
+  if (node.invert) filters.push(`invert(${node.invert / 100})`);
+  if (node.saturate) filters.push(`saturate(${node.saturate / 100})`);
+  if (node.sepia) filters.push(`sepia(${node.sepia / 100})`);
+  if (node.blur) filters.push(`blur(${node.blur}px)`);
+  if (filters.length > 0) style.filter = filters.join(" ");
+
+  if (node.backgroundBlur)
+    style.backdropFilter = `blur(${node.backgroundBlur}px)`;
+
   return style;
 };
 
 const getTransformStyle = (node: TransformProps): CSSProperties => {
   const style: CSSProperties = {};
+
+  // transform
+  const items: string[] = [];
+  if (node.perspective) items.push(`perspective(${node.perspective}px)`);
+  if (node.translateZ && node.translateZ != 0)
+    items.push(`translateZ(${node.translateZ}px)`);
+  if (node.scale && node.scale != 1) items.push(`scale(${node.scale})`);
+  if (node.rotation && node.rotation != 0)
+    items.push(`rotate(${node.rotation}deg)`);
+  if (node.rotate3d == true) {
+    if (node.rotateX && node.rotateX != 0)
+      items.push(`rotateX(${node.rotateX}deg)`);
+    if (node.rotateY && node.rotateY != 0)
+      items.push(`rotateY(${node.rotateY}deg)`);
+  }
+  if (node.skewX && node.skewX != 0) items.push(`skewX(${node.skewX}deg)`);
+  if (node.skewY && node.skewY != 0) items.push(`skewY(${node.skewY}deg)`);
+  if (items.length > 0) style.transform = items.join(" ");
+
+  if (node.backfaceVisibility == false) style.backfaceVisibility = "hidden";
+  if (node.transformOriginX || node.transformOriginY)
+    style.transformOrigin = `${(node.transformOriginX ?? 0.5) * 100}% ${
+      (node.transformOriginY ?? 0.5) * 100
+    }% 0%`;
+  if (node.transformStylePreserve3d == true)
+    style.transformStyle = "preserve-3d";
+
   return style;
 };
 
@@ -261,7 +330,7 @@ const RichTextView: FunctionComponent<{ node: RichTextNode }> = ({ node }) => {
 
 const BreakpointView: FunctionComponent<{ node: FrameNode }> = ({ node }) => {
   return (
-    <div className="relative scale-[.25]">
+    <div className="relative scale-[.3]">
       <header
         className="absolute w-full flex items-center min-h-8 rounded-xl p-3 text-[#0099ff] bg-[#0099ff19] will-change-transform font-semibold"
         style={{

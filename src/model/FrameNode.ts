@@ -74,7 +74,23 @@ interface StyleProps {
     providerId?: string;
   };
   fillImageResize?: "fill";
-  blendingMode?: "multiply";
+  blendingMode?:
+    | "color"
+    | "color-burn"
+    | "color-dodge"
+    | "darken"
+    | "difference"
+    | "exclusion"
+    | "hard-light"
+    | "hue"
+    | "lighten"
+    | "luminosity"
+    | "multiply"
+    | "normal"
+    | "overlay"
+    | "saturation"
+    | "screen"
+    | "soft-light";
   fillConicGradient?: ConicGradient;
   fillLinearGradient?: LinearGradient;
   fillRadialGradient?: RadialGradient;
@@ -142,6 +158,8 @@ interface TransformProps {
   skewY?: number;
   rotate3d?: boolean;
   rotation?: number;
+  rotateX?: number;
+  rotateY?: number;
   perspective?: number;
   translateZ?: number;
   transformOriginX?: number;
@@ -152,6 +170,7 @@ interface TransformProps {
 
 interface CursorProps {
   customCursorFollow?: boolean;
+  customCursorType?: "component";
 }
 
 interface AccessibilityProps {
