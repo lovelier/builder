@@ -16,16 +16,20 @@ interface PositionProps {
 }
 
 interface SizeProps {
-  // size
-  widthType?: number; // 0-fixed, 1-relative, 2-fit-content, 3-fill
-  heightType?: number; // 0-fixed, 1-relative, 2-fit-content, 3-fill, 4-viewport
+  aspectRatio?: number;
 
   width?: number;
   height?: number;
+  widthType?: number; // 0-fixed, 1-relative, 2-fit-content, 3-fill
+  heightType?: number; // 0-fixed, 1-relative, 2-fit-content, 3-fill, 4-viewport
+
   minWidth?: number | string;
   maxWidth?: number | string;
   minHeight?: number | string;
   maxHeight?: number | string;
+
+  intrinsicWidth?: number;
+  intrinsicHeight?: number;
 
   gridItemColumnSpan?: number | "all";
   gridItemRowSpan?: number | "all";
@@ -185,6 +189,87 @@ interface ScrollSectionProps {
   scrollTargetEnabled?: boolean;
 }
 
+interface EffectProps {
+  styleAppearEffectEnabled?: boolean;
+  styleAppearEffectThreshold?: number;
+  styleAppearEffectAnimateOnce?: boolean;
+  styleAppearEffectOpacity?: number;
+  styleAppearEffectX?: number;
+  styleAppearEffectY?: number;
+  styleAppearEffectScale?: number;
+  styleAppearEffectTransition?: EffectTransition;
+  styleAppearEffectRotate?: number;
+  styleAppearEffectRotateX?: number;
+  styleAppearEffectRotateY?: number;
+  styleAppearEffectPerspective?: number;
+  styleAppearEffectLocked?: boolean;
+  styleAppearEffectTrigger?: "onMount" | "onInView";
+
+  //
+  enterEffectEnabled?: boolean;
+  enterEffectOpacity?: number;
+  enterEffectX?: number;
+  enterEffectY?: number;
+  enterEffectScale?: number;
+  enterEffectTransition?: EffectTransition;
+  enterEffectRotate?: number;
+  enterEffectRotateX?: number;
+  enterEffectRotateY?: number;
+  enterEffectPerspective?: number;
+
+  //
+  exitEffectEnabled?: boolean;
+  exitEffectOpacity?: number;
+  exitEffectX?: number;
+  exitEffectY?: number;
+  exitEffectScale?: number;
+  exitEffectRotate?: number;
+  exitEffectRotateX?: number;
+  exitEffectRotateY?: number;
+  exitEffectPerspective?: number;
+  exitEffectTransition?: EffectTransition;
+
+  // hover
+  whileHoverEnabled?: boolean;
+  whileHoverOpacity?: number;
+  whileHoverRotate?: number;
+  whileHoverRotate3d?: boolean;
+  whileHoverRotateX?: number;
+  whileHoverRotateY?: number;
+  whileHoverScale?: number;
+  whileHoverSkewX?: number;
+  whileHoverSkewY?: number;
+  whileHoverTransition?: EffectTransition;
+  whileHoverX?: number;
+  whileHoverY?: number;
+
+  // loop
+  loopEffectEnabled?: boolean;
+  loopEffectOpacity?: number;
+  loopEffectRepeatDelay?: number;
+  loopEffectRepeatType?: "loop";
+  loopEffectRotate?: number;
+  loopEffectRotate3d?: boolean;
+  loopEffectRotateX?: number;
+  loopEffectRotateY?: number;
+  loopEffectScale?: number;
+  loopEffectSkewX?: number;
+  loopEffectSkewY?: number;
+  loopEffectTransition?: EffectTransition;
+  loopEffectX?: number;
+  loopEffectY?: number;
+}
+
+interface EffectTransition {
+  type: "spring" | "tween";
+  ease: number[];
+  duration: number;
+  delay: number;
+  stiffness: number;
+  damping: number;
+  mass: number;
+}
+
 interface BoxShadow {
   __class?: string;
   id?: string;
@@ -251,6 +336,7 @@ interface VariantTransition {
 type FrameNode = _FrameNode &
   PositionProps &
   SizeProps &
+  EffectProps &
   LayoutProps &
   StyleProps &
   TransformProps &
@@ -290,6 +376,8 @@ interface _FrameNode {
 
   dataIdentifier?: string;
   codeOverrideEnabled?: boolean;
+
+  exportOptions?: any;
 
   children?: _ChildNode[];
 }

@@ -69,23 +69,42 @@ const getLayoutStyle = (node: LayoutProps): CSSProperties => {
   return style;
 };
 
-const getSizeStyle = (node: SizeProps): CSSProperties => {
+const getSizeStyle = (node: SizeProps, parent?: LayoutProps): CSSProperties => {
   const style: CSSProperties = {};
-
-  if (node.widthType == 1 || node.widthType == 3) {
+  if (node.aspectRatio) style.aspectRatio = node.aspectRatio;
+  if (node.widthType == 1) {
     style.width = `${node.width! * 100}%`;
   } else if (node.widthType == 2) {
     style.width = "auto";
     // } else if (node.gridItemFillCellWidth) {
     //   style.width = "100%";
+  } else if (node.widthType == 3) {
+    style.width = `${node.width! * 100}%`;
+    console.log("----------", node, parent);
+    if (
+      parent &&
+      parent.layout == "stack" &&
+      parent.stackDirection == "horizontal"
+    ) {
+      style.flex = `${node.width} 0 0px`;
+    }
   } else {
     style.width = node.width;
   }
 
-  if (node.heightType == 1 || node.heightType == 3) {
+  if (node.heightType == 1) {
     style.height = `${node.height! * 100}%`;
   } else if (node.heightType == 2) {
     style.height = "auto"; //"min-content";
+  } else if (node.heightType == 3) {
+    style.height = `${node.height! * 100}%`;
+    if (
+      parent &&
+      parent.layout == "stack" &&
+      parent.stackDirection == "vertical"
+    ) {
+      style.flex = `${node.height} 0 0px`;
+    }
   } else if (node.heightType == 4) {
     style.height = `${node.height! * 100}vh`;
     // } else if (node.gridItemFillCellHeight) {
@@ -98,6 +117,12 @@ const getSizeStyle = (node: SizeProps): CSSProperties => {
   if (node.maxWidth) style.maxWidth = node.maxWidth;
   if (node.minHeight) style.minHeight = node.minHeight;
   if (node.maxHeight) style.maxHeight = node.maxHeight;
+
+  // if (node.aspectRatio) {
+  //   style.aspectRatio = node.aspectRatio;
+  //   style.width = "1px";
+  //   style.height = "auto";
+  // }
 
   if (node.gridItemColumnSpan) {
     if (node.gridItemColumnSpan == "all") {
@@ -137,29 +162,29 @@ const getStylesStyle = (node: StyleProps): CSSProperties => {
   }
   if (node.opacity && node.opacity < 1) style.opacity = node.opacity;
 
-  // if (node.fillEnabled) {
-  if (node.fillType == "radial-gradient") {
-    const gradient = node.fillRadialGradient!;
-    style.background = `radial-gradient(${gradient.widthFactor! * 100}% ${
-      gradient.heightFactor! * 100
-    }% at ${gradient.centerAnchorX! * 100}% ${
-      gradient.centerAnchorY! * 100
-    }%, ${gradient.stops
-      ?.map((stop) => `${stop.value} ${stop.position! * 100}%`)
-      .join(",")})`;
-  } else if (node.fillType == "conic-gradient") {
-    const gradient = node.fillConicGradient!;
-    style.background = `conic-gradient(from ${gradient.angle}deg at ${
-      gradient.centerAnchorX! * 100
-    }% ${gradient.centerAnchorY! * 100}%,${gradient.stops
-      ?.map((stop) => `${stop.value} ${stop.position! * 360}deg`)
-      .join(",")})`;
-  } else if (node.fillType == "color") {
-    style.backgroundColor = node.fillColor;
-  } else if (node.fillColor) {
-    style.backgroundColor = node.fillColor;
+  if (node.fillEnabled != false) {
+    if (node.fillType == "radial-gradient") {
+      const gradient = node.fillRadialGradient!;
+      style.background = `radial-gradient(${gradient.widthFactor! * 100}% ${
+        gradient.heightFactor! * 100
+      }% at ${gradient.centerAnchorX! * 100}% ${
+        gradient.centerAnchorY! * 100
+      }%, ${gradient.stops
+        ?.map((stop) => `${stop.value} ${stop.position! * 100}%`)
+        .join(",")})`;
+    } else if (node.fillType == "conic-gradient") {
+      const gradient = node.fillConicGradient!;
+      style.background = `conic-gradient(from ${gradient.angle}deg at ${
+        gradient.centerAnchorX! * 100
+      }% ${gradient.centerAnchorY! * 100}%,${gradient.stops
+        ?.map((stop) => `${stop.value} ${stop.position! * 360}deg`)
+        .join(",")})`;
+    } else if (node.fillType == "linear-gradient") {
+    } else if (node.fillType == "image") {
+    } else if (node.fillType == "color" || node.fillColor) {
+      style.backgroundColor = node.fillColor;
+    }
   }
-  // }
 
   // borderRadius
   if (node.radiusPerCorner) {
@@ -263,11 +288,14 @@ const getTextStyle = (node: TextProps): CSSProperties => {
   return style;
 };
 
-const getRichTextStyle = (node: RichTextNode): CSSProperties => {
+const getRichTextStyle = (
+  node: RichTextNode,
+  parent?: LayoutProps
+): CSSProperties => {
   const style: CSSProperties = {
     ...getPositionStyle(node),
     // ...getLayoutStyle(node),
-    ...getSizeStyle(node),
+    ...getSizeStyle(node, parent),
     ...getStylesStyle(node),
     ...getTransformStyle(node),
     ...getCursorStyle(node),
@@ -287,11 +315,15 @@ const getRichTextStyle = (node: RichTextNode): CSSProperties => {
 
   return style;
 };
-const getFrameStyle = (node: FrameNode): CSSProperties => {
+
+const getFrameStyle = (
+  node: FrameNode,
+  parent?: LayoutProps
+): CSSProperties => {
   const style: CSSProperties = {
     ...getPositionStyle(node),
     ...getLayoutStyle(node),
-    ...getSizeStyle(node),
+    ...getSizeStyle(node, parent),
     ...getStylesStyle(node),
     ...getTransformStyle(node),
     ...getCursorStyle(node),
@@ -300,30 +332,46 @@ const getFrameStyle = (node: FrameNode): CSSProperties => {
   return style;
 };
 
-const FrameView: FunctionComponent<{ node: FrameNode }> = ({ node }) => {
+const FrameView: FunctionComponent<{
+  node: FrameNode;
+  parent?: LayoutProps;
+}> = ({ node, parent }) => {
   console.log(node);
 
-  const style = getFrameStyle(node);
+  const style = getFrameStyle(node, parent);
 
   return (
-    <div style={style}>
+    <div
+      style={style}
+      dangerouslySetInnerHTML={
+        node.fillEnabled != false && node.fillType == "image" && !node.fillImage
+          ? {
+              __html:
+                '<div          data-framer-background-image-wrapper="true"          style="position: absolute; border-radius: inherit; inset: 0px; background-size: 16px 16px; background-image: repeating-linear-gradient(45deg, rgba(180, 180, 180, 0.8) 0px, rgba(180, 180, 180, 0.8) 1px, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 50%); border: 1px solid rgb(196, 196, 196);"></div>',
+            }
+          : undefined
+      }
+    >
       {node.children?.map((item) => {
         if (item.__class == "RichTextNode") {
           return <RichTextView key={item.id} node={item} />;
         }
-        return <FrameView key={item.id} node={item} />;
+        return <FrameView key={item.id} node={item} parent={node} />;
       })}
     </div>
   );
 };
 
-const RichTextView: FunctionComponent<{ node: RichTextNode }> = ({ node }) => {
-  const style = getRichTextStyle(node);
+const RichTextView: FunctionComponent<{
+  node: RichTextNode;
+  parent?: LayoutProps;
+}> = ({ node, parent }) => {
+  const style = getRichTextStyle(node, parent);
   return (
     <div
       style={style}
       className="RichTextContainer"
-      dangerouslySetInnerHTML={{ __html: node.html ?? "" }}
+      dangerouslySetInnerHTML={node.html ? { __html: node.html } : undefined}
     ></div>
   );
 };
@@ -350,7 +398,7 @@ export default function EditorPage() {
   const page = pages[0].children[0];
 
   return (
-    <div className="flex items-center justify-center h-full scale-75">
+    <div className="flex justify-center h-full overflow-auto">
       <BreakpointView node={page} />
     </div>
   );

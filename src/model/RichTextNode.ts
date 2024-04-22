@@ -3,6 +3,7 @@ interface TextProps {
   paragraphSpacing?: number;
   shadows?: TextShadow[];
 
+  // presets
   stylePresetHeading1?: string;
   stylePresetHeading2?: string;
   stylePresetHeading3?: string;
@@ -37,6 +38,7 @@ interface TextShadow {
 type RichTextNode = _RichTextNode &
   PositionProps &
   SizeProps &
+  EffectProps &
   StyleProps &
   TransformProps &
   CursorProps &
@@ -49,6 +51,9 @@ interface _RichTextNode {
   __class?: string;
   duplicatedFrom?: string[];
   parentid?: string;
+
+  linkTextColor?: string;
+  linkTextDecoration?: "underline";
 }
 
 interface ValueTransform {

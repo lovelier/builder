@@ -16,7 +16,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="w-full h-full block">
-      <body className={`${inter.className} overflow-hidden h-full w-full`}>
+      <body
+        className={`${inter.className} overflow-auto h-full w-full bg-[#eee]`}
+      >
         {children}
       </body>
     </html>
