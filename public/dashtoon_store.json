@@ -1,0 +1,2754 @@
+{
+	"store": {
+		"document:document": {
+			"gridSize": 10,
+			"name": "",
+			"id": "document:document",
+			"typeName": "document"
+		},
+		"page:q5_KWxzyfVz5YWoxXaKlD": {
+			"id": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"name": "Page 1",
+			"index": "a1",
+			"typeName": "page"
+		},
+		"asset:17283828": {
+			"type": "image",
+			"props": {
+				"name": "Brad short blond hair, moustache \nwearing a pink shirt, \ncloseup, \nlush green park in the background ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/9a4887ea-aa99-4cf1-9da2-397dbd4db930.webp"
+			},
+			"id": "asset:17283828",
+			"typeName": "asset"
+		},
+		"asset:17292645": {
+			"type": "image",
+			"props": {
+				"name": "Brad short blond hair, mustache \nwearing a blue shirt, closeup,\nwalking in the park ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/450e2d1d-85db-4b1d-9e59-6a557346b42a.webp"
+			},
+			"id": "asset:17292645",
+			"typeName": "asset"
+		},
+		"asset:17293403": {
+			"type": "image",
+			"props": {
+				"name": "Becca short brown hair \n ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/83c91c1e-fbdc-454f-9a96-bbcd5030db0f.webp"
+			},
+			"id": "asset:17293403",
+			"typeName": "asset"
+		},
+		"asset:17293603": {
+			"type": "image",
+			"props": {
+				"name": "Becca short brown hair  ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/0dacca82-a663-4b05-afdf-86f7410aa04b.webp"
+			},
+			"id": "asset:17293603",
+			"typeName": "asset"
+		},
+		"asset:17295676": {
+			"type": "image",
+			"props": {
+				"name": "Sunset on the beach ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/89b75006-986d-4c8a-b338-0303697a404d.webp"
+			},
+			"id": "asset:17295676",
+			"typeName": "asset"
+		},
+		"asset:17295857": {
+			"type": "image",
+			"props": {
+				"name": "Becca short brown hair  ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/11eacb62-0cae-4eba-acf0-895954660a2f.webp"
+			},
+			"id": "asset:17295857",
+			"typeName": "asset"
+		},
+		"asset:17296285": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-05 at 7.23.15 PM.png",
+				"mimeType": "image/webp",
+				"w": 1188,
+				"h": 210,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLJaHXMpwWS5oDc6dxlyNvYQWIu661vH30.webp"
+			},
+			"id": "asset:17296285",
+			"typeName": "asset"
+		},
+		"asset:17297512": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-05 at 7.33.43 PM.png",
+				"mimeType": "image/webp",
+				"w": 684,
+				"h": 1914,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLH47fhYEpjw1CJZIAMPKwkbLPYKnlT4UZ.webp"
+			},
+			"id": "asset:17297512",
+			"typeName": "asset"
+		},
+		"asset:17297628": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-05 at 7.34.47 PM.png",
+				"mimeType": "image/webp",
+				"w": 684,
+				"h": 470,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPL9OacZcFieY1eslCEFcX282a1bLKdVw3I.webp"
+			},
+			"id": "asset:17297628",
+			"typeName": "asset"
+		},
+		"asset:17297692": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-05 at 7.35.23 PM.png",
+				"mimeType": "image/webp",
+				"w": 684,
+				"h": 1104,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLLb49vCDmEBCYHwVUPalPMLytAhQFe4oI.webp"
+			},
+			"id": "asset:17297692",
+			"typeName": "asset"
+		},
+		"asset:17297819": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-05 at 7.36.13 PM.png",
+				"mimeType": "image/webp",
+				"w": 684,
+				"h": 1104,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLj37LW9zM3gZV4UJJqDa2rCZcjC2CpF5A.webp"
+			},
+			"id": "asset:17297819",
+			"typeName": "asset"
+		},
+		"asset:17297905": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-05 at 7.37.23 PM.png",
+				"mimeType": "image/webp",
+				"w": 684,
+				"h": 554,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLJGwhJknMpkaylzwCuubAJerfqGjejvxj.webp"
+			},
+			"id": "asset:17297905",
+			"typeName": "asset"
+		},
+		"asset:17334244": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-06 at 11.20.11 AM.png",
+				"mimeType": "image/webp",
+				"w": 682,
+				"h": 754,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLRIAvaMO7rP0xUeQ9b62Ou8PEUN3OmpRf.webp"
+			},
+			"id": "asset:17334244",
+			"typeName": "asset"
+		},
+		"asset:17338411": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-06 at 12.05.34 PM.png",
+				"mimeType": "image/webp",
+				"w": 678,
+				"h": 1244,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLqFHhPZRJSj1hPruKnqSPAovfoh3bEosx.webp"
+			},
+			"id": "asset:17338411",
+			"typeName": "asset"
+		},
+		"asset:17338477": {
+			"type": "image",
+			"props": {
+				"name": "a man wearing a blue shirt, \nwalking in the park ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/b5e238c4-e3b9-436a-bad2-270c3e8fa16e.webp"
+			},
+			"id": "asset:17338477",
+			"typeName": "asset"
+		},
+		"asset:17338563": {
+			"type": "image",
+			"props": {
+				"name": "Becca short brown hair \nwearing a green dress ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/032865b0-ee00-4bb6-855e-f3e0fa361f9a.webp"
+			},
+			"id": "asset:17338563",
+			"typeName": "asset"
+		},
+		"asset:17339352": {
+			"type": "image",
+			"props": {
+				"name": "a boy and a girl sitting in the park ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/0ca678e3-e55b-4220-a63d-4d9f3c358dad.webp"
+			},
+			"id": "asset:17339352",
+			"typeName": "asset"
+		},
+		"asset:17339463": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-06 at 12.20.35 PM.png",
+				"mimeType": "image/webp",
+				"w": 678,
+				"h": 1268,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLhTi5owJyttRoTbXYwPd0E5Jkz2ihqbuT.webp"
+			},
+			"id": "asset:17339463",
+			"typeName": "asset"
+		},
+		"asset:17339371": {
+			"type": "image",
+			"props": {
+				"name": "a boy and a girl sitting in a park ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/9e8ec920-5315-4fcc-bb37-d97023130589.webp"
+			},
+			"id": "asset:17339371",
+			"typeName": "asset"
+		},
+		"asset:17339577": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-06 at 12.22.28 PM.png",
+				"mimeType": "image/webp",
+				"w": 678,
+				"h": 1276,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLmyegUXRWutDZ5iZMBe4p9aNNTbhYSnun.webp"
+			},
+			"id": "asset:17339577",
+			"typeName": "asset"
+		},
+		"asset:17339672": {
+			"type": "image",
+			"props": {
+				"name": "Brad short blond hair, mustache  ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/62bafdbf-45d7-4317-84f6-fd1c916d4a2b.webp"
+			},
+			"id": "asset:17339672",
+			"typeName": "asset"
+		},
+		"asset:17339739": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-06 at 12.27.15 PM.png",
+				"mimeType": "image/webp",
+				"w": 678,
+				"h": 1276,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPL2skk8xam0BiDgaSSHBgc1Igg9FShLtJG.webp"
+			},
+			"id": "asset:17339739",
+			"typeName": "asset"
+		},
+		"asset:17339828": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-06 at 12.29.45 PM.png",
+				"mimeType": "image/webp",
+				"w": 678,
+				"h": 1448,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLfAnwD5cPPBVxCON8v8CymsXVBRez5me4.webp"
+			},
+			"id": "asset:17339828",
+			"typeName": "asset"
+		},
+		"asset:17339857": {
+			"type": "image",
+			"props": {
+				"name": "Brad short blond hair, mustache  ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/e5c6e6d6-71a4-48cf-bdb9-3e264444303b.webp"
+			},
+			"id": "asset:17339857",
+			"typeName": "asset"
+		},
+		"asset:17340175": {
+			"type": "image",
+			"props": {
+				"name": "Brad short blond hair, mustache  ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/c9e5c3a4-5e5e-4cc0-ac54-358638216ecf.webp"
+			},
+			"id": "asset:17340175",
+			"typeName": "asset"
+		},
+		"asset:17394050": {
+			"type": "image",
+			"props": {
+				"name": "A girl with blue hair, wearing a denim jacket, a lush green forest in the background ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/ca2c105a-2f3d-43b5-bc6a-a6b38a31e515.webp"
+			},
+			"id": "asset:17394050",
+			"typeName": "asset"
+		},
+		"asset:17394268": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-07 at 1.18.43 PM.png",
+				"mimeType": "image/webp",
+				"w": 686,
+				"h": 2072,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLTqrmyfbsmrWvi7mhQlym7V883oYqWR9E.webp"
+			},
+			"id": "asset:17394268",
+			"typeName": "asset"
+		},
+		"asset:17394290": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-07 at 1.20.14 PM.png",
+				"mimeType": "image/webp",
+				"w": 686,
+				"h": 2072,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLJvTwX9IEvih47M9LD6Rsd3R9VxgpY1Qx.webp"
+			},
+			"id": "asset:17394290",
+			"typeName": "asset"
+		},
+		"asset:17394398": {
+			"type": "image",
+			"props": {
+				"name": "Brad short blond hair, mustache \nwearing a black jacket, side profile portrait shot ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/1a7b9e03-909e-416c-b3e9-9bd2cc128ee0.webp"
+			},
+			"id": "asset:17394398",
+			"typeName": "asset"
+		},
+		"asset:17394449": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-07 at 1.26.14 PM.png",
+				"mimeType": "image/webp",
+				"w": 686,
+				"h": 2072,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLkJ9Uw0Z1uPCFXVN5cjcGldNup2WNl4wF.webp"
+			},
+			"id": "asset:17394449",
+			"typeName": "asset"
+		},
+		"asset:17394537": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-07 at 1.29.21 PM.png",
+				"mimeType": "image/webp",
+				"w": 686,
+				"h": 2072,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLaOkx5cEjnep1RLzAIO3JmQUTDebpIGa8.webp"
+			},
+			"id": "asset:17394537",
+			"typeName": "asset"
+		},
+		"asset:17395603": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-07 at 2.20.57 PM.png",
+				"mimeType": "image/webp",
+				"w": 686,
+				"h": 2072,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLD13RZRLfbKOFtnHbKDSwH0L1cSeN4dSD.webp"
+			},
+			"id": "asset:17395603",
+			"typeName": "asset"
+		},
+		"asset:17395616": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-07 at 2.21.52 PM.png",
+				"mimeType": "image/webp",
+				"w": 686,
+				"h": 2072,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLGbGknquvoltYSmCXx5SYbmuTp7L2n8A7.webp"
+			},
+			"id": "asset:17395616",
+			"typeName": "asset"
+		},
+		"asset:17396321": {
+			"type": "image",
+			"props": {
+				"name": "Brad short blond hair, mustache  \nwearing a green shirt ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/e4619a89-b5df-4452-93f7-171cfebca399.webp"
+			},
+			"id": "asset:17396321",
+			"typeName": "asset"
+		},
+		"asset:17396529": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-07 at 3.04.33 PM.png",
+				"mimeType": "image/webp",
+				"w": 686,
+				"h": 2072,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLYbdIAGwCIJrZ1qH8y8HtALrY9b8dhXv5.webp"
+			},
+			"id": "asset:17396529",
+			"typeName": "asset"
+		},
+		"asset:17396598": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-07 at 3.12.08 PM.png",
+				"mimeType": "image/webp",
+				"w": 686,
+				"h": 2072,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLaxonE0gzAEVZHWf1Fa4HtoJ8LejWpoB4.webp"
+			},
+			"id": "asset:17396598",
+			"typeName": "asset"
+		},
+		"asset:17396819": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-07 at 3.25.12 PM.png",
+				"mimeType": "image/webp",
+				"w": 686,
+				"h": 2072,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLYOFtwG2ffIp4DWH8AB0ZEZ4YWgtagGnk.webp"
+			},
+			"id": "asset:17396819",
+			"typeName": "asset"
+		},
+		"asset:17396851": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-07 at 3.25.49 PM.png",
+				"mimeType": "image/webp",
+				"w": 686,
+				"h": 2072,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPL3EhgbHxNNIf9VDNwj1rINzUQzZEUNQXF.webp"
+			},
+			"id": "asset:17396851",
+			"typeName": "asset"
+		},
+		"asset:17396987": {
+			"type": "image",
+			"props": {
+				"name": "Becca short brown hair  ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/db7cb8ff-28f7-4bf4-9846-b722c4f513f9.webp"
+			},
+			"id": "asset:17396987",
+			"typeName": "asset"
+		},
+		"asset:17397100": {
+			"type": "image",
+			"props": {
+				"name": "Screenshot 2024-04-07 at 3.31.53 PM.png",
+				"mimeType": "image/webp",
+				"w": 686,
+				"h": 2072,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLY9iW2D7jKMH8alblnuHLeGa8ORMFtwY7.webp"
+			},
+			"id": "asset:17397100",
+			"typeName": "asset"
+		},
+		"asset:17397713": {
+			"type": "image",
+			"props": {
+				"name": "a guy and a girl sitting in a restaurant ",
+				"mimeType": "image/webp",
+				"w": 1024,
+				"h": 1024,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/stability-images/91543438-1503-4e0b-aa3e-6cf9fffb5711.webp"
+			},
+			"id": "asset:17397713",
+			"typeName": "asset"
+		},
+		"shape:iaJKED3vO0maMGFsE20Pl": {
+			"x": -2649.6044140992963,
+			"y": 332.05933483667104,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#328ffc",
+				"size": 85,
+				"w": 689.8267591177234,
+				"text": "Getting started with Dashtoon Studio",
+				"font": "sans",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 5.972538018123823,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2P",
+			"id": "shape:iaJKED3vO0maMGFsE20Pl",
+			"typeName": "shape"
+		},
+		"shape:R6rq_YiRWnkGiyq3Anoee": {
+			"x": -1286.3929206023386,
+			"y": 2938.7195503526345,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#328ffc",
+				"size": 40,
+				"w": 282.60132424917606,
+				"text": "THE FRAME",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2Q",
+			"id": "shape:R6rq_YiRWnkGiyq3Anoee",
+			"typeName": "shape"
+		},
+		"shape:MJM8bZzY3Bv97wywXmc6-": {
+			"x": -2436.3929206023386,
+			"y": 5028.7195503526345,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 345.9885371648794,
+				"text": "You can generate images using Dashtoon's AI within a Frame",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2S",
+			"id": "shape:MJM8bZzY3Bv97wywXmc6-",
+			"typeName": "shape"
+		},
+		"shape:ERaCYPom39U98Khb2zOdt": {
+			"x": -346.39292060233856,
+			"y": 3458.7195503526345,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 287.88359199215114,
+				"text": "You can create Frames using the Frame tool in the toolbar.",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2T",
+			"id": "shape:ERaCYPom39U98Khb2zOdt",
+			"typeName": "shape"
+		},
+		"shape:OArsSo0wqikyz0MFpmwgg": {
+			"x": -1606.3929206023386,
+			"y": 6168.7195503526345,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#c28f36",
+				"size": 24,
+				"w": 454.27502589587016,
+				"text": "With the Frame tool selected, click anywhere on the canvas, or click and drag to create a Frame.",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2U",
+			"id": "shape:OArsSo0wqikyz0MFpmwgg",
+			"typeName": "shape"
+		},
+		"shape:8DpB3M4RvK0QJHUnFcwva": {
+			"x": -750,
+			"y": 4140,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"type": "imageSvg",
+			"props": {
+				"w": 1866.857142857143,
+				"h": 330,
+				"assetId": "asset:17296285",
+				"playing": true,
+				"url": "",
+				"crop": null,
+				"eraserSegments": [],
+				"number": 7,
+				"name": "Screenshot 2024-04-05 at 7.23.15 PM",
+				"isDimensionLinked": true,
+				"isFlippedH": false,
+				"isFlippedV": false,
+				"blur": 0,
+				"grayscale": 0,
+				"contrast": 100,
+				"brightness": 100,
+				"saturate": 100,
+				"sepia": 0,
+				"hueRotate": 0,
+				"invert": 0,
+				"opacity": 100
+			},
+			"index": "b2V",
+			"id": "shape:8DpB3M4RvK0QJHUnFcwva",
+			"typeName": "shape"
+		},
+		"shape:m_VKnpJNV1SaZAXCxfWd4": {
+			"x": -2296.3929206023386,
+			"y": 3888.7195503526345,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "frame",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2W",
+			"props": {
+				"w": 1024,
+				"h": 1024,
+				"name": "Frame",
+				"number": 12,
+				"shapesUnder": [],
+				"status": "active",
+				"pendingGenerationIds": [],
+				"generationStatus": "idle",
+				"prompt": "A girl with blue hair, wearing a denim jacket, a lush green forest in the background",
+				"scaleContent": true,
+				"isDimensionLinked": false
+			},
+			"id": "shape:m_VKnpJNV1SaZAXCxfWd4",
+			"typeName": "shape"
+		},
+		"shape:wa8Q2JgymmcjhhoYJNdUS": {
+			"x": 0,
+			"y": 0,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"parentId": "shape:m_VKnpJNV1SaZAXCxfWd4",
+			"type": "imageSvg",
+			"props": {
+				"w": 1024,
+				"h": 1024,
+				"assetId": "asset:17394050",
+				"playing": true,
+				"url": "",
+				"crop": null,
+				"eraserSegments": [],
+				"number": 36,
+				"name": "A girl with blue hair, wearin...",
+				"isDimensionLinked": true,
+				"isFlippedH": false,
+				"isFlippedV": false,
+				"blur": 0,
+				"grayscale": 0,
+				"contrast": 100,
+				"brightness": 100,
+				"saturate": 100,
+				"sepia": 0,
+				"hueRotate": 0,
+				"invert": 0,
+				"opacity": 100
+			},
+			"index": "a2",
+			"id": "shape:wa8Q2JgymmcjhhoYJNdUS",
+			"typeName": "shape"
+		},
+		"shape:MaiZ3Mp5v5bu7x8eLFJnt": {
+			"x": -1046.3929206023386,
+			"y": 3488.7195503526345,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customArrow",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2X",
+			"props": {
+				"dash": "draw",
+				"size": "m",
+				"fill": "none",
+				"color": "black",
+				"labelColor": "black",
+				"bend": -94.27272343737505,
+				"start": {
+					"type": "point",
+					"x": -387.14316094192327,
+					"y": 73.82749171269279
+				},
+				"end": {
+					"type": "point",
+					"x": -289.1166926538863,
+					"y": 350.78640880088824
+				},
+				"arrowheadStart": "none",
+				"arrowheadEnd": "arrow",
+				"text": "",
+				"font": "draw"
+			},
+			"id": "shape:MaiZ3Mp5v5bu7x8eLFJnt",
+			"typeName": "shape"
+		},
+		"shape:_FwN67BHaWnXGzhnM7Z9y": {
+			"x": -426.39292060233856,
+			"y": 3478.7195503526345,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customArrow",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2Y",
+			"props": {
+				"dash": "draw",
+				"size": "m",
+				"fill": "none",
+				"color": "black",
+				"labelColor": "black",
+				"bend": 99.13833750847583,
+				"start": {
+					"type": "point",
+					"x": 147.06470135651762,
+					"y": 275.9457436114826
+				},
+				"end": {
+					"type": "point",
+					"x": -1.3292255224669134,
+					"y": 673.2269116269053
+				},
+				"arrowheadStart": "none",
+				"arrowheadEnd": "arrow",
+				"text": "",
+				"font": "draw"
+			},
+			"id": "shape:_FwN67BHaWnXGzhnM7Z9y",
+			"typeName": "shape"
+		},
+		"shape:mdJ6ECSXplBMrgalBCRbA": {
+			"x": -1760.341263465023,
+			"y": 8867.049373364021,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#328ffc",
+				"size": 40,
+				"w": 467.7385559726841,
+				"text": "GENERATING AN IMAGE",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2a",
+			"id": "shape:mdJ6ECSXplBMrgalBCRbA",
+			"typeName": "shape"
+		},
+		"shape:MObnJDabkcLjS677sjBrg": {
+			"x": -3585.9665159233045,
+			"y": 9327.017805647778,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 287.88359199215114,
+				"text": "1. Select a Frame",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2c",
+			"id": "shape:MObnJDabkcLjS677sjBrg",
+			"typeName": "shape"
+		},
+		"shape:t71PMrVZXxHqM0OMhAH2I": {
+			"x": -1359.3649376446629,
+			"y": 13457.97836217619,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#c28f36",
+				"size": 24,
+				"w": 396.1700807231455,
+				"text": "Click on this frame, write a prompt and click Generate. Then Apply your generated image if you like it.",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2m",
+			"id": "shape:t71PMrVZXxHqM0OMhAH2I",
+			"typeName": "shape"
+		},
+		"shape:OBOclBWKLhMV39E3smJ_9": {
+			"x": -2269.364937644663,
+			"y": 9757.978362176193,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 270.4521084403315,
+				"text": "2. Describe the scene you want to create by writing a Prompt in the right-side  panel",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2p",
+			"id": "shape:OBOclBWKLhMV39E3smJ_9",
+			"typeName": "shape"
+		},
+		"shape:ATd2vu1ziwHLCcLYZ8BQ4": {
+			"x": 1450.6350623553371,
+			"y": 10337.978362176193,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 253.54885166281184,
+				"text": "5. Click on the 'Apply' button once your to set the image onto the generation frame",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2s",
+			"id": "shape:ATd2vu1ziwHLCcLYZ8BQ4",
+			"typeName": "shape"
+		},
+		"shape:GSnIACe70Bm_vdYU11NSy": {
+			"x": -3555.9665159233045,
+			"y": 9757.017805647778,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "frame",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2u",
+			"props": {
+				"w": 1024,
+				"h": 1024,
+				"name": "Frame",
+				"number": 28,
+				"shapesUnder": [],
+				"status": "active",
+				"pendingGenerationIds": [],
+				"generationStatus": "idle",
+				"prompt": "@[Brad](CHAfUSQ9mFaqKK6n5ad) short blond hair, mustache \nwearing a black jacket, side profile portrait shot",
+				"scaleContent": true,
+				"isDimensionLinked": false
+			},
+			"id": "shape:GSnIACe70Bm_vdYU11NSy",
+			"typeName": "shape"
+		},
+		"shape:w1uPw-U_IJnDKV9I1wfx1": {
+			"x": 0,
+			"y": 0,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"parentId": "shape:GSnIACe70Bm_vdYU11NSy",
+			"type": "imageSvg",
+			"props": {
+				"w": 1024,
+				"h": 1024,
+				"assetId": "asset:17394398",
+				"playing": true,
+				"url": "",
+				"crop": null,
+				"eraserSegments": [],
+				"number": 38,
+				"name": "Brad short blond hair, mustac...",
+				"isDimensionLinked": true,
+				"isFlippedH": false,
+				"isFlippedV": false,
+				"blur": 0,
+				"grayscale": 0,
+				"contrast": 100,
+				"brightness": 100,
+				"saturate": 100,
+				"sepia": 0,
+				"hueRotate": 0,
+				"invert": 0,
+				"opacity": 100
+			},
+			"index": "a2",
+			"id": "shape:w1uPw-U_IJnDKV9I1wfx1",
+			"typeName": "shape"
+		},
+		"shape:WxB28WBW_9KLyg_9dA3OS": {
+			"x": 333.9683956886656,
+			"y": 10947.978362176193,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customArrow",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b2x",
+			"props": {
+				"dash": "draw",
+				"size": "m",
+				"fill": "none",
+				"color": "black",
+				"labelColor": "black",
+				"bend": 23.837756249627265,
+				"start": {
+					"type": "point",
+					"x": -1947.7278857779747,
+					"y": -544.6648137866805
+				},
+				"end": {
+					"type": "point",
+					"x": -1541.560001900376,
+					"y": -25.061449942775653
+				},
+				"arrowheadStart": "none",
+				"arrowheadEnd": "arrow",
+				"text": "",
+				"font": "draw"
+			},
+			"id": "shape:WxB28WBW_9KLyg_9dA3OS",
+			"typeName": "shape"
+		},
+		"shape:CdSrW5bCoWZlSGW9pC_Vf": {
+			"x": -1170,
+			"y": 9480,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"type": "imageSvg",
+			"props": {
+				"w": 980.2233716239876,
+				"h": 2960.674673476534,
+				"assetId": "asset:17394449",
+				"playing": true,
+				"url": "",
+				"crop": null,
+				"eraserSegments": [],
+				"number": 39,
+				"name": "Screenshot 2024-04-07 at 1.26.14 PM",
+				"isDimensionLinked": true,
+				"isFlippedH": false,
+				"isFlippedV": false,
+				"blur": 0,
+				"grayscale": 0,
+				"contrast": 100,
+				"brightness": 100,
+				"saturate": 100,
+				"sepia": 0,
+				"hueRotate": 0,
+				"invert": 0,
+				"opacity": 100
+			},
+			"index": "b2z",
+			"id": "shape:CdSrW5bCoWZlSGW9pC_Vf",
+			"typeName": "shape"
+		},
+		"shape:2drgWOY4CsI2JTI9Psx31": {
+			"x": 207.30172902200866,
+			"y": 10154.645028842857,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"type": "imageSvg",
+			"props": {
+				"w": 990.2233716239862,
+				"h": 1602.8524413162263,
+				"assetId": "asset:17394537",
+				"playing": true,
+				"url": "",
+				"crop": {
+					"topLeft": {
+						"x": 0,
+						"y": 0.047575102237506516
+					},
+					"bottomRight": {
+						"x": 1,
+						"y": 0.5834886489094155
+					}
+				},
+				"eraserSegments": [],
+				"number": 39,
+				"name": "Screenshot 2024-04-07 at 1.29.21 PM",
+				"isDimensionLinked": true,
+				"isFlippedH": false,
+				"isFlippedV": false,
+				"blur": 0,
+				"grayscale": 0,
+				"contrast": 100,
+				"brightness": 100,
+				"saturate": 100,
+				"sepia": 0,
+				"hueRotate": 0,
+				"invert": 0,
+				"opacity": 100
+			},
+			"index": "b30",
+			"id": "shape:2drgWOY4CsI2JTI9Psx31",
+			"typeName": "shape"
+		},
+		"shape:dKuW81SUzwRYOWG8519k-": {
+			"x": 1790.6350623553374,
+			"y": 11707.978362176193,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customArrow",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b32",
+			"props": {
+				"dash": "draw",
+				"size": "m",
+				"fill": "none",
+				"color": "black",
+				"labelColor": "black",
+				"bend": -131.38302304792646,
+				"start": {
+					"type": "point",
+					"x": -312.6990028511791,
+					"y": -1110.1405318885145
+				},
+				"end": {
+					"type": "point",
+					"x": -696.4444848169514,
+					"y": -299.66209579599945
+				},
+				"arrowheadStart": "none",
+				"arrowheadEnd": "arrow",
+				"text": "",
+				"font": "draw"
+			},
+			"id": "shape:dKuW81SUzwRYOWG8519k-",
+			"typeName": "shape"
+		},
+		"shape:6lPlbh-CYlyRaKcYYet7j": {
+			"x": -1291.3929206023386,
+			"y": 17128.719550352624,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#328ffc",
+				"size": 40,
+				"w": 446.68690155550513,
+				"text": "EDITING AN IMAGE",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b37",
+			"id": "shape:6lPlbh-CYlyRaKcYYet7j",
+			"typeName": "shape"
+		},
+		"shape:kxq_0NbI6NQgK1HSNRp2X": {
+			"x": -2061.3929206023386,
+			"y": 17408.719550352624,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 853.0367887632249,
+				"text": "Sometimes, your text-to-image generation may give you exactly the image you want. You can easily edit your images.",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3B",
+			"id": "shape:kxq_0NbI6NQgK1HSNRp2X",
+			"typeName": "shape"
+		},
+		"shape:dHenVgZdXbo1r8vAb-FPa": {
+			"x": 1695.1070793976617,
+			"y": 20437.219550352624,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customArrow",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3K",
+			"props": {
+				"dash": "draw",
+				"size": "m",
+				"fill": "none",
+				"color": "black",
+				"labelColor": "black",
+				"bend": -38.60918638822797,
+				"start": {
+					"type": "point",
+					"x": -908.7815293608,
+					"y": -1836.7072151917146
+				},
+				"end": {
+					"type": "point",
+					"x": -1502.9181325335296,
+					"y": -1961.7528208692675
+				},
+				"arrowheadStart": "none",
+				"arrowheadEnd": "arrow",
+				"text": "",
+				"font": "draw"
+			},
+			"id": "shape:dHenVgZdXbo1r8vAb-FPa",
+			"typeName": "shape"
+		},
+		"shape:TcGAF0tLMuBgRkCIO-1Bh": {
+			"x": 695.1070793976614,
+			"y": 18417.219550352624,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 279.5640202969652,
+				"text": "You may want to modify the Edit Strength. A higher strength means the masked area changes more.",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3O",
+			"id": "shape:TcGAF0tLMuBgRkCIO-1Bh",
+			"typeName": "shape"
+		},
+		"shape:JoCxJ68iPcaeNgHWlnsOk": {
+			"x": 2853.6070793976614,
+			"y": 18698.719550352624,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "frame",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3S",
+			"props": {
+				"w": 1024,
+				"h": 1024,
+				"name": "Frame",
+				"number": 30,
+				"shapesUnder": [],
+				"status": "active",
+				"pendingGenerationIds": [],
+				"generationStatus": "idle",
+				"prompt": "@[Becca](CHAfUSQ9mFaqKK6n5ac) short brown hair ",
+				"scaleContent": true,
+				"isDimensionLinked": false
+			},
+			"id": "shape:JoCxJ68iPcaeNgHWlnsOk",
+			"typeName": "shape"
+		},
+		"shape:Tgi5wE_lkHERgDrXEedqj": {
+			"x": 0,
+			"y": 0,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"parentId": "shape:JoCxJ68iPcaeNgHWlnsOk",
+			"type": "imageSvg",
+			"props": {
+				"w": 1024,
+				"h": 1024,
+				"assetId": "asset:17396987",
+				"playing": true,
+				"url": "",
+				"crop": null,
+				"eraserSegments": [],
+				"number": 45,
+				"name": "Becca short brown hair  ",
+				"isDimensionLinked": true,
+				"isFlippedH": false,
+				"isFlippedV": false,
+				"blur": 0,
+				"grayscale": 0,
+				"contrast": 100,
+				"brightness": 100,
+				"saturate": 100,
+				"sepia": 0,
+				"hueRotate": 0,
+				"invert": 0,
+				"opacity": 100
+			},
+			"index": "a2",
+			"id": "shape:Tgi5wE_lkHERgDrXEedqj",
+			"typeName": "shape"
+		},
+		"shape:HRtvlC8J50OyE8tHtq_0a": {
+			"x": -852.3929206023386,
+			"y": 18412.219550352624,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"type": "imageSvg",
+			"props": {
+				"w": 996.3077968068683,
+				"h": 752.9202166695277,
+				"assetId": "asset:17397100",
+				"playing": true,
+				"url": "",
+				"crop": {
+					"topLeft": {
+						"x": 0,
+						"y": 0.41692645810250983
+					},
+					"bottomRight": {
+						"x": 1,
+						"y": 0.6671278919381931
+					}
+				},
+				"eraserSegments": [],
+				"number": 46,
+				"name": "Screenshot 2024-04-07 at 3.31.53 PM",
+				"isDimensionLinked": true,
+				"isFlippedH": false,
+				"isFlippedV": false,
+				"blur": 0,
+				"grayscale": 0,
+				"contrast": 100,
+				"brightness": 100,
+				"saturate": 100,
+				"sepia": 0,
+				"hueRotate": 0,
+				"invert": 0,
+				"opacity": 100
+			},
+			"index": "a2",
+			"id": "shape:HRtvlC8J50OyE8tHtq_0a",
+			"typeName": "shape"
+		},
+		"shape:xR23B3_lunb2v_KoDJNrQ": {
+			"x": -3590,
+			"y": 19480,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "frame",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3W",
+			"props": {
+				"w": 1024,
+				"h": 1024,
+				"name": "Frame",
+				"number": 30,
+				"shapesUnder": [],
+				"status": "active",
+				"pendingGenerationIds": [],
+				"generationStatus": "idle",
+				"prompt": "@[Brad](CHAfUSQ9mFaqKK6n5ad) short blond hair, mustache ",
+				"scaleContent": true,
+				"isDimensionLinked": false
+			},
+			"id": "shape:xR23B3_lunb2v_KoDJNrQ",
+			"typeName": "shape"
+		},
+		"shape:F3lZx6q3oX32UC7Aq2eBd": {
+			"x": 0,
+			"y": 0,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"parentId": "shape:xR23B3_lunb2v_KoDJNrQ",
+			"type": "imageSvg",
+			"props": {
+				"w": 1024,
+				"h": 1024,
+				"assetId": "asset:17396321",
+				"playing": true,
+				"url": "",
+				"crop": null,
+				"eraserSegments": [],
+				"number": 43,
+				"name": "Brad short blond hair, mustac...",
+				"isDimensionLinked": true,
+				"isFlippedH": false,
+				"isFlippedV": false,
+				"blur": 0,
+				"grayscale": 0,
+				"contrast": 100,
+				"brightness": 100,
+				"saturate": 100,
+				"sepia": 0,
+				"hueRotate": 0,
+				"invert": 0,
+				"opacity": 100
+			},
+			"index": "a2",
+			"id": "shape:F3lZx6q3oX32UC7Aq2eBd",
+			"typeName": "shape"
+		},
+		"shape:5a-T7EB4s0wFZXmIR72zB": {
+			"x": 468.61904790624976,
+			"y": 66.92573032686505,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "mask",
+			"props": {
+				"segments": [{
+					"type": "free",
+					"width": 200,
+					"points": [{
+						"x": 0,
+						"y": 0,
+						"z": 0.5
+					}, {
+						"x": -23.06,
+						"y": 1.45,
+						"z": 0.5
+					}, {
+						"x": -33.76,
+						"y": 3.01,
+						"z": 0.5
+					}, {
+						"x": -51.6,
+						"y": 4.91,
+						"z": 0.5
+					}, {
+						"x": -70.03,
+						"y": 4.91,
+						"z": 0.5
+					}, {
+						"x": -92.7,
+						"y": 4.91,
+						"z": 0.5
+					}, {
+						"x": -105.17,
+						"y": 4.91,
+						"z": 0.5
+					}, {
+						"x": -115.72,
+						"y": 4.91,
+						"z": 0.5
+					}, {
+						"x": -121.3,
+						"y": 4.91,
+						"z": 0.5
+					}, {
+						"x": -125.12,
+						"y": 4.91,
+						"z": 0.5
+					}, {
+						"x": -127.92,
+						"y": 6.57,
+						"z": 0.5
+					}, {
+						"x": -132,
+						"y": 12.36,
+						"z": 0.5
+					}, {
+						"x": -135.55,
+						"y": 18.1,
+						"z": 0.5
+					}, {
+						"x": -142.2,
+						"y": 33.74,
+						"z": 0.5
+					}, {
+						"x": -147.43,
+						"y": 47.55,
+						"z": 0.5
+					}, {
+						"x": -154.77,
+						"y": 65.8,
+						"z": 0.5
+					}, {
+						"x": -161.86,
+						"y": 91.04,
+						"z": 0.5
+					}, {
+						"x": -168.15,
+						"y": 109.85,
+						"z": 0.5
+					}, {
+						"x": -171.26,
+						"y": 123.27,
+						"z": 0.5
+					}, {
+						"x": -174.68,
+						"y": 141.31,
+						"z": 0.5
+					}, {
+						"x": -175.82,
+						"y": 152.12,
+						"z": 0.5
+					}, {
+						"x": -177.23,
+						"y": 161.22,
+						"z": 0.5
+					}, {
+						"x": -177.38,
+						"y": 170.72,
+						"z": 0.5
+					}, {
+						"x": -177.42,
+						"y": 180.09,
+						"z": 0.5
+					}, {
+						"x": -177.46,
+						"y": 188.04,
+						"z": 0.5
+					}, {
+						"x": -177.46,
+						"y": 195.65,
+						"z": 0.5
+					}, {
+						"x": -177.46,
+						"y": 204.94,
+						"z": 0.5
+					}, {
+						"x": -177.46,
+						"y": 214.21,
+						"z": 0.5
+					}, {
+						"x": -177.46,
+						"y": 229.87,
+						"z": 0.5
+					}, {
+						"x": -177.46,
+						"y": 240.07,
+						"z": 0.5
+					}, {
+						"x": -177.46,
+						"y": 250.87,
+						"z": 0.5
+					}, {
+						"x": -177.46,
+						"y": 263.81,
+						"z": 0.5
+					}, {
+						"x": -177.46,
+						"y": 270.78,
+						"z": 0.5
+					}, {
+						"x": -176.84,
+						"y": 276.59,
+						"z": 0.5
+					}, {
+						"x": -174.18,
+						"y": 282.4,
+						"z": 0.5
+					}, {
+						"x": -171.32,
+						"y": 288.18,
+						"z": 0.5
+					}, {
+						"x": -168.42,
+						"y": 294.01,
+						"z": 0.5
+					}, {
+						"x": -163.3,
+						"y": 303.49,
+						"z": 0.5
+					}, {
+						"x": -157.26,
+						"y": 311.99,
+						"z": 0.5
+					}, {
+						"x": -142.33,
+						"y": 329.04,
+						"z": 0.5
+					}, {
+						"x": -132.54,
+						"y": 338.97,
+						"z": 0.5
+					}, {
+						"x": -122,
+						"y": 350.34,
+						"z": 0.5
+					}, {
+						"x": -111.51,
+						"y": 360.95,
+						"z": 0.5
+					}, {
+						"x": -102.1,
+						"y": 370.99,
+						"z": 0.5
+					}, {
+						"x": -93.07,
+						"y": 379.49,
+						"z": 0.5
+					}, {
+						"x": -80.88,
+						"y": 390.07,
+						"z": 0.5
+					}, {
+						"x": -75.78,
+						"y": 393.76,
+						"z": 0.5
+					}, {
+						"x": -71.86,
+						"y": 397.64,
+						"z": 0.5
+					}, {
+						"x": -66.76,
+						"y": 399.55,
+						"z": 0.5
+					}, {
+						"x": -60.35,
+						"y": 400.56,
+						"z": 0.5
+					}, {
+						"x": -52.12,
+						"y": 401.95,
+						"z": 0.5
+					}, {
+						"x": -43.32,
+						"y": 404.19,
+						"z": 0.5
+					}, {
+						"x": -30.2,
+						"y": 407.76,
+						"z": 0.5
+					}, {
+						"x": -19.68,
+						"y": 409.27,
+						"z": 0.5
+					}, {
+						"x": -9.44,
+						"y": 410.66,
+						"z": 0.5
+					}, {
+						"x": -4.07,
+						"y": 410.66,
+						"z": 0.5
+					}, {
+						"x": 3.34,
+						"y": 410.66,
+						"z": 0.5
+					}, {
+						"x": 8.79,
+						"y": 410.66,
+						"z": 0.5
+					}, {
+						"x": 13,
+						"y": 410.66,
+						"z": 0.5
+					}, {
+						"x": 20.84,
+						"y": 410.66,
+						"z": 0.5
+					}, {
+						"x": 32.89,
+						"y": 410.66,
+						"z": 0.5
+					}, {
+						"x": 46.39,
+						"y": 409.92,
+						"z": 0.5
+					}, {
+						"x": 59.39,
+						"y": 407.45,
+						"z": 0.5
+					}, {
+						"x": 73.14,
+						"y": 404.23,
+						"z": 0.5
+					}, {
+						"x": 79.12,
+						"y": 402,
+						"z": 0.5
+					}, {
+						"x": 84.8,
+						"y": 399.15,
+						"z": 0.5
+					}, {
+						"x": 90.46,
+						"y": 394.16,
+						"z": 0.5
+					}, {
+						"x": 99.25,
+						"y": 383.77,
+						"z": 0.5
+					}, {
+						"x": 106.7,
+						"y": 374.39,
+						"z": 0.5
+					}, {
+						"x": 118.62,
+						"y": 357.97,
+						"z": 0.5
+					}, {
+						"x": 136.48,
+						"y": 332.42,
+						"z": 0.5
+					}, {
+						"x": 148.63,
+						"y": 317.9,
+						"z": 0.5
+					}, {
+						"x": 160.23,
+						"y": 305.96,
+						"z": 0.5
+					}, {
+						"x": 167.86,
+						"y": 296.87,
+						"z": 0.5
+					}, {
+						"x": 173.19,
+						"y": 291.36,
+						"z": 0.5
+					}, {
+						"x": 176.13,
+						"y": 286.32,
+						"z": 0.5
+					}, {
+						"x": 179.08,
+						"y": 279.6,
+						"z": 0.5
+					}, {
+						"x": 183.78,
+						"y": 264.58,
+						"z": 0.5
+					}, {
+						"x": 184.61,
+						"y": 252.14,
+						"z": 0.5
+					}, {
+						"x": 185.76,
+						"y": 243.43,
+						"z": 0.5
+					}, {
+						"x": 186.19,
+						"y": 231.94,
+						"z": 0.5
+					}, {
+						"x": 186.25,
+						"y": 214.66,
+						"z": 0.5
+					}, {
+						"x": 186.25,
+						"y": 202.57,
+						"z": 0.5
+					}, {
+						"x": 186.25,
+						"y": 189.88,
+						"z": 0.5
+					}, {
+						"x": 186.25,
+						"y": 177.19,
+						"z": 0.5
+					}, {
+						"x": 186.25,
+						"y": 165.18,
+						"z": 0.5
+					}, {
+						"x": 186.25,
+						"y": 151.6,
+						"z": 0.5
+					}, {
+						"x": 185.42,
+						"y": 137.56,
+						"z": 0.5
+					}, {
+						"x": 180.24,
+						"y": 122.65,
+						"z": 0.5
+					}, {
+						"x": 174.25,
+						"y": 107.94,
+						"z": 0.5
+					}, {
+						"x": 167.44,
+						"y": 93.86,
+						"z": 0.5
+					}, {
+						"x": 163.05,
+						"y": 86.85,
+						"z": 0.5
+					}, {
+						"x": 159.08,
+						"y": 80.18,
+						"z": 0.5
+					}, {
+						"x": 153.47,
+						"y": 71.28,
+						"z": 0.5
+					}, {
+						"x": 147.55,
+						"y": 62.4,
+						"z": 0.5
+					}, {
+						"x": 141.4,
+						"y": 53.21,
+						"z": 0.5
+					}, {
+						"x": 136.5,
+						"y": 44.38,
+						"z": 0.5
+					}, {
+						"x": 132.02,
+						"y": 38.82,
+						"z": 0.5
+					}, {
+						"x": 127.73,
+						"y": 34.45,
+						"z": 0.5
+					}, {
+						"x": 121.94,
+						"y": 31.42,
+						"z": 0.5
+					}, {
+						"x": 111.51,
+						"y": 27.67,
+						"z": 0.5
+					}, {
+						"x": 103.07,
+						"y": 27.66,
+						"z": 0.5
+					}, {
+						"x": 85.26,
+						"y": 27.66,
+						"z": 0.5
+					}, {
+						"x": 80.01,
+						"y": 27.66,
+						"z": 0.5
+					}, {
+						"x": 59.64,
+						"y": 27.66,
+						"z": 0.5
+					}, {
+						"x": 47.55,
+						"y": 27.66,
+						"z": 0.5
+					}, {
+						"x": 35.67,
+						"y": 28.2,
+						"z": 0.5
+					}, {
+						"x": 27.73,
+						"y": 31,
+						"z": 0.5
+					}, {
+						"x": 22.15,
+						"y": 33.91,
+						"z": 0.5
+					}, {
+						"x": 19.33,
+						"y": 36.52,
+						"z": 0.5
+					}, {
+						"x": 16.67,
+						"y": 39.13,
+						"z": 0.5
+					}, {
+						"x": 12.51,
+						"y": 45.33,
+						"z": 0.5
+					}, {
+						"x": 6.16,
+						"y": 53.9,
+						"z": 0.5
+					}, {
+						"x": -3.15,
+						"y": 64.85,
+						"z": 0.5
+					}, {
+						"x": -11.41,
+						"y": 74.76,
+						"z": 0.5
+					}, {
+						"x": -17.36,
+						"y": 83,
+						"z": 0.5
+					}, {
+						"x": -22.52,
+						"y": 92.6,
+						"z": 0.5
+					}, {
+						"x": -25.59,
+						"y": 105.99,
+						"z": 0.5
+					}, {
+						"x": -25.9,
+						"y": 117.55,
+						"z": 0.5
+					}, {
+						"x": -25.96,
+						"y": 131.48,
+						"z": 0.5
+					}, {
+						"x": -25.99,
+						"y": 148.49,
+						"z": 0.5
+					}, {
+						"x": -26.01,
+						"y": 168.6,
+						"z": 0.5
+					}, {
+						"x": -26.01,
+						"y": 188.97,
+						"z": 0.5
+					}, {
+						"x": -26.01,
+						"y": 207.45,
+						"z": 0.5
+					}, {
+						"x": -26.01,
+						"y": 224.49,
+						"z": 0.5
+					}, {
+						"x": -25.34,
+						"y": 247.7,
+						"z": 0.5
+					}, {
+						"x": -22.27,
+						"y": 264.79,
+						"z": 0.5
+					}, {
+						"x": -16.03,
+						"y": 283.35,
+						"z": 0.5
+					}, {
+						"x": -8.85,
+						"y": 299.63,
+						"z": 0.5
+					}, {
+						"x": 2.59,
+						"y": 317.47,
+						"z": 0.5
+					}, {
+						"x": 15.7,
+						"y": 333.08,
+						"z": 0.5
+					}, {
+						"x": 29.16,
+						"y": 344.51,
+						"z": 0.5
+					}, {
+						"x": 41.08,
+						"y": 351.62,
+						"z": 0.5
+					}, {
+						"x": 54.92,
+						"y": 357.33,
+						"z": 0.5
+					}, {
+						"x": 60.87,
+						"y": 358.15,
+						"z": 0.5
+					}, {
+						"x": 65.76,
+						"y": 358.15,
+						"z": 0.5
+					}, {
+						"x": 70.62,
+						"y": 358.15,
+						"z": 0.5
+					}, {
+						"x": 80.65,
+						"y": 350.56,
+						"z": 0.5
+					}, {
+						"x": 88.8,
+						"y": 339.18,
+						"z": 0.5
+					}, {
+						"x": 97.62,
+						"y": 319.42,
+						"z": 0.5
+					}, {
+						"x": 106.55,
+						"y": 285.59,
+						"z": 0.5
+					}, {
+						"x": 110.78,
+						"y": 250.5,
+						"z": 0.5
+					}, {
+						"x": 112.44,
+						"y": 209.91,
+						"z": 0.5
+					}, {
+						"x": 112.57,
+						"y": 181.32,
+						"z": 0.5
+					}, {
+						"x": 111.84,
+						"y": 160.1,
+						"z": 0.5
+					}, {
+						"x": 108.21,
+						"y": 151.2,
+						"z": 0.5
+					}, {
+						"x": 95.77,
+						"y": 147.84,
+						"z": 0.5
+					}, {
+						"x": 82.25,
+						"y": 147.84,
+						"z": 0.5
+					}, {
+						"x": 65.16,
+						"y": 147.84,
+						"z": 0.5
+					}, {
+						"x": 39.53,
+						"y": 147.84,
+						"z": 0.5
+					}, {
+						"x": 26.23,
+						"y": 149.84,
+						"z": 0.5
+					}, {
+						"x": 13.29,
+						"y": 154.96,
+						"z": 0.5
+					}, {
+						"x": 5.29,
+						"y": 159.69,
+						"z": 0.5
+					}, {
+						"x": -0.12,
+						"y": 164.64,
+						"z": 0.5
+					}, {
+						"x": -1.35,
+						"y": 168.19,
+						"z": 0.5
+					}, {
+						"x": -1.49,
+						"y": 176.05,
+						"z": 0.5
+					}, {
+						"x": -1.53,
+						"y": 187.23,
+						"z": 0.5
+					}, {
+						"x": -1.53,
+						"y": 207.7,
+						"z": 0.5
+					}, {
+						"x": -4.56,
+						"y": 239.36,
+						"z": 0.5
+					}, {
+						"x": -5.62,
+						"y": 257.39,
+						"z": 0.5
+					}, {
+						"x": -5.62,
+						"y": 292.43,
+						"z": 0.5
+					}, {
+						"x": -5.62,
+						"y": 308.17,
+						"z": 0.5
+					}, {
+						"x": -4.4,
+						"y": 330.03,
+						"z": 0.5
+					}, {
+						"x": 1.06,
+						"y": 339.49,
+						"z": 0.5
+					}, {
+						"x": 6.86,
+						"y": 343.95,
+						"z": 0.5
+					}, {
+						"x": 11.14,
+						"y": 346.19,
+						"z": 0.5
+					}, {
+						"x": 15.41,
+						"y": 346.42,
+						"z": 0.5
+					}, {
+						"x": 30.61,
+						"y": 346.42,
+						"z": 0.5
+					}, {
+						"x": 42.24,
+						"y": 343.01,
+						"z": 0.5
+					}, {
+						"x": 47.64,
+						"y": 337.23,
+						"z": 0.5
+					}, {
+						"x": 53.51,
+						"y": 322.11,
+						"z": 0.5
+					}, {
+						"x": 57.96,
+						"y": 301.95,
+						"z": 0.5
+					}, {
+						"x": 58.32,
+						"y": 279.1,
+						"z": 0.5
+					}, {
+						"x": 58.32,
+						"y": 271.14,
+						"z": 0.5
+					}, {
+						"x": 58.32,
+						"y": 269.77,
+						"z": 0.5
+					}]
+				}],
+				"eraserSegments": [],
+				"fill": "none",
+				"isComplete": false,
+				"isClosed": false,
+				"isPen": false,
+				"colorHex": "green",
+				"strokeWidth": 200,
+				"eraserWidth": 40,
+				"opacity": 1,
+				"name": "Mask Layer",
+				"isSegment": false,
+				"dash": "draw",
+				"prompt": "@[Brad](CHAfUSQ9mFaqKK6n5ad) short blond hair, mustache  \nwearing a green shirt",
+				"negativePrompt": "",
+				"isGenerating": false,
+				"characterId": "",
+				"characterName": "",
+				"strength": 0.5,
+				"seed": -1,
+				"isVisible": true,
+				"selectedExpression": "",
+				"selectedExpressionStrength": 1,
+				"selectedCharacterPrompt": ""
+			},
+			"parentId": "shape:xR23B3_lunb2v_KoDJNrQ",
+			"index": "a5",
+			"id": "shape:5a-T7EB4s0wFZXmIR72zB",
+			"typeName": "shape"
+		},
+		"shape:rljo6AbZezSWzFf_6MVeA": {
+			"x": -1005.4554206023386,
+			"y": 21669.500331203606,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "frame",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3Z",
+			"props": {
+				"w": 1024,
+				"h": 1024,
+				"name": "Frame",
+				"number": 30,
+				"shapesUnder": [],
+				"status": "active",
+				"pendingGenerationIds": [],
+				"generationStatus": "idle",
+				"prompt": "a guy and a girl sitting in a restaurant",
+				"scaleContent": true,
+				"isDimensionLinked": false
+			},
+			"id": "shape:rljo6AbZezSWzFf_6MVeA",
+			"typeName": "shape"
+		},
+		"shape:B8dTbCVrwZ7uQ7Fy6s01j": {
+			"x": 0,
+			"y": 0,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"parentId": "shape:rljo6AbZezSWzFf_6MVeA",
+			"type": "imageSvg",
+			"props": {
+				"w": 1024,
+				"h": 1024,
+				"assetId": "asset:17397713",
+				"playing": true,
+				"url": "",
+				"crop": null,
+				"eraserSegments": [],
+				"number": 46,
+				"name": "a guy and a girl sitting in a...",
+				"isDimensionLinked": true,
+				"isFlippedH": false,
+				"isFlippedV": false,
+				"blur": 0,
+				"grayscale": 0,
+				"contrast": 100,
+				"brightness": 100,
+				"saturate": 100,
+				"sepia": 0,
+				"hueRotate": 0,
+				"invert": 0,
+				"opacity": 100
+			},
+			"index": "a2",
+			"id": "shape:B8dTbCVrwZ7uQ7Fy6s01j",
+			"typeName": "shape"
+		},
+		"shape:Qmbxl2j4E_LrvHufAPc59": {
+			"x": -2506.3929206023386,
+			"y": 3508.7195503526345,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 345.9885371648794,
+				"text": "This is a Frame.",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3b",
+			"id": "shape:Qmbxl2j4E_LrvHufAPc59",
+			"typeName": "shape"
+		},
+		"asset:17427966": {
+			"type": "image",
+			"props": {
+				"name": "red dashed square.png",
+				"mimeType": "image/webp",
+				"w": 2000,
+				"h": 2000,
+				"isAnimated": false,
+				"src": "https://dashtoon.ai/cdn-cgi/image/fit=scale-down/https://content.dashtoon.ai/user-uploaded-files/UPLYAVsCXCEjEirwRO1ZeneHW3h8H7xBNfR.webp"
+			},
+			"id": "asset:17427966",
+			"typeName": "asset"
+		},
+		"shape:20SreU2EWFH_evbZtd4qm": {
+			"x": -1156.3929206023386,
+			"y": 5743.7195503526345,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#f50000",
+				"size": 24,
+				"w": 287.88359199215114,
+				"text": "YOU TRY IT HERE\n⬇️",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": true,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3e",
+			"id": "shape:20SreU2EWFH_evbZtd4qm",
+			"typeName": "shape"
+		},
+		"shape:wip3pKmJvjrLKBSVJfKo5": {
+			"x": -2269.364937644663,
+			"y": 11987.978362176193,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 270.4521084403315,
+				"text": "3. Click on the Generate button.",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3f",
+			"id": "shape:wip3pKmJvjrLKBSVJfKo5",
+			"typeName": "shape"
+		},
+		"shape:ndu1ejQcdPBgjJx6pYFOQ": {
+			"x": -770,
+			"y": 12770,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customArrow",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3g",
+			"props": {
+				"dash": "draw",
+				"size": "m",
+				"fill": "none",
+				"color": "black",
+				"labelColor": "black",
+				"bend": 50.58561301651846,
+				"start": {
+					"type": "point",
+					"x": -804.6252340656501,
+					"y": -513.3637831262631
+				},
+				"end": {
+					"type": "point",
+					"x": -433.94737946474925,
+					"y": -498.31896885708375
+				},
+				"arrowheadStart": "none",
+				"arrowheadEnd": "arrow",
+				"text": "",
+				"font": "draw"
+			},
+			"id": "shape:ndu1ejQcdPBgjJx6pYFOQ",
+			"typeName": "shape"
+		},
+		"shape:qfmm4Uvld8OQvYOoANd-d": {
+			"x": -1079.3649376446629,
+			"y": 12957.97836217619,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#f50000",
+				"size": 24,
+				"w": 287.88359199215114,
+				"text": "YOU TRY IT HERE\n⬇️",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": true,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3h",
+			"id": "shape:qfmm4Uvld8OQvYOoANd-d",
+			"typeName": "shape"
+		},
+		"shape:893_3f5dnRisf0zgbcsQu": {
+			"x": -1119.3649376446629,
+			"y": 14207.97836217619,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "frame",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3i",
+			"props": {
+				"w": 1024,
+				"h": 1024,
+				"name": "Frame",
+				"number": 39,
+				"shapesUnder": [],
+				"status": "active",
+				"pendingGenerationIds": [],
+				"generationStatus": "idle",
+				"prompt": "",
+				"scaleContent": true,
+				"isDimensionLinked": false
+			},
+			"id": "shape:893_3f5dnRisf0zgbcsQu",
+			"typeName": "shape"
+		},
+		"shape:hZeiU-Z9LEvHe5VGEa0ME": {
+			"x": -1529.3649376446629,
+			"y": 13266.981364729889,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"type": "imageSvg",
+			"props": {
+				"w": 1789.999999999995,
+				"h": 2184.6626632617335,
+				"assetId": "asset:17427966",
+				"playing": true,
+				"url": "",
+				"crop": null,
+				"eraserSegments": [],
+				"number": 59,
+				"name": "red dashed square",
+				"isDimensionLinked": false,
+				"isFlippedH": false,
+				"isFlippedV": false,
+				"blur": 0,
+				"grayscale": 0,
+				"contrast": 100,
+				"brightness": 100,
+				"saturate": 100,
+				"sepia": 0,
+				"hueRotate": 0,
+				"invert": 0,
+				"opacity": 100
+			},
+			"index": "a3",
+			"id": "shape:hZeiU-Z9LEvHe5VGEa0ME",
+			"typeName": "shape"
+		},
+		"shape:cbH6To-yEUKQr7s1Y4GIW": {
+			"x": 210.63506235533714,
+			"y": 9447.978362176193,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 253.54885166281184,
+				"text": "4. ☕️ Sip some tea while Dashtoon AI generates your image.",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3j",
+			"id": "shape:cbH6To-yEUKQr7s1Y4GIW",
+			"typeName": "shape"
+		},
+		"shape:u4UACArUbIzzYKM1mWaBn": {
+			"x": -5172.392920602339,
+			"y": 18279.719550352624,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"type": "imageSvg",
+			"props": {
+				"w": 996.3077968068683,
+				"h": 531.0709989503218,
+				"assetId": "asset:17396529",
+				"playing": true,
+				"url": "",
+				"crop": {
+					"topLeft": {
+						"x": 0,
+						"y": 0.05141193387161494
+					},
+					"bottomRight": {
+						"x": 1,
+						"y": 0.22789109124326598
+					}
+				},
+				"eraserSegments": [],
+				"number": 44,
+				"name": "Screenshot 2024-04-07 at 3.04.33 PM",
+				"isDimensionLinked": true,
+				"isFlippedH": false,
+				"isFlippedV": false,
+				"blur": 0,
+				"grayscale": 0,
+				"contrast": 100,
+				"brightness": 100,
+				"saturate": 100,
+				"sepia": 0,
+				"hueRotate": 0,
+				"invert": 0,
+				"opacity": 100
+			},
+			"index": "b3k",
+			"id": "shape:u4UACArUbIzzYKM1mWaBn",
+			"typeName": "shape"
+		},
+		"shape:OGMe2UOa3Sr_qMyFRlhnl": {
+			"x": -5342.392920602339,
+			"y": 18029.719550352624,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 351.798551630573,
+				"text": "1. In the Edit menu, select the Mask tool.",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3l",
+			"id": "shape:OGMe2UOa3Sr_qMyFRlhnl",
+			"typeName": "shape"
+		},
+		"shape:hFrJihLIuY_zKQk-bLqRU": {
+			"x": -3508.6429206023386,
+			"y": 18034.719550352624,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 441.06935653843146,
+				"text": "2. Draw a mask around the part of the image you want to change or improve, such as this character's face.",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3m",
+			"id": "shape:hFrJihLIuY_zKQk-bLqRU",
+			"typeName": "shape"
+		},
+		"shape:5CSCUDE1BkGLVvyl8WVxJ": {
+			"x": -1172.3929206023386,
+			"y": 18032.219550352624,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 441.06935653843146,
+				"text": "3. Write a new prompt and hit Generate. You can select a new character too.",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3n",
+			"id": "shape:5CSCUDE1BkGLVvyl8WVxJ",
+			"typeName": "shape"
+		},
+		"shape:nKMVJVVjYU-nJmMzQAMPi": {
+			"x": 2533.6070793976614,
+			"y": 18038.719550352624,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#37c35a",
+				"size": 24,
+				"w": 441.06935653843146,
+				"text": "4. Apply the generated image. You can see that only the masked area will be changed",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3o",
+			"id": "shape:nKMVJVVjYU-nJmMzQAMPi",
+			"typeName": "shape"
+		},
+		"shape:Ni7nDux2x0bQY-XeSAbJY": {
+			"x": 0,
+			"y": 0,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"parentId": "shape:ma64ngT1LJ36MH4-pK0RD",
+			"type": "imageSvg",
+			"props": {
+				"w": 1310,
+				"h": 1740,
+				"assetId": "asset:17427966",
+				"playing": true,
+				"url": "",
+				"crop": null,
+				"eraserSegments": [],
+				"number": 59,
+				"name": "red dashed square",
+				"isDimensionLinked": false,
+				"isFlippedH": false,
+				"isFlippedV": false,
+				"blur": 0,
+				"grayscale": 0,
+				"contrast": 100,
+				"brightness": 100,
+				"saturate": 100,
+				"sepia": 0,
+				"hueRotate": 0,
+				"invert": 0,
+				"opacity": 100
+			},
+			"index": "a1",
+			"id": "shape:Ni7nDux2x0bQY-XeSAbJY",
+			"typeName": "shape"
+		},
+		"shape:JZlvsiQHXyOTrlyYh2s9w": {
+			"x": -1155.4554206023386,
+			"y": 20989.500331203606,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#c28f36",
+				"size": 24,
+				"w": 348.62967103636805,
+				"text": "Change one of the characters in this image into a different one.",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": false,
+				"scale": 3.7862526045934577,
+				"name": "Text"
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3u",
+			"id": "shape:JZlvsiQHXyOTrlyYh2s9w",
+			"typeName": "shape"
+		},
+		"shape:3eqQpGc695NnRuSGaxPwS": {
+			"x": -947.3304206023386,
+			"y": 20508.437268224792,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"type": "customText",
+			"props": {
+				"color": "#f50000",
+				"size": 24,
+				"w": 287.88359199215114,
+				"text": "YOU TRY IT HERE\n⬇️",
+				"font": "draw",
+				"align": "middle",
+				"autoSize": true,
+				"scale": 3.7862526045934577,
+				"name": "Text",
+				"status": "active",
+				"pendingGenerationIds": [],
+				"generationStatus": "idle",
+				"prompt": ""
+			},
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"index": "b3v",
+			"id": "shape:3eqQpGc695NnRuSGaxPwS",
+			"typeName": "shape"
+		},
+		"shape:ma64ngT1LJ36MH4-pK0RD": {
+			"x": 270,
+			"y": 20230,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"id": "shape:ma64ngT1LJ36MH4-pK0RD",
+			"type": "frame",
+			"parentId": "page:q5_KWxzyfVz5YWoxXaKlD",
+			"props": {
+				"w": 1310,
+				"h": 1740,
+				"name": "red dashed square",
+				"number": 7,
+				"shapesUnder": [],
+				"status": "active",
+				"pendingGenerationIds": [],
+				"generationStatus": "idle",
+				"prompt": "",
+				"scaleContent": true,
+				"isDimensionLinked": false,
+				"borderWidth": 20,
+				"borderColor": "#030303",
+				"shape": "rectangle"
+			},
+			"index": "b3x",
+			"typeName": "shape"
+		}
+	},
+	"schema": {
+		"schemaVersion": 1,
+		"storeVersion": 4,
+		"recordVersions": {
+			"asset": {
+				"version": 0,
+				"subTypeKey": "type",
+				"subTypeVersions": {
+					"image": 2,
+					"video": 2,
+					"bookmark": 0
+				}
+			},
+			"camera": {
+				"version": 0
+			},
+			"document": {
+				"version": 1
+			},
+			"instance": {
+				"version": 13
+			},
+			"instance_page_state": {
+				"version": 2
+			},
+			"page": {
+				"version": 0
+			},
+			"shape": {
+				"version": 2,
+				"subTypeKey": "type",
+				"subTypeVersions": {
+					"group": 0,
+					"bookmark": 1,
+					"embed": 1,
+					"image": 2,
+					"text": 1,
+					"video": 1,
+					"arrow": 0,
+					"draw": 0,
+					"frame": 0,
+					"geo": 0,
+					"line": 0,
+					"note": 0,
+					"highlight": 0,
+					"comment": 0,
+					"mask": 0,
+					"imageSvg": 0,
+					"customPage": 0,
+					"bubble": 0,
+					"customText": 0,
+					"speechBubble": 0,
+					"speechBubbleV2": 0,
+					"imageSegment": 0,
+					"customArrow": 0
+				}
+			},
+			"instance_presence": {
+				"version": 2
+			},
+			"pointer": {
+				"version": 0
+			}
+		}
+	}
+}
