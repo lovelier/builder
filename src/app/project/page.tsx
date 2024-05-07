@@ -3,6 +3,10 @@
 // import usePageStore from "@/store/page-store";
 // import AppEditor from "../../editors/app-editor";
 import useProjectStore from "@/store/project";
+import useStudioStore from "@/store/studio";
+import { Slot } from "@radix-ui/react-slot";
+import React from "react";
+
 import { CSSProperties, FunctionComponent } from "react";
 
 const getPositionStyle = (node: PositionProps): CSSProperties => {
@@ -341,24 +345,29 @@ const FrameView: FunctionComponent<{
   const style = getFrameStyle(node, parent);
 
   return (
-    <div
-      style={style}
-      dangerouslySetInnerHTML={
-        node.fillEnabled != false && node.fillType == "image" && !node.fillImage
-          ? {
-              __html:
-                '<div          data-framer-background-image-wrapper="true"          style="position: absolute; border-radius: inherit; inset: 0px; background-size: 16px 16px; background-image: repeating-linear-gradient(45deg, rgba(180, 180, 180, 0.8) 0px, rgba(180, 180, 180, 0.8) 1px, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 50%); border: 1px solid rgb(196, 196, 196);"></div>',
-            }
-          : undefined
-      }
-    >
-      {node.children?.map((item) => {
-        if (item.__class == "RichTextNode") {
-          return <RichTextView key={item.id} node={item} />;
+    <MouseEventWrapper node={node}>
+      <div
+        id={node.id}
+        style={style}
+        dangerouslySetInnerHTML={
+          node.fillEnabled != false &&
+          node.fillType == "image" &&
+          !node.fillImage
+            ? {
+                __html:
+                  '<div          data-framer-background-image-wrapper="true"          style="position: absolute; border-radius: inherit; inset: 0px; background-size: 16px 16px; background-image: repeating-linear-gradient(45deg, rgba(180, 180, 180, 0.8) 0px, rgba(180, 180, 180, 0.8) 1px, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 50%); border: 1px solid rgb(196, 196, 196);"></div>',
+              }
+            : undefined
         }
-        return <FrameView key={item.id} node={item} parent={node} />;
-      })}
-    </div>
+      >
+        {node.children?.map((item) => {
+          if (item.__class == "RichTextNode") {
+            return <RichTextView key={item.id} node={item} />;
+          }
+          return <FrameView key={item.id} node={item} parent={node} />;
+        })}
+      </div>
+    </MouseEventWrapper>
   );
 };
 
@@ -368,17 +377,28 @@ const RichTextView: FunctionComponent<{
 }> = ({ node, parent }) => {
   const style = getRichTextStyle(node, parent);
   return (
-    <div
-      style={style}
-      className="RichTextContainer"
-      dangerouslySetInnerHTML={node.html ? { __html: node.html } : undefined}
-    ></div>
+    <MouseEventWrapper node={node}>
+      <div
+        id={node.id}
+        style={style}
+        className="RichTextContainer"
+        dangerouslySetInnerHTML={node.html ? { __html: node.html } : undefined}
+        // onMouseOut={(e) => {
+        //   e.stopPropagation();
+        //   setHover(undefined);
+        // }}
+        // onClick={(e) => {
+        //   e.stopPropagation();
+        //   setSelected(node);
+        // }}
+      ></div>
+    </MouseEventWrapper>
   );
 };
 
 const BreakpointView: FunctionComponent<{ node: FrameNode }> = ({ node }) => {
   return (
-    <div className="relative scale-[.3]">
+    <div className="relative scale-[.3] origin-top-left">
       <header
         className="absolute w-full flex items-center min-h-8 rounded-xl p-3 text-[#0099ff] bg-[#0099ff19] will-change-transform font-semibold"
         style={{
@@ -398,8 +418,97 @@ export default function EditorPage() {
   const page = pages[0].children[0];
 
   return (
-    <div className="flex justify-center h-full overflow-auto">
-      <BreakpointView node={page} />
-    </div>
+    <>
+      <div className="absolute left-0 top-0 bottom-0 right-0">
+        <BreakpointView node={page} />
+      </div>
+      <div className="fixed left-0 top-0">
+        <HudView />
+      </div>
+    </>
   );
 }
+
+const HudView: FunctionComponent = () => {
+  const { hovered, selected } = useStudioStore((state) => ({
+    hovered: state.hovered,
+    selected: state.selected,
+  }));
+
+  return (
+    <>
+      {hovered && selected != hovered ? (
+        <SelectionView node={hovered!} isSelected={false} />
+      ) : undefined}
+      {selected ? (
+        <SelectionView node={selected!} isSelected={true} />
+      ) : undefined}
+    </>
+  );
+};
+
+const SelectionView: FunctionComponent<{
+  node: FrameNode;
+  isSelected: boolean;
+}> = ({ node, isSelected }) => {
+  const el = document.getElementById(node.id!);
+  const bounds = el?.getBoundingClientRect();
+  console.log(
+    "element bounds: " +
+      [
+        node.id,
+        bounds?.x,
+        bounds?.y,
+        bounds?.width,
+        bounds?.height,
+        bounds?.left,
+        bounds?.right,
+        bounds?.top,
+        bounds?.bottom,
+        isSelected,
+      ]
+  );
+  const style: CSSProperties = {
+    position: "absolute",
+    backgroundColor: "transparent", // #0099ff
+    opacity: 1,
+    willChange: "transform",
+    pointerEvents: "none",
+    border: "1px solid #0099ff",
+  };
+  style.transform = `translateX(${bounds?.x}px) translateY(${bounds?.y}px)`;
+  style.width = bounds?.width;
+  style.height = bounds?.height;
+
+  return <div style={style}></div>;
+  // return <div></div>;
+};
+
+const MouseEventWrapper: FunctionComponent<{
+  node: FrameNode;
+  children: React.ReactNode;
+}> = ({ node, children }) => {
+  const [setHover, setSelected] = useStudioStore((state) => [
+    state.setHover,
+    state.setSelected,
+  ]);
+
+  return (
+    <Slot
+      onMouseOver={(e) => {
+        e.stopPropagation();
+        setHover(node);
+      }}
+      // onMouseOut={(e) => {
+      //   e.stopPropagation();
+      //   setHover(undefined);
+      // }}
+      // onClick={(e) => {
+      //   e.stopPropagation();
+      //   setSelected(node);
+      // }}
+    >
+      {children}
+    </Slot>
+  );
+};
