@@ -5,7 +5,8 @@
 import useProjectStore from "@/store/project";
 import useStudioStore from "@/store/studio";
 import { Slot } from "@radix-ui/react-slot";
-import React from "react";
+import { useGesture } from "@use-gesture/react";
+import React, { ForwardedRef, forwardRef, useEffect, useState } from "react";
 
 import { CSSProperties, FunctionComponent } from "react";
 
@@ -398,7 +399,8 @@ const RichTextView: FunctionComponent<{
 
 const BreakpointView: FunctionComponent<{ node: FrameNode }> = ({ node }) => {
   return (
-    <div className="relative scale-[.3] origin-top-left">
+    // <div className="relative scale-[.3] origin-top-left">
+    <div className="relative">
       <header
         className="absolute w-full flex items-center min-h-8 rounded-xl p-3 text-[#0099ff] bg-[#0099ff19] will-change-transform font-semibold"
         style={{
@@ -413,21 +415,121 @@ const BreakpointView: FunctionComponent<{ node: FrameNode }> = ({ node }) => {
 };
 
 export default function EditorPage() {
+  useEffect(() => {
+    const handler = (e: Event) => e.preventDefault();
+    document.addEventListener("gesturestart", handler);
+    document.addEventListener("gesturechange", handler);
+    document.addEventListener("gestureend", handler);
+    return () => {
+      document.removeEventListener("gesturestart", handler);
+      document.removeEventListener("gesturechange", handler);
+      document.removeEventListener("gestureend", handler);
+    };
+  }, []);
+
+  const ref = React.useRef<HTMLDivElement>(null);
+  const targetRef = React.useRef<HTMLDivElement>(null);
+  const store = useStudioStore((state) => ({
+    x: state.x,
+    y: state.y,
+    scale: state.scale,
+    setScale: state.setScale,
+    setPosition: state.setPosition,
+  }));
+
+  useGesture(
+    {
+      onDrag: ({ pinching, cancel, offset: [x, y], ...rest }) => {
+        if (pinching) return cancel();
+        store.setPosition(x, y);
+      },
+      onPinch: ({
+        origin: [ox, oy],
+        first,
+        movement: [ms],
+        offset: [s, a],
+        memo,
+      }) => {
+        if (first) {
+          const { width, height, x, y } = ref.current!.getBoundingClientRect();
+          const tx = ox - (x + width / 2);
+          const ty = oy - (y + height / 2);
+          memo = [store.x, store.y, tx, ty];
+        }
+
+        const x = memo[0] - (ms - 1) * memo[2];
+        const y = memo[1] - (ms - 1) * memo[3];
+        store.setScale(s);
+        // setPosition(x, y);
+        return memo;
+      },
+    },
+    {
+      target: targetRef,
+      pinch: {
+        scaleBounds: { min: 0.01, max: 32 },
+        rubberband: false,
+        from: [store.scale, 0],
+      },
+      // drag:{initiaal:}
+    }
+  );
+
+  console.log(["scale", store.scale, "x", store.x, "y", store.y]);
+
   // return <AppEditor />;
   const pages = useProjectStore((state) => state.pages);
   const page = pages[0].children[0];
 
   return (
-    <>
-      <div className="absolute left-0 top-0 bottom-0 right-0">
+    <div
+      ref={targetRef}
+      className="absolute left-0 top-0 bottom-0 right-0 border-red-100 border-2"
+    >
+      <ViewContainer ref={ref}>
         <BreakpointView node={page} />
-      </div>
+      </ViewContainer>
+      {/* <div
+        ref={ref}
+        className="absolute"
+        style={{
+          transform: `scale(${scale}) translateX(${x}px) translateY(${y}py)`,
+          transformOrigin: "top left",
+          zIndex: scale,
+        }}
+      >
+        <BreakpointView node={page} />
+      </div> */}
       <div className="fixed left-0 top-0">
         <HudView />
       </div>
-    </>
+    </div>
   );
 }
+
+const ViewContainer = forwardRef(function ViewContainer(
+  props: { children: React.ReactNode },
+  ref
+) {
+  const { x, y, scale } = useStudioStore((state) => ({
+    x: state.x,
+    y: state.y,
+    scale: state.scale,
+  }));
+  console.log("View Container build:", "scale", scale, x, y);
+  return (
+    <div
+      ref={ref}
+      className="absolute"
+      style={{
+        transform: `scale(${scale})`,
+        transformOrigin: "top left",
+      }}
+    >
+      {props.children}
+    </div>
+  );
+});
 
 const HudView: FunctionComponent = () => {
   const { hovered, selected } = useStudioStore((state) => ({
@@ -499,10 +601,10 @@ const MouseEventWrapper: FunctionComponent<{
         e.stopPropagation();
         setHover(node);
       }}
-      // onMouseOut={(e) => {
-      //   e.stopPropagation();
-      //   setHover(undefined);
-      // }}
+      onMouseOut={(e) => {
+        e.stopPropagation();
+        setHover(undefined);
+      }}
       // onClick={(e) => {
       //   e.stopPropagation();
       //   setSelected(node);
