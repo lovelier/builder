@@ -415,6 +415,27 @@ const BreakpointView: FunctionComponent<{ node: FrameNode }> = ({ node }) => {
 };
 
 export default function EditorPage() {
+  // return <AppEditor />;
+  const pages = useProjectStore((state) => state.pages);
+  const page = pages[0].children[0];
+
+  return (
+    <div
+      className="absolute left-0 top-0 bottom-0 right-0"
+    >
+      <ViewContainer>
+        <BreakpointView node={page} />
+      </ViewContainer>
+      <div className="fixed left-0 top-0">
+        <HudView />
+      </div>
+    </div>
+  );
+}
+
+const ViewContainer:FunctionComponent<{
+  children: React.ReactNode
+}> = (props) => {
   useEffect(() => {
     const handler = (e: Event) => e.preventDefault();
     document.addEventListener("gesturestart", handler);
@@ -475,61 +496,25 @@ export default function EditorPage() {
     }
   );
 
-  console.log(["scale", store.scale, "x", store.x, "y", store.y]);
+  console.log("View Container build:", "scale", store.scale, store.x, store.y);
 
-  // return <AppEditor />;
-  const pages = useProjectStore((state) => state.pages);
-  const page = pages[0].children[0];
-
-  return (
-    <div
-      ref={targetRef}
-      className="absolute left-0 top-0 bottom-0 right-0 border-red-100 border-2"
-    >
-      <ViewContainer ref={ref}>
-        <BreakpointView node={page} />
-      </ViewContainer>
-      {/* <div
-        ref={ref}
-        className="absolute"
-        style={{
-          transform: `scale(${scale}) translateX(${x}px) translateY(${y}py)`,
-          transformOrigin: "top left",
-          zIndex: scale,
-        }}
-      >
-        <BreakpointView node={page} />
-      </div> */}
-      <div className="fixed left-0 top-0">
-        <HudView />
-      </div>
-    </div>
-  );
-}
-
-const ViewContainer = forwardRef(function ViewContainer(
-  props: { children: React.ReactNode },
-  ref
-) {
-  const { x, y, scale } = useStudioStore((state) => ({
-    x: state.x,
-    y: state.y,
-    scale: state.scale,
-  }));
-  console.log("View Container build:", "scale", scale, x, y);
-  return (
+  return (<div
+    ref={targetRef}
+    className="absolute left-0 top-0 bottom-0 right-0 border-red-100 border-2"
+  >
     <div
       ref={ref}
       className="absolute"
       style={{
-        transform: `scale(${scale})`,
+        transform: `scale(${store.scale})`,
         transformOrigin: "top left",
       }}
     >
       {props.children}
     </div>
+    </div>
   );
-});
+};
 
 const HudView: FunctionComponent = () => {
   const { hovered, selected } = useStudioStore((state) => ({
