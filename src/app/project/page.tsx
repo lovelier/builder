@@ -5,7 +5,7 @@
 import useProjectStore from "@/store/project";
 import useStudioStore from "@/store/studio";
 import { Slot } from "@radix-ui/react-slot";
-import { useGesture } from "@use-gesture/react";
+import { useGesture, useWheel } from "@use-gesture/react";
 import React, { ForwardedRef, forwardRef, useEffect, useState } from "react";
 
 import { CSSProperties, FunctionComponent } from "react";
@@ -420,9 +420,7 @@ export default function EditorPage() {
   const page = pages[0].children[0];
 
   return (
-    <div
-      className="absolute left-0 top-0 bottom-0 right-0"
-    >
+    <div className="absolute inset-0">
       <ViewContainer>
         <BreakpointView node={page} />
       </ViewContainer>
@@ -433,8 +431,8 @@ export default function EditorPage() {
   );
 }
 
-const ViewContainer:FunctionComponent<{
-  children: React.ReactNode
+const ViewContainer: FunctionComponent<{
+  children: React.ReactNode;
 }> = (props) => {
   useEffect(() => {
     const handler = (e: Event) => e.preventDefault();
@@ -449,7 +447,8 @@ const ViewContainer:FunctionComponent<{
   }, []);
 
   const ref = React.useRef<HTMLDivElement>(null);
-  const targetRef = React.useRef<HTMLDivElement>(null);
+  const pinchRef = React.useRef<HTMLDivElement>(null);
+  const wheelRef = React.useRef<HTMLDivElement>(null);
   const store = useStudioStore((state) => ({
     x: state.x,
     y: state.y,
@@ -458,60 +457,84 @@ const ViewContainer:FunctionComponent<{
     setPosition: state.setPosition,
   }));
 
+  // move
   useGesture(
     {
       onDrag: ({ pinching, cancel, offset: [x, y], ...rest }) => {
         if (pinching) return cancel();
         store.setPosition(x, y);
       },
+      onWheel: ({ delta: [dx, dy] }) => {
+        store.setPosition(store.x + dx * -1, store.y + dy * -1);
+      },
+    },
+    {
+      target: wheelRef,
+      drag: {
+        from: [store.x, store.y],
+      },
+      wheel: {
+        from: [store.x, store.y],
+      },
+    }
+  );
+  // pinch
+  useGesture(
+    {
       onPinch: ({
         origin: [ox, oy],
         first,
         movement: [ms],
         offset: [s, a],
         memo,
+        event,
       }) => {
+        // console.log("scale pinch:", event);
+        event.stopPropagation();
         if (first) {
           const { width, height, x, y } = ref.current!.getBoundingClientRect();
-          const tx = ox - (x + width / 2);
-          const ty = oy - (y + height / 2);
+          const tx = ox - x;
+          const ty = oy - y;
           memo = [store.x, store.y, tx, ty];
         }
 
         const x = memo[0] - (ms - 1) * memo[2];
         const y = memo[1] - (ms - 1) * memo[3];
         store.setScale(s);
-        // setPosition(x, y);
+        store.setPosition(x, y);
         return memo;
       },
     },
     {
-      target: targetRef,
+      target: pinchRef,
       pinch: {
         scaleBounds: { min: 0.01, max: 32 },
         rubberband: false,
         from: [store.scale, 0],
       },
-      // drag:{initiaal:}
     }
   );
 
-  console.log("View Container build:", "scale", store.scale, store.x, store.y);
+  // console.log("View Container build:", "scale", store.scale, store.x, store.y);
 
-  return (<div
-    ref={targetRef}
-    className="absolute left-0 top-0 bottom-0 right-0 border-red-100 border-2"
-  >
-    <div
-      ref={ref}
-      className="absolute"
-      style={{
-        transform: `scale(${store.scale})`,
-        transformOrigin: "top left",
-      }}
-    >
-      {props.children}
-    </div>
+  return (
+    <div ref={wheelRef} className="absolute inset-0 touch-none">
+      <div
+        ref={pinchRef}
+        className="absolute touch-none inset-0 border-red-100 border-2"
+      >
+        <div
+          ref={ref}
+          className="absolute"
+          style={{
+            transform: `translateX(${store.x}px) translateY(${store.y}px) scale(${store.scale})`,
+            transformOrigin: "top left",
+            willChange: "transform",
+          }}
+        >
+          {props.children}
+        </div>
+      </div>
     </div>
   );
 };
