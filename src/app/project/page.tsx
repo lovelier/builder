@@ -563,21 +563,21 @@ const SelectionView: FunctionComponent<{
 }> = ({ node, isSelected }) => {
   const el = document.getElementById(node.id!);
   const bounds = el?.getBoundingClientRect();
-  console.log(
-    "element bounds: " +
-      [
-        node.id,
-        bounds?.x,
-        bounds?.y,
-        bounds?.width,
-        bounds?.height,
-        bounds?.left,
-        bounds?.right,
-        bounds?.top,
-        bounds?.bottom,
-        isSelected,
-      ]
-  );
+  // console.log(
+  //   "element bounds: " +
+  //     [
+  //       node.id,
+  //       bounds?.x,
+  //       bounds?.y,
+  //       bounds?.width,
+  //       bounds?.height,
+  //       bounds?.left,
+  //       bounds?.right,
+  //       bounds?.top,
+  //       bounds?.bottom,
+  //       isSelected,
+  //     ]
+  // );
   const style: CSSProperties = {
     position: "absolute",
     backgroundColor: "transparent", // #0099ff
@@ -590,8 +590,28 @@ const SelectionView: FunctionComponent<{
   style.width = bounds?.width;
   style.height = bounds?.height;
 
-  return <div style={style}></div>;
-  // return <div></div>;
+  return (
+    <div style={style}>
+      {isSelected && (
+        <>
+          <div className="handle-rotate-tl"></div>
+          <div className="handle-rotate-tr"></div>
+          <div className="handle-rotate-bl"></div>
+          <div className="handle-rotate-br"></div>
+
+          <div className="handle-resize-tl handle-resize-round"></div>
+          <div className="handle-resize-tr handle-resize-round"></div>
+          <div className="handle-resize-bl handle-resize-round"></div>
+          <div className="handle-resize-br handle-resize-round"></div>
+
+          <div className="handle-resize-t"></div>
+          <div className="handle-resize-l"></div>
+          <div className="handle-resize-r"></div>
+          <div className="handle-resize-b"></div>
+        </>
+      )}
+    </div>
+  );
 };
 
 const MouseEventWrapper: FunctionComponent<{
@@ -613,10 +633,13 @@ const MouseEventWrapper: FunctionComponent<{
         e.stopPropagation();
         setHover(undefined);
       }}
-      // onClick={(e) => {
-      //   e.stopPropagation();
-      //   setSelected(node);
-      // }}
+      onMouseDown={(e) => {
+        console.log(e);
+      }}
+      onClick={(e) => {
+        e.stopPropagation();
+        setSelected(node);
+      }}
     >
       {children}
     </Slot>

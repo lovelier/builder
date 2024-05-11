@@ -58,6 +58,78 @@
   }
 }
 
+@layer components {
+  .handle-rotate-tl {
+    cursor: url("/cursors/rotate-tl.svg") 12 12, pointer;
+    pointer-events: auto;
+    @apply absolute w-5 h-5 bg-red-100 -left-4 -top-4;
+  }
+
+  .handle-rotate-tr {
+    cursor: url("/cursors/rotate-tr.svg") 12 12, pointer;
+    pointer-events: auto;
+    @apply absolute w-5 h-5 bg-red-100 -right-4 -top-4;
+  }
+
+  .handle-rotate-bl {
+    cursor: url("/cursors/rotate-bl.svg") 12 12, pointer;
+    pointer-events: auto;
+    @apply absolute w-5 h-5 bg-red-100 -left-4 -bottom-4;
+  }
+
+  .handle-rotate-br {
+    cursor: url("/cursors/rotate-br.svg") 12 12, pointer;
+    pointer-events: auto;
+    @apply absolute w-5 h-5 bg-red-100 -right-4 -bottom-4;
+  }
+
+  .handle-resize-round {
+    @apply absolute z-[1] rounded-lg w-[9px] h-[9px] bg-white border-[#0099ff] border-[1px];
+  }
+
+  .handle-resize-tl {
+    cursor: url("/cursors/resize-tl.svg") 12 12, pointer;
+    pointer-events: auto;
+    @apply -left-[4.5px] -top-[4.5px];
+  }
+  .handle-resize-tr {
+    cursor: url("/cursors/resize-tr.svg") 12 12, pointer;
+    pointer-events: auto;
+    @apply -right-[4.5px] -top-[4.5px];
+  }
+  .handle-resize-bl {
+    cursor: url("/cursors/resize-bl.svg") 12 12, pointer;
+    pointer-events: auto;
+    @apply -left-[4.5px] -bottom-[4.5px];
+  }
+  .handle-resize-br {
+    cursor: url("/cursors/resize-br.svg") 12 12, pointer;
+    pointer-events: auto;
+    @apply -right-[4.5px] -bottom-[4.5px];
+  }
+
+  .handle-resize-t {
+    cursor: url("/cursors/resize-t.svg") 12 12, pointer;
+    pointer-events: auto;
+    @apply absolute z-0 left-0 right-0 h-[9px] -top-[4.5px] bg-red-100 opacity-80;
+  }
+  .handle-resize-l {
+    cursor: url("/cursors/resize-l.svg") 12 12, pointer;
+    pointer-events: auto;
+    @apply absolute z-0 top-0 bottom-0 w-[9px] -left-[4.5px] bg-red-100 opacity-80;
+  }
+  .handle-resize-r {
+    cursor: url("/cursors/resize-r.svg") 12 12, pointer;
+    pointer-events: auto;
+    @apply absolute z-0 top-0 bottom-0 w-[9px] -right-[4.5px] bg-red-100 opacity-80;
+  }
+  .handle-resize-b {
+    cursor: url("/cursors/resize-b.svg") 12 12, pointer;
+    pointer-events: auto;
+    @apply absolute z-0 left-0 right-0 h-[9px] -bottom-[4.5px] bg-red-100 opacity-80;
+  }
+}
+
 .RichTextContainer > p,
 .RichTextContainer > div,
 .RichTextContainer > h1,
