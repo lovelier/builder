@@ -379,7 +379,9 @@ interface _FrameNode {
 
   exportOptions?: any;
 
-  children?: _ChildNode[];
+  children?: string[];
+  // children?: _ChildNode[];
+  // _children?: string[];
 }
 
 interface WebPageLink {

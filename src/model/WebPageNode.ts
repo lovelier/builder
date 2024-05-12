@@ -5,5 +5,8 @@ interface WebPageNode {
   name: string | undefined;
   baseVariantId: string | undefined;
   pagePath?: string;
-  children: FrameNode[];
+
+  children?: string[];
+  // children?: FrameNode[];
+  // _children?: string[];
 }

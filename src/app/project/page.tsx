@@ -2,7 +2,7 @@
 
 // import usePageStore from "@/store/page-store";
 // import AppEditor from "../../editors/app-editor";
-import useProjectStore from "@/store/project";
+import useProjectStore, { getNodeById } from "@/store/project";
 import useStudioStore from "@/store/studio";
 import { Slot } from "@radix-ui/react-slot";
 import { useGesture, useWheel } from "@use-gesture/react";
@@ -340,8 +340,10 @@ const getFrameStyle = (
 const FrameView: FunctionComponent<{
   node: FrameNode;
   parent?: LayoutProps;
-}> = ({ node, parent }) => {
-  console.log(node);
+}> = ({ node }) => {
+  // const parent = undefined;
+  const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
+  // console.log(node);
 
   const style = getFrameStyle(node, parent);
 
@@ -356,17 +358,14 @@ const FrameView: FunctionComponent<{
           !node.fillImage
             ? {
                 __html:
-                  '<div          data-framer-background-image-wrapper="true"          style="position: absolute; border-radius: inherit; inset: 0px; background-size: 16px 16px; background-image: repeating-linear-gradient(45deg, rgba(180, 180, 180, 0.8) 0px, rgba(180, 180, 180, 0.8) 1px, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 50%); border: 1px solid rgb(196, 196, 196);"></div>',
+                  '<div data-framer-background-image-wrapper="true" style="position: absolute; border-radius: inherit; inset: 0px; background-size: 16px 16px; background-image: repeating-linear-gradient(45deg, rgba(180, 180, 180, 0.8) 0px, rgba(180, 180, 180, 0.8) 1px, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 50%); border: 1px solid rgb(196, 196, 196);"></div>',
               }
             : undefined
         }
       >
-        {node.children?.map((item) => {
-          if (item.__class == "RichTextNode") {
-            return <RichTextView key={item.id} node={item} />;
-          }
-          return <FrameView key={item.id} node={item} parent={node} />;
-        })}
+        {node.children?.map((item) => (
+          <NodeView key={item} nodeId={item} />
+        ))}
       </div>
     </MouseEventWrapper>
   );
@@ -374,8 +373,9 @@ const FrameView: FunctionComponent<{
 
 const RichTextView: FunctionComponent<{
   node: RichTextNode;
-  parent?: LayoutProps;
-}> = ({ node, parent }) => {
+}> = ({ node }) => {
+  const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
+
   const style = getRichTextStyle(node, parent);
   return (
     <MouseEventWrapper node={node}>
@@ -397,9 +397,16 @@ const RichTextView: FunctionComponent<{
   );
 };
 
-const BreakpointView: FunctionComponent<{ node: FrameNode }> = ({ node }) => {
+const NodeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
+  const node = useProjectStore((state) => getNodeById(state, nodeId))!;
+  console.log(node);
+
+  if (node.__class == "RichTextNode") return <RichTextView node={node} />;
+  return <FrameView node={node} />;
+};
+
+const BreakpointView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
   return (
-    // <div className="relative scale-[.3] origin-top-left">
     <div className="relative">
       <header
         className="absolute w-full flex items-center min-h-8 rounded-xl p-3 text-[#0099ff] bg-[#0099ff19] will-change-transform font-semibold"
@@ -409,7 +416,8 @@ const BreakpointView: FunctionComponent<{ node: FrameNode }> = ({ node }) => {
       >
         <div className="">header</div>
       </header>
-      <FrameView node={node} />
+      <NodeView nodeId={nodeId} />
+      {/* <FrameView nodeId={nodeId!} /> */}
     </div>
   );
 };
@@ -417,12 +425,13 @@ const BreakpointView: FunctionComponent<{ node: FrameNode }> = ({ node }) => {
 export default function EditorPage() {
   // return <AppEditor />;
   const pages = useProjectStore((state) => state.pages);
-  const page = pages[0].children[0];
+  const page = useProjectStore((state) => getNodeById(state, pages[0]));
+  const nodeId = page?.children?.[0];
 
   return (
     <div className="absolute inset-0">
       <ViewContainer>
-        <BreakpointView node={page} />
+        <BreakpointView nodeId={nodeId!} />
       </ViewContainer>
       <div className="fixed left-0 top-0">
         <HudView />
@@ -632,9 +641,6 @@ const MouseEventWrapper: FunctionComponent<{
       onMouseOut={(e) => {
         e.stopPropagation();
         setHover(undefined);
-      }}
-      onMouseDown={(e) => {
-        console.log(e);
       }}
       onClick={(e) => {
         e.stopPropagation();
