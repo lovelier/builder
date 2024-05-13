@@ -5,10 +5,18 @@
 import useProjectStore, { getNodeById } from "@/store/project";
 import useStudioStore from "@/store/studio";
 import { Slot } from "@radix-ui/react-slot";
-import { useGesture, useWheel } from "@use-gesture/react";
-import React, { ForwardedRef, forwardRef, useEffect, useState } from "react";
+import { useDrag, useGesture, usePinch, useWheel } from "@use-gesture/react";
+import React, {
+  ForwardedRef,
+  ReactNode,
+  forwardRef,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { CSSProperties, FunctionComponent } from "react";
+import { shallow } from "zustand/shallow";
 
 const getPositionStyle = (node: PositionProps): CSSProperties => {
   const style: CSSProperties = {};
@@ -487,6 +495,56 @@ const ViewContainer: FunctionComponent<{
       },
     }
   );
+
+  // const dragHandle = useDrag(
+  //   ({ pinching, cancel, offset: [x, y], ...rest }) => {
+  //     if (pinching) return cancel();
+  //     store.setPosition(x, y);
+  //   },
+  //   {
+  //     from: [store.x, store.y],
+  //   }
+  // );
+  // const wheelHandle = useWheel(
+  //   ({ delta: [dx, dy] }) => {
+  //     store.setPosition(store.x + dx * -1, store.y + dy * -1);
+  //   },
+  //   {
+  //     from: [store.x, store.y],
+  //   }
+  // );
+
+  // const pinchHandle = usePinch(
+  //   ({
+  //     origin: [ox, oy],
+  //     first,
+  //     movement: [ms],
+  //     offset: [s, a],
+  //     memo,
+  //     event,
+  //   }) => {
+  //     // console.log("scale pinch:", event);
+  //     event.stopPropagation();
+  //     if (first) {
+  //       const { width, height, x, y } = ref.current!.getBoundingClientRect();
+  //       const tx = ox - x;
+  //       const ty = oy - y;
+  //       memo = [store.x, store.y, tx, ty];
+  //     }
+
+  //     const x = memo[0] - (ms - 1) * memo[2];
+  //     const y = memo[1] - (ms - 1) * memo[3];
+  //     store.setScale(s);
+  //     store.setPosition(x, y);
+  //     return memo;
+  //   },
+  //   {
+  //     scaleBounds: { min: 0.01, max: 32 },
+  //     rubberband: false,
+  //     from: [store.scale, 0],
+  //     // target: ref,
+  //   }
+  // );
   // pinch
   useGesture(
     {
@@ -527,8 +585,14 @@ const ViewContainer: FunctionComponent<{
   // console.log("View Container build:", "scale", store.scale, store.x, store.y);
 
   return (
-    <div ref={wheelRef} className="absolute inset-0 touch-none">
+    <div
+      // {...dragHandle()}
+      // {...wheelHandle()}
+      ref={wheelRef}
+      className="absolute inset-0 touch-none"
+    >
       <div
+        // {...pinchHandle()}
         ref={pinchRef}
         className="absolute touch-none inset-0 border-red-100 border-2"
       >
@@ -554,23 +618,27 @@ const HudView: FunctionComponent = () => {
     selected: state.selected,
   }));
 
+  console.log("hud view", hovered, selected);
+
   return (
     <>
       {hovered && selected != hovered ? (
-        <SelectionView node={hovered!} isSelected={false} />
+        <SelectionView nodeId={hovered.id!} isSelected={false} />
       ) : undefined}
       {selected ? (
-        <SelectionView node={selected!} isSelected={true} />
+        <SelectionView nodeId={selected.id!} isSelected={true} />
       ) : undefined}
     </>
   );
 };
 
 const SelectionView: FunctionComponent<{
-  node: FrameNode;
+  nodeId: string;
   isSelected: boolean;
-}> = ({ node, isSelected }) => {
-  const el = document.getElementById(node.id!);
+}> = ({ nodeId, isSelected }) => {
+  const node = useProjectStore((state) => getNodeById(state, nodeId));
+
+  const el = document.getElementById(nodeId);
   const bounds = el?.getBoundingClientRect();
   // console.log(
   //   "element bounds: " +
@@ -599,27 +667,91 @@ const SelectionView: FunctionComponent<{
   style.width = bounds?.width;
   style.height = bounds?.height;
 
+  console.log("selection view");
+
   return (
     <div style={style}>
-      {isSelected && (
-        <>
-          <div className="handle-rotate-tl"></div>
-          <div className="handle-rotate-tr"></div>
-          <div className="handle-rotate-bl"></div>
-          <div className="handle-rotate-br"></div>
-
-          <div className="handle-resize-tl handle-resize-round"></div>
-          <div className="handle-resize-tr handle-resize-round"></div>
-          <div className="handle-resize-bl handle-resize-round"></div>
-          <div className="handle-resize-br handle-resize-round"></div>
-
-          <div className="handle-resize-t"></div>
-          <div className="handle-resize-l"></div>
-          <div className="handle-resize-r"></div>
-          <div className="handle-resize-b"></div>
-        </>
+      {isSelected && node && (
+        <SelectionHandleView node={node} bounds={bounds!} />
       )}
     </div>
+  );
+};
+
+const SelectionHandleView: FunctionComponent<{
+  node: FrameNode;
+  bounds: DOMRect;
+}> = ({ node, bounds }) => {
+  console.log("123", node.width, node.height);
+
+  const { resize } = useProjectStore((state) => ({
+    resize: state.resize,
+  }));
+
+  const resizeHandle = useDrag(
+    ({ first, memo, initial: [sx, sy], offset: [x, y], args, ...rest }) => {
+      const ht: number = args[0];
+      if (first) {
+        memo = [node.width, node.height, sx, sy];
+      }
+      var newWidth =
+        (node.widthType ?? 0) == 0 ? memo[0] + memo[2] - x : undefined;
+      var newHeight =
+        (node.heightType ?? 0) == 0 ? memo[1] + memo[3] - y : undefined;
+      if (node.aspectRatio) {
+        if (newWidth) {
+          if (newHeight) newHeight = newWidth / node.aspectRatio;
+        }
+      }
+      console.log(
+        "drag",
+        node.widthType,
+        node.heightType,
+        node.width,
+        node.height,
+        newWidth,
+        newHeight,
+        x,
+        y,
+        args,
+        rest,
+        memo
+      );
+      resize(node.id!, newWidth, newHeight);
+      return memo;
+    },
+    { from: [bounds.x, bounds.y] }
+  );
+
+  return (
+    <>
+      <div className="handle-rotate-tl"></div>
+      <div className="handle-rotate-tr"></div>
+      <div className="handle-rotate-bl"></div>
+      <div className="handle-rotate-br"></div>
+
+      <div
+        className="handle-resize-tl handle-resize-round"
+        {...resizeHandle(1)}
+      ></div>
+      <div
+        className="handle-resize-tr handle-resize-round"
+        {...resizeHandle(2)}
+      ></div>
+      <div
+        className="handle-resize-bl handle-resize-round"
+        {...resizeHandle(3)}
+      ></div>
+      <div
+        className="handle-resize-br handle-resize-round"
+        {...resizeHandle(4)}
+      ></div>
+
+      <div className="handle-resize-t" {...resizeHandle(5)}></div>
+      <div className="handle-resize-l" {...resizeHandle(6)}></div>
+      <div className="handle-resize-r" {...resizeHandle(7)}></div>
+      <div className="handle-resize-b" {...resizeHandle(8)}></div>
+    </>
   );
 };
 

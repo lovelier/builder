@@ -1,7 +1,10 @@
 import { create, useStore } from "zustand";
 import { devtools } from "zustand/middleware";
 
-import data from '../../public/data/project.json'
+import data from "../../public/data/project.json";
+import { immer } from "zustand/middleware/immer";
+import { shallow } from "zustand/shallow";
+import { createWithEqualityFn } from "zustand/traditional";
 
 interface State {
   pages: string[];
@@ -11,24 +14,32 @@ interface State {
 interface Actions {
   // addPage: (name: string) => void;
   // removePage: (pageId: string) => void;
+  resize: (nodeId: string, width?: number, height?: number) => void;
 }
 
 const initialState: State = data as State;
 
-const useProjectStore = create<State & Actions>()(
+const useProjectStore = createWithEqualityFn<State & Actions>()(
   devtools(
-    (set) => ({
+    immer((set) => ({
       ...initialState,
       // addPage: (name) =>
       //   set((state) => ({
       //     pages: [...state.pages, { name: name } as WebPageNode],
       //   })),
       // removePage: (id) => set((state) => ({ pages: [] })),
-    }),
+      resize: (nodeId, width, height) =>
+        set((state) => {
+          const node = state.nodes[nodeId];
+          if (width) node.width = width;
+          if (height) node.height = height;
+        }),
+    })),
     {
       name: "project-store",
     }
-  )
+  ),
+  shallow
 );
 
 // const page = initialState.pages[0]
@@ -54,6 +65,7 @@ const useProjectStore = create<State & Actions>()(
 
 // console.log(JSON.stringify(data));
 
-export const getNodeById = (state:State, id?:string) => id ? state.nodes[id!] : undefined;
+export const getNodeById = (state: State, id?: string) =>
+  id ? state.nodes[id!] : undefined;
 
 export default useProjectStore;

@@ -62,29 +62,29 @@
   .handle-rotate-tl {
     cursor: url("/cursors/rotate-tl.svg") 12 12, pointer;
     pointer-events: auto;
-    @apply absolute w-5 h-5 bg-red-100 -left-4 -top-4;
+    @apply touch-none absolute w-5 h-5 bg-red-100 -left-4 -top-4;
   }
 
   .handle-rotate-tr {
     cursor: url("/cursors/rotate-tr.svg") 12 12, pointer;
     pointer-events: auto;
-    @apply absolute w-5 h-5 bg-red-100 -right-4 -top-4;
+    @apply touch-none absolute w-5 h-5 bg-red-100 -right-4 -top-4;
   }
 
   .handle-rotate-bl {
     cursor: url("/cursors/rotate-bl.svg") 12 12, pointer;
     pointer-events: auto;
-    @apply absolute w-5 h-5 bg-red-100 -left-4 -bottom-4;
+    @apply touch-none absolute w-5 h-5 bg-red-100 -left-4 -bottom-4;
   }
 
   .handle-rotate-br {
     cursor: url("/cursors/rotate-br.svg") 12 12, pointer;
     pointer-events: auto;
-    @apply absolute w-5 h-5 bg-red-100 -right-4 -bottom-4;
+    @apply touch-none absolute w-5 h-5 bg-red-100 -right-4 -bottom-4;
   }
 
   .handle-resize-round {
-    @apply absolute z-[1] rounded-lg w-[9px] h-[9px] bg-white border-[#0099ff] border-[1px];
+    @apply touch-none absolute z-[1] rounded-lg w-[9px] h-[9px] bg-white border-[#0099ff] border-[1px];
   }
 
   .handle-resize-tl {
