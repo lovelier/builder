@@ -735,12 +735,16 @@ const SelectionHandleView: FunctionComponent<{
     // }
   );
 
+  const rotateHandle = useDrag(({ ...rest }) => {
+    console.log("rotate", node.rotateX, node.rotateY, node.rotate3d, rest);
+  });
+
   return (
     <>
-      <div className="handle-rotate-tl"></div>
-      <div className="handle-rotate-tr"></div>
-      <div className="handle-rotate-bl"></div>
-      <div className="handle-rotate-br"></div>
+      <div className="handle-rotate-tl" {...rotateHandle()}></div>
+      <div className="handle-rotate-tr" {...rotateHandle()}></div>
+      <div className="handle-rotate-bl" {...rotateHandle()}></div>
+      <div className="handle-rotate-br" {...rotateHandle()}></div>
 
       <div
         className="handle-resize-tl handle-resize-round"
