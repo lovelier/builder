@@ -111,22 +111,22 @@
   .handle-resize-t {
     cursor: url("/cursors/resize-t.svg") 12 12, pointer;
     pointer-events: auto;
-    @apply absolute z-0 left-0 right-0 h-[9px] -top-[4.5px] bg-red-100 opacity-80;
+    @apply touch-none absolute z-0 left-0 right-0 h-[9px] -top-[4.5px] bg-red-100 opacity-80;
   }
   .handle-resize-l {
     cursor: url("/cursors/resize-l.svg") 12 12, pointer;
     pointer-events: auto;
-    @apply absolute z-0 top-0 bottom-0 w-[9px] -left-[4.5px] bg-red-100 opacity-80;
+    @apply touch-none absolute z-0 top-0 bottom-0 w-[9px] -left-[4.5px] bg-red-100 opacity-80;
   }
   .handle-resize-r {
     cursor: url("/cursors/resize-r.svg") 12 12, pointer;
     pointer-events: auto;
-    @apply absolute z-0 top-0 bottom-0 w-[9px] -right-[4.5px] bg-red-100 opacity-80;
+    @apply touch-none absolute z-0 top-0 bottom-0 w-[9px] -right-[4.5px] bg-red-100 opacity-80;
   }
   .handle-resize-b {
     cursor: url("/cursors/resize-b.svg") 12 12, pointer;
     pointer-events: auto;
-    @apply absolute z-0 left-0 right-0 h-[9px] -bottom-[4.5px] bg-red-100 opacity-80;
+    @apply touch-none absolute z-0 left-0 right-0 h-[9px] -bottom-[4.5px] bg-red-100 opacity-80;
   }
 }
 

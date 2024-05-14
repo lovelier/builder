@@ -684,43 +684,55 @@ const SelectionHandleView: FunctionComponent<{
 }> = ({ node, bounds }) => {
   console.log("123", node.width, node.height);
 
+  const { scale } = useStudioStore((state) => ({
+    scale: state.scale,
+  }));
+
   const { resize } = useProjectStore((state) => ({
     resize: state.resize,
   }));
 
   const resizeHandle = useDrag(
-    ({ first, memo, initial: [sx, sy], offset: [x, y], args, ...rest }) => {
+    ({ delta: [dx, dy], args }) => {
       const ht: number = args[0];
-      if (first) {
-        memo = [node.width, node.height, sx, sy];
+      if (ht == 2 || ht == 4 || ht == 7) {
+        dx = -dx;
+      }
+      if (ht == 3 || ht == 4 || ht == 8) {
+        dy = -dy;
       }
       var newWidth =
-        (node.widthType ?? 0) == 0 ? memo[0] + memo[2] - x : undefined;
+        (node.widthType ?? 0) == 0 && ht != 5 && ht != 8
+          ? node.width! - dx / scale
+          : undefined;
       var newHeight =
-        (node.heightType ?? 0) == 0 ? memo[1] + memo[3] - y : undefined;
+        (node.heightType ?? 0) == 0 && ht != 6 && ht != 7
+          ? node.height! - dy / scale
+          : undefined;
       if (node.aspectRatio) {
         if (newWidth) {
-          if (newHeight) newHeight = newWidth / node.aspectRatio;
+          if (node.heightType ?? 0 == 0)
+            newHeight = newWidth / node.aspectRatio;
+        } else if (newHeight) {
+          if ((node.widthType ?? 0) == 0)
+            newWidth = newHeight * node.aspectRatio;
         }
       }
-      console.log(
-        "drag",
-        node.widthType,
-        node.heightType,
-        node.width,
-        node.height,
-        newWidth,
-        newHeight,
-        x,
-        y,
-        args,
-        rest,
-        memo
-      );
+      // console.log(
+      //   "drag",
+      //   [x, y],
+      //   [sx, sy],
+      //   [mx, my],
+      //   [dx, dy],
+      //   args,
+      //   memo,
+      //   rest
+      // );
       resize(node.id!, newWidth, newHeight);
-      return memo;
-    },
-    { from: [bounds.x, bounds.y] }
+    }
+    // {
+    //   from: [bounds.x, bounds.y],
+    // }
   );
 
   return (
