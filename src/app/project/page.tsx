@@ -688,8 +688,9 @@ const SelectionHandleView: FunctionComponent<{
     scale: state.scale,
   }));
 
-  const { resize } = useProjectStore((state) => ({
+  const store = useProjectStore((state) => ({
     resize: state.resize,
+    updateNode: state.updateNode,
   }));
 
   const resizeHandle = useDrag(
@@ -728,16 +729,110 @@ const SelectionHandleView: FunctionComponent<{
       //   memo,
       //   rest
       // );
-      resize(node.id!, newWidth, newHeight);
+      store.resize(node.id!, newWidth, newHeight);
     }
     // {
     //   from: [bounds.x, bounds.y],
     // }
   );
 
-  const rotateHandle = useDrag(({ ...rest }) => {
-    console.log("rotate", node.rotateX, node.rotateY, node.rotate3d, rest);
-  });
+  // const useRotate = (ref, options = {}) => {
+  //   const {
+  //     onRotate,
+  //     initialRotation = 0,
+  //     origin = { x: 0.5, y: 0.5 },
+  //   } = options;
+
+  //   const bind = useGesture(
+  //     ({ xy: [clientX, clientY], event, first, active, memo = {} }) => {
+  //       const { clientX: lastClientX, clientY: lastClientY } = memo;
+
+  //       if (first) {
+  //         // 计算旋转中心点相对于元素的偏移量
+  //         const rect = ref.current.getBoundingClientRect();
+  //         memo.offsetX = clientX - rect.left - rect.width * origin.x;
+  //         memo.offsetY = clientY - rect.top - rect.height * origin.y;
+  //       }
+
+  //       if (active) {
+  //         const deltaX = clientX - lastClientX;
+  //         const deltaY = clientY - lastClientY;
+
+  //         // 计算旋转角度
+  //         const angle = Math.atan2(deltaY, deltaX);
+
+  //         // 调用 onRotate 回调函数
+  //         onRotate?.({ angle, event });
+
+  //         // 更新元素的旋转角度
+  //         ref.current.style.transform = `rotate(${angle + initialRotation}rad)`;
+  //       }
+
+  //       memo.clientX = clientX;
+  //       memo.clientY = clientY;
+  //     },
+  //     {
+  //       onDragStart: onRotateStart,
+  //       onDrag: onRotate,
+  //       onDragEnd: onRotateEnd,
+  //     }
+  //   );
+
+  //   return bind;
+  // };
+
+  const rotateHandle = useDrag(
+    ({
+      xy: [clientX, clientY],
+      delta: [dx, dy],
+      first,
+      active,
+      memo = {},
+      ...rest
+    }) => {
+      console.log(
+        "rotate",
+        node.rotation,
+        node.rotateX,
+        node.rotateY,
+        node.rotate3d,
+        rest
+      );
+      const { clientX: lastClientX, clientY: lastClientY } = memo;
+
+      if (first) {
+        // 计算旋转中心点相对于元素的偏移量
+        memo.offsetX = clientX - bounds.left - bounds.width * 0.5;
+        memo.offsetY = clientY - bounds.top - bounds.height * 0.5;
+      }
+
+      if (active) {
+        const deltaX = clientX - lastClientX - memo.offsetX;
+        const deltaY = clientY - lastClientY - memo.offsetY;
+
+        // 计算旋转角度
+        const angle = Math.atan2(deltaY, deltaX);
+        // const angle = Math.atan2(dy, dx);
+        console.log(
+          "rotate delta:",
+          dx,
+          dy,
+          deltaX,
+          deltaY,
+          angle,
+          node.rotation
+        );
+        if (angle != 0) {
+          store.updateNode(node.id!, { rotation: node.rotation! + angle });
+        }
+      }
+
+      memo.clientX = clientX;
+      memo.clientY = clientY;
+
+      return memo;
+    }
+  );
 
   return (
     <>

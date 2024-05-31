@@ -15,6 +15,7 @@ interface Actions {
   // addPage: (name: string) => void;
   // removePage: (pageId: string) => void;
   resize: (nodeId: string, width?: number, height?: number) => void;
+  updateNode: (nodeId: string, updates: Partial<FrameNode>) => void;
 }
 
 const initialState: State = data as State;
@@ -33,6 +34,11 @@ const useProjectStore = createWithEqualityFn<State & Actions>()(
           const node = state.nodes[nodeId];
           if (width) node.width = width;
           if (height) node.height = height;
+        }),
+      updateNode: (nodeId, updates) =>
+        set((state) => {
+          const node = state.nodes[nodeId];
+          state.nodes[nodeId] = { ...node, ...updates };
         }),
     })),
     {
