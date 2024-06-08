@@ -798,37 +798,51 @@ const SelectionHandleView: FunctionComponent<{
         node.rotate3d,
         rest
       );
-      const { clientX: lastClientX, clientY: lastClientY } = memo;
 
       if (first) {
+        memo.angle = node.rotation ?? 0;
+        memo.clientX = clientX;
+        memo.clientY = clientY;
         // 计算旋转中心点相对于元素的偏移量
-        memo.offsetX = clientX - bounds.left - bounds.width * 0.5;
-        memo.offsetY = clientY - bounds.top - bounds.height * 0.5;
+        memo.originX = bounds.left + bounds.width * 0.5;
+        memo.originY = bounds.top + bounds.height * 0.5;
       }
 
       if (active) {
-        const deltaX = clientX - lastClientX - memo.offsetX;
-        const deltaY = clientY - lastClientY - memo.offsetY;
+        // 计算起始点向量和结束点向量
+        const startVector = [
+          memo.clientX - memo.originX,
+          memo.clientY - memo.originY,
+        ];
+        const endVector = [clientX - memo.originX, clientY - memo.originY];
 
-        // 计算旋转角度
-        const angle = Math.atan2(deltaY, deltaX);
-        // const angle = Math.atan2(dy, dx);
+        // 计算向量的点积和叉积
+        const dotProduct =
+          startVector[0] * endVector[0] + startVector[1] * endVector[1];
+        const crossProduct =
+          startVector[0] * endVector[1] - startVector[1] * endVector[0];
+
+        // 计算弧度
+        const angleRad = Math.atan2(crossProduct, dotProduct);
+
+        // 将弧度转换为度数
+        const angleDeg = angleRad * (180 / Math.PI);
         console.log(
           "rotate delta:",
           dx,
           dy,
-          deltaX,
-          deltaY,
-          angle,
+          startVector,
+          endVector,
+          dotProduct,
+          crossProduct,
+          angleRad,
+          angleDeg,
           node.rotation
         );
-        if (angle != 0) {
-          store.updateNode(node.id!, { rotation: node.rotation! + angle });
+        if (angleDeg != 0) {
+          store.updateNode(node.id!, { rotation: memo.angle + angleDeg });
         }
       }
-
-      memo.clientX = clientX;
-      memo.clientY = clientY;
 
       return memo;
     }
