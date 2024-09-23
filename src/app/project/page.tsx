@@ -663,6 +663,22 @@ const SelectionView: FunctionComponent<{
     pointerEvents: "none",
     border: "1px solid #0099ff",
   };
+  // if (isSelected && el != null) {
+  //   const styles = window.getComputedStyle(el);
+  //   console.log(
+  //     "computedStyles: ",
+  //     // styles,
+  //     el?.offsetWidth,
+  //     el?.offsetHeight,
+  //     bounds?.width,
+  //     bounds?.height,
+  //     styles.transform
+  //   );
+  //   // style.width = el.offsetWidth;
+  //   // style.height = el.offsetHeight;
+  //   // style.transform = styles.transform;
+  // }
+
   style.transform = `translateX(${bounds?.x}px) translateY(${bounds?.y}px)`;
   style.width = bounds?.width;
   style.height = bounds?.height;
@@ -682,7 +698,36 @@ const SelectionHandleView: FunctionComponent<{
   node: FrameNode;
   bounds: DOMRect;
 }> = ({ node, bounds }) => {
-  console.log("123", node.width, node.height);
+  console.log(
+    "123",
+    node.width,
+    node.height,
+    bounds,
+    node.rotation
+    // Math.sin(rotation)
+    // Math.sin(0),
+    // Math.sin(45),
+    // Math.sin(90),
+    // Math.sin(135),
+    // Math.sin(180),
+    // Math.sin(360)
+  );
+
+  // console.log(
+  //   "123",
+  //   node.rotation,
+  //   rotation,
+  //   r,
+  //   bw,
+  //   bh,
+  //   vs,
+  //   vc,
+  //   x,
+  //   y
+  //   // bw * vc - bh * vs,
+  //   // vc * vc - vs * vs,
+  //   // bw - x * vc
+  // );
 
   const { scale } = useStudioStore((state) => ({
     scale: state.scale,
@@ -735,51 +780,6 @@ const SelectionHandleView: FunctionComponent<{
     //   from: [bounds.x, bounds.y],
     // }
   );
-
-  // const useRotate = (ref, options = {}) => {
-  //   const {
-  //     onRotate,
-  //     initialRotation = 0,
-  //     origin = { x: 0.5, y: 0.5 },
-  //   } = options;
-
-  //   const bind = useGesture(
-  //     ({ xy: [clientX, clientY], event, first, active, memo = {} }) => {
-  //       const { clientX: lastClientX, clientY: lastClientY } = memo;
-
-  //       if (first) {
-  //         // 计算旋转中心点相对于元素的偏移量
-  //         const rect = ref.current.getBoundingClientRect();
-  //         memo.offsetX = clientX - rect.left - rect.width * origin.x;
-  //         memo.offsetY = clientY - rect.top - rect.height * origin.y;
-  //       }
-
-  //       if (active) {
-  //         const deltaX = clientX - lastClientX;
-  //         const deltaY = clientY - lastClientY;
-
-  //         // 计算旋转角度
-  //         const angle = Math.atan2(deltaY, deltaX);
-
-  //         // 调用 onRotate 回调函数
-  //         onRotate?.({ angle, event });
-
-  //         // 更新元素的旋转角度
-  //         ref.current.style.transform = `rotate(${angle + initialRotation}rad)`;
-  //       }
-
-  //       memo.clientX = clientX;
-  //       memo.clientY = clientY;
-  //     },
-  //     {
-  //       onDragStart: onRotateStart,
-  //       onDrag: onRotate,
-  //       onDragEnd: onRotateEnd,
-  //     }
-  //   );
-
-  //   return bind;
-  // };
 
   const rotateHandle = useDrag(
     ({
@@ -848,6 +848,28 @@ const SelectionHandleView: FunctionComponent<{
     }
   );
 
+  var rotation = node.rotation ?? 0;
+  var bw = bounds.width;
+  var bh = bounds.height;
+  var r = rotation % 180;
+  var ox, oy;
+  if (r == 0 || r == 90) {
+    ox = bw;
+    oy = bh;
+  } else {
+    var vr = ((rotation % 90) * Math.PI) / 180;
+    var vs = Math.sin(vr);
+    var vc = Math.cos(vr);
+
+    ox = (bw * vc - bh * vs) / (vc * vc - vs * vs);
+    oy = (bw - ox * vc) / vs;
+    if (r >= 90) {
+      var t = ox;
+      ox = oy;
+      oy = t;
+    }
+  }
+
   return (
     <>
       <div className="handle-rotate-tl" {...rotateHandle()}></div>
@@ -876,6 +898,11 @@ const SelectionHandleView: FunctionComponent<{
       <div className="handle-resize-l" {...resizeHandle(6)}></div>
       <div className="handle-resize-r" {...resizeHandle(7)}></div>
       <div className="handle-resize-b" {...resizeHandle(8)}></div>
+
+      <div className="w-1 h-full bg-black absolute will-change-transform transform"></div>
+      {/* <div className="w-1 h-full bg-black"></div>
+      <div className="w-1 h-full bg-black"></div>
+      <div className="w-1 h-full bg-black"></div> */}
     </>
   );
 };
