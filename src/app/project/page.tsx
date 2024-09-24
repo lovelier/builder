@@ -2,7 +2,11 @@
 
 // import usePageStore from "@/store/page-store";
 // import AppEditor from "../../editors/app-editor";
-import useProjectStore, { getNodeById } from "@/store/project";
+import useProjectStore, {
+  getNodeById,
+  getNodeRotation,
+  getNodeScale,
+} from "@/store/project";
 import useStudioStore from "@/store/studio";
 import { Slot } from "@radix-ui/react-slot";
 import { useDrag, useGesture, usePinch, useWheel } from "@use-gesture/react";
@@ -636,10 +640,19 @@ const SelectionView: FunctionComponent<{
   nodeId: string;
   isSelected: boolean;
 }> = ({ nodeId, isSelected }) => {
+  const globalScale = useStudioStore((state) => state.scale);
   const node = useProjectStore((state) => getNodeById(state, nodeId));
+  const scale = useProjectStore((state) =>
+    getNodeScale(state, nodeId, globalScale)
+  );
+  const rotation = useProjectStore((state) => getNodeRotation(state, nodeId));
+
+  console.log("----------------", rotation, scale, rotation);
 
   const el = document.getElementById(nodeId);
   const bounds = el?.getBoundingClientRect();
+
+  if (!node || !bounds || !el) return;
   // console.log(
   //   "element bounds: " +
   //     [
@@ -655,6 +668,49 @@ const SelectionView: FunctionComponent<{
   //       isSelected,
   //     ]
   // );
+  // const element = document.getElementById('element');
+
+  // var rotation = node.rotation ?? 0;
+  // var bw = bounds.width;
+  // var bh = bounds.height;
+  // var r = rotation % 180;
+  // var ox, oy;
+  // if (r == 0 || r == 90) {
+  //   ox = bw;
+  //   oy = bh;
+  // } else {
+  //   var vr = ((rotation % 90) * Math.PI) / 180;
+  //   var vs = Math.sin(vr);
+  //   var vc = Math.cos(vr);
+
+  //   ox = (bw * vc - bh * vs) / (vc * vc - vs * vs);
+  //   oy = (bw - ox * vc) / vs;
+  //   if (r >= 90) {
+  //     var t = ox;
+  //     ox = oy;
+  //     oy = t;
+  //   }
+
+  //   console.log(
+  //     "----------------",
+  //     rotation,
+  //     r,
+  //     bw,
+  //     bh,
+  //     vs,
+  //     vc,
+  //     ox,
+  //     oy,
+  //     clientWidth,
+  //     clientHeight,
+  //     el?.offsetWidth,
+  //     el?.offsetHeight
+  //     // bw * vc - bh * vs,
+  //     // vc * vc - vs * vs,
+  //     // bw - x * vc
+  //   );
+  // }
+
   const style: CSSProperties = {
     position: "absolute",
     backgroundColor: "transparent", // #0099ff
@@ -667,7 +723,7 @@ const SelectionView: FunctionComponent<{
   //   const styles = window.getComputedStyle(el);
   //   console.log(
   //     "computedStyles: ",
-  //     // styles,
+  //     styles,
   //     el?.offsetWidth,
   //     el?.offsetHeight,
   //     bounds?.width,
@@ -679,16 +735,28 @@ const SelectionView: FunctionComponent<{
   //   // style.transform = styles.transform;
   // }
 
-  style.transform = `translateX(${bounds?.x}px) translateY(${bounds?.y}px)`;
-  style.width = bounds?.width;
-  style.height = bounds?.height;
+  const ew = el.offsetWidth * scale;
+  const eh = el.offsetHeight * scale;
+  style.transform = `translateX(${
+    bounds.x + (bounds.width - ew) / 2
+  }px) translateY(${
+    bounds.y + (bounds.height - eh) / 2
+  }px) rotate(${rotation}deg)`;
+  style.width = ew; //bounds.width;
+  style.height = eh; //bounds.height;
 
   console.log("selection view");
 
   return (
     <div style={style}>
       {isSelected && node && (
-        <SelectionHandleView node={node} bounds={bounds!} />
+        <SelectionHandleView
+          node={node}
+          bounds={bounds!}
+          globalScale={globalScale}
+          nodeScale={scale}
+          nodeRotation={rotation}
+        />
       )}
     </div>
   );
@@ -697,7 +765,10 @@ const SelectionView: FunctionComponent<{
 const SelectionHandleView: FunctionComponent<{
   node: FrameNode;
   bounds: DOMRect;
-}> = ({ node, bounds }) => {
+  globalScale: number;
+  nodeScale: number;
+  nodeRotation: number;
+}> = ({ node, bounds, globalScale, nodeScale, nodeRotation }) => {
   console.log(
     "123",
     node.width,
@@ -729,9 +800,9 @@ const SelectionHandleView: FunctionComponent<{
   //   // bw - x * vc
   // );
 
-  const { scale } = useStudioStore((state) => ({
-    scale: state.scale,
-  }));
+  // const { scale } = useStudioStore((state) => ({
+  //   scale: state.scale,
+  // }));
 
   const store = useProjectStore((state) => ({
     resize: state.resize,
@@ -749,11 +820,11 @@ const SelectionHandleView: FunctionComponent<{
       }
       var newWidth =
         (node.widthType ?? 0) == 0 && ht != 5 && ht != 8
-          ? node.width! - dx / scale
+          ? node.width! - dx / globalScale
           : undefined;
       var newHeight =
         (node.heightType ?? 0) == 0 && ht != 6 && ht != 7
-          ? node.height! - dy / scale
+          ? node.height! - dy / globalScale
           : undefined;
       if (node.aspectRatio) {
         if (newWidth) {
@@ -848,38 +919,40 @@ const SelectionHandleView: FunctionComponent<{
     }
   );
 
-  var rotation = node.rotation ?? 0;
-  var bw = bounds.width;
-  var bh = bounds.height;
-  var r = rotation % 180;
-  var ox, oy;
-  if (r == 0 || r == 90) {
-    ox = bw;
-    oy = bh;
-  } else {
-    var vr = ((rotation % 90) * Math.PI) / 180;
-    var vs = Math.sin(vr);
-    var vc = Math.cos(vr);
+  // var rotation = node.rotation ?? 0;
+  // var bw = bounds.width;
+  // var bh = bounds.height;
+  // var r = rotation % 180;
+  // var ox, oy;
+  // if (r == 0 || r == 90) {
+  //   ox = bw;
+  //   oy = bh;
+  // } else {
+  //   var vr = ((rotation % 90) * Math.PI) / 180;
+  //   var vs = Math.sin(vr);
+  //   var vc = Math.cos(vr);
 
-    ox = (bw * vc - bh * vs) / (vc * vc - vs * vs);
-    oy = (bw - ox * vc) / vs;
-    if (r >= 90) {
-      var t = ox;
-      ox = oy;
-      oy = t;
-    }
-  }
+  //   ox = (bw * vc - bh * vs) / (vc * vc - vs * vs);
+  //   oy = (bw - ox * vc) / vs;
+  //   if (r >= 90) {
+  //     var t = ox;
+  //     ox = oy;
+  //     oy = t;
+  //   }
+  // }
 
   return (
     <>
+      {/* 四个角旋转 */}
       <div className="handle-rotate-tl" {...rotateHandle()}></div>
       <div className="handle-rotate-tr" {...rotateHandle()}></div>
       <div className="handle-rotate-bl" {...rotateHandle()}></div>
       <div className="handle-rotate-br" {...rotateHandle()}></div>
 
+      {/* 四个角 */}
       <div
         className="handle-resize-tl handle-resize-round"
-        {...resizeHandle(1)}
+        {...resizeHandle(nodeRotation % 180 < 90 ? 1 : 3)}
       ></div>
       <div
         className="handle-resize-tr handle-resize-round"
@@ -887,22 +960,62 @@ const SelectionHandleView: FunctionComponent<{
       ></div>
       <div
         className="handle-resize-bl handle-resize-round"
-        {...resizeHandle(3)}
+        {...resizeHandle(nodeRotation % 180 < 90 ? 3 : 1)}
       ></div>
       <div
         className="handle-resize-br handle-resize-round"
         {...resizeHandle(4)}
       ></div>
 
+      {/* 四条边 */}
       <div className="handle-resize-t" {...resizeHandle(5)}></div>
-      <div className="handle-resize-l" {...resizeHandle(6)}></div>
-      <div className="handle-resize-r" {...resizeHandle(7)}></div>
+      <div
+        className="handle-resize-l"
+        {...resizeHandle(nodeRotation % 180 < 90 ? 6 : 7)}
+      ></div>
+      <div
+        className="handle-resize-r"
+        {...resizeHandle(nodeRotation % 180 < 90 ? 7 : 6)}
+      ></div>
       <div className="handle-resize-b" {...resizeHandle(8)}></div>
 
-      <div className="w-1 h-full bg-black absolute will-change-transform transform"></div>
-      {/* <div className="w-1 h-full bg-black"></div>
-      <div className="w-1 h-full bg-black"></div>
-      <div className="w-1 h-full bg-black"></div> */}
+      {/* 上下左右四条边 */}
+      {/* <div
+        style={{
+          left: "-1px",
+          top: 0,
+          width: "2px",
+          height: `${oy}px`,
+        }}
+        className="bg-black absolute will-change-transform transform"
+      ></div>
+      <div
+        style={{
+          left: 0,
+          top: "-1px",
+          width: `${ox}px`,
+          height: "2px",
+        }}
+        className="bg-black absolute will-change-transform transform"
+      ></div>
+      <div
+        style={{
+          left: `${ox - 1}px`,
+          top: 0,
+          width: "2px",
+          height: `${oy}px`,
+        }}
+        className="bg-black absolute will-change-transform transform"
+      ></div>
+      <div
+        style={{
+          left: 0,
+          top: `${oy - 1}px`,
+          width: `${ox}px`,
+          height: "2px",
+        }}
+        className="bg-black absolute will-change-transform transform"
+      ></div> */}
     </>
   );
 };

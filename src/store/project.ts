@@ -71,6 +71,32 @@ const useProjectStore = createWithEqualityFn<State & Actions>()(
 
 // console.log(JSON.stringify(data));
 
+export const getNodeScale = (
+  state: State,
+  id?: string,
+  globalScale?: number
+) => {
+  var scale = 1;
+  var node = getNodeById(state, id);
+  console.log("222222222", node);
+  while (node) {
+    scale *= node.scale ?? 1;
+    node = getNodeById(state, node?.parentid);
+  }
+  scale *= globalScale ?? 1;
+  return scale;
+};
+
+export const getNodeRotation = (state: State, id?: string) => {
+  var rotation = 0;
+  var node = getNodeById(state, id);
+  while (node) {
+    rotation += node.rotation ?? 0;
+    node = getNodeById(state, node?.parentid);
+  }
+  return rotation;
+};
+
 export const getNodeById = (state: State, id?: string) =>
   id ? state.nodes[id!] : undefined;
 
