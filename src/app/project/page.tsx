@@ -952,32 +952,54 @@ const SelectionHandleView: FunctionComponent<{
       {/* 四个角 */}
       <div
         className="handle-resize-tl handle-resize-round"
-        {...resizeHandle(nodeRotation % 180 < 90 ? 1 : 3)}
-      ></div>
+        {...resizeHandle(1)}
+      >
+        1
+      </div>
       <div
         className="handle-resize-tr handle-resize-round"
         {...resizeHandle(2)}
-      ></div>
+      >
+        2
+      </div>
       <div
         className="handle-resize-bl handle-resize-round"
-        {...resizeHandle(nodeRotation % 180 < 90 ? 3 : 1)}
-      ></div>
+        {...resizeHandle(3)}
+      >
+        3
+      </div>
       <div
         className="handle-resize-br handle-resize-round"
         {...resizeHandle(4)}
-      ></div>
+      >
+        4
+      </div>
 
       {/* 四条边 */}
-      <div className="handle-resize-t" {...resizeHandle(5)}></div>
       <div
-        className="handle-resize-l"
-        {...resizeHandle(nodeRotation % 180 < 90 ? 6 : 7)}
-      ></div>
+        className="handle-resize-t text-center content-center"
+        {...resizeHandle(5)}
+      >
+        5
+      </div>
       <div
-        className="handle-resize-r"
-        {...resizeHandle(nodeRotation % 180 < 90 ? 7 : 6)}
-      ></div>
-      <div className="handle-resize-b" {...resizeHandle(8)}></div>
+        className="handle-resize-l text-center content-center"
+        {...resizeHandle(6)}
+      >
+        6
+      </div>
+      <div
+        className="handle-resize-r text-center content-center"
+        {...resizeHandle(7)}
+      >
+        7
+      </div>
+      <div
+        className="handle-resize-b text-center content-center"
+        {...resizeHandle(8)}
+      >
+        8
+      </div>
 
       {/* 上下左右四条边 */}
       {/* <div
