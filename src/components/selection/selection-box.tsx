@@ -1,0 +1,444 @@
+"use client";
+
+import useProjectStore, {
+  getNodeById,
+  getNodeRotation,
+  getNodeScale,
+} from "@/store/project";
+import useStudioStore from "@/store/studio";
+import { useDrag } from "@use-gesture/react";
+import { ReactDOMAttributes } from "@use-gesture/react/dist/declarations/src/types";
+
+import { CSSProperties, FunctionComponent } from "react";
+
+const resizeCursor =
+  "<svg width='24' height='24' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'><defs><filter x='-17%' y='-30.1%' width='133.9%' height='160.3%' filterUnits='objectBoundingBox' id='a'><feOffset in='SourceAlpha' result='shadowOffsetOuter1'/><feGaussianBlur stdDeviation='.5' in='shadowOffsetOuter1' result='shadowBlurOuter1'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0' in='shadowBlurOuter1' result='shadowMatrixOuter1'/></filter><filter x='-17%' y='-30.1%' width='133.9%' height='160.3%' filterUnits='objectBoundingBox' id='c'><feMorphology radius='.25' operator='dilate' in='SourceAlpha' result='shadowSpreadOuter2'/><feOffset in='shadowSpreadOuter2' result='shadowOffsetOuter2'/><feGaussianBlur stdDeviation='.75' in='shadowOffsetOuter2' result='shadowBlurOuter2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0' in='shadowBlurOuter2' result='shadowMatrixOuter2'/></filter><path d='M9 13.98v2.72a.25.25 0 0 1-.415.187l-5.37-4.699a.25.25 0 0 1 0-.376l5.37-4.7A.25.25 0 0 1 9 7.302V10l6 .02V7.3a.25.25 0 0 1 .415-.187l5.37 4.699a.25.25 0 0 1 0 .376l-5.37 4.7a.25.25 0 0 1-.415-.189V14l-6-.02Z' id='b'/></defs><g fill='none' fill-rule='evenodd'><use fill='%23000' filter='url(%23a)' xlink:href='%23b' transform='translate(0, 0.75) rotate(*rotate* 0 0)' transform-origin='center center'/><use fill='%23000' filter='url(%23c)' xlink:href='%23b' transform='translate(0, 1) rotate(*rotate* 0 0)' transform-origin='center center'/><g transform='rotate(*rotate* 0 0)' transform-origin='center center'><use fill='%23FFF' xlink:href='%23b'/><path fill='%23000' d='M16 13v2l3.5-3L16 9v2H8V9l-3.5 3L8 15v-2z'/></g></g></svg>";
+const rotateCursor =
+  "<svg width='24px' height='24px' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'><defs><path d='M10.25,20 C10.1119288,20 10,19.8880712 10,19.75 L10,12.6035534 C10,12.4654822 10.1119288,12.3535534 10.25,12.3535534 C10.3163041,12.3535534 10.3798926,12.3798926 10.4267767,12.4267767 L12.9218922,14.9225703 C13.5940823,14.1362843 14,13.1155457 14,12 C14,10.8844543 13.5940823,9.86371572 12.9218922,9.07742971 L10.4267767,11.5732233 C10.3798926,11.6201074 10.3163041,11.6464466 10.25,11.6464466 C10.1119288,11.6464466 10,11.5345178 10,11.3964466 L10,4.25 C10,4.11192881 10.1119288,4 10.25,4 L17.3964466,4 C17.4627507,4 17.5263392,4.02633921 17.5732233,4.0732233 C17.6708544,4.17085438 17.6708544,4.32914562 17.5732233,4.4267767 L15.7556302,6.24518726 C17.1490803,7.75912242 18,9.78018974 18,12 C18,14.2195857 17.1492525,16.2404687 15.7560531,17.7543533 L17.5732233,19.5732233 C17.6708544,19.6708544 17.6708544,19.8291456 17.5732233,19.9267767 C17.5263392,19.9736608 17.4627507,20 17.3964466,20 L10.25,20 Z' id='b'/><filter x='-38.0%' y='-19.0%' width='178.1%' height='137.9%' filterUnits='objectBoundingBox' id='a'><feOffset in='SourceAlpha' result='shadowOffsetOuter1'/><feGaussianBlur stdDeviation='0.5' in='shadowOffsetOuter1' result='shadowBlurOuter1'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0' in='shadowBlurOuter1' result='shadowMatrixOuter1'/></filter><filter x='-38.0%' y='-19.0%' width='178.1%' height='137.9%' filterUnits='objectBoundingBox' id='c'><feMorphology radius='0.25' operator='dilate' in='SourceAlpha' result='shadowSpreadOuter2'/><feOffset in='shadowSpreadOuter2' result='shadowOffsetOuter2'/><feGaussianBlur stdDeviation='0.75' in='shadowOffsetOuter2' result='shadowBlurOuter2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0' in='shadowBlurOuter2' result='shadowMatrixOuter2'/></filter></defs><g fill='none' fill-rule='evenodd'><g transform='translate(0, 0.75) rotate(*rotate* 12 12)'><use fill='%23000' filter='url(%23a)' xlink:href='%23b'/></g><g transform='translate(0, 1) rotate(*rotate* 12 12)'><use fill='%23000' filter='url(%23c)' xlink:href='%23b'/></g><g transform='rotate(*rotate* 12 12)'><use fill='%23FFF' xlink:href='%23b'/><path d='M11,19 L11,14.5 L12.8568184,16.3571474 C14.160342,15.3514059 15,13.7737593 15,12 C15,10.2262407 14.160342,8.6485941 12.8568184,7.64285263 L11,9.5 L11,5 L12.193,4.99949654 L15.5,5 L14.2798125,6.22017067 C15.9414235,7.59584189 17,9.67429905 17,12 C17,14.3257233 15.9414031,16.4041981 14.2797646,17.779869 L15.5,19 L11,19 Z' fill='%23000'/></g></g></svg>";
+
+const SelectionView: FunctionComponent<{
+  nodeId: string;
+  isSelected: boolean;
+}> = ({ nodeId, isSelected }) => {
+  const globalScale = useStudioStore((state) => state.scale);
+  const node = useProjectStore((state) => getNodeById(state, nodeId));
+  const scale = useProjectStore((state) =>
+    getNodeScale(state, nodeId, globalScale)
+  );
+  const rotation = useProjectStore((state) => getNodeRotation(state, nodeId));
+
+  // console.log("----------------", rotation, scale, rotation);
+
+  const el = document.getElementById(nodeId);
+  const bounds = el?.getBoundingClientRect();
+
+  if (!node || !bounds || !el) return;
+  // console.log(
+  //   "element bounds: " +
+  //     [
+  //       node.id,
+  //       bounds?.x,
+  //       bounds?.y,
+  //       bounds?.width,
+  //       bounds?.height,
+  //       bounds?.left,
+  //       bounds?.right,
+  //       bounds?.top,
+  //       bounds?.bottom,
+  //       isSelected,
+  //     ]
+  // );
+  // const element = document.getElementById('element');
+
+  // var rotation = node.rotation ?? 0;
+  // var bw = bounds.width;
+  // var bh = bounds.height;
+  // var r = rotation % 180;
+  // var ox, oy;
+  // if (r == 0 || r == 90) {
+  //   ox = bw;
+  //   oy = bh;
+  // } else {
+  //   var vr = ((rotation % 90) * Math.PI) / 180;
+  //   var vs = Math.sin(vr);
+  //   var vc = Math.cos(vr);
+
+  //   ox = (bw * vc - bh * vs) / (vc * vc - vs * vs);
+  //   oy = (bw - ox * vc) / vs;
+  //   if (r >= 90) {
+  //     var t = ox;
+  //     ox = oy;
+  //     oy = t;
+  //   }
+
+  //   console.log(
+  //     "----------------",
+  //     rotation,
+  //     r,
+  //     bw,
+  //     bh,
+  //     vs,
+  //     vc,
+  //     ox,
+  //     oy,
+  //     clientWidth,
+  //     clientHeight,
+  //     el?.offsetWidth,
+  //     el?.offsetHeight
+  //     // bw * vc - bh * vs,
+  //     // vc * vc - vs * vs,
+  //     // bw - x * vc
+  //   );
+  // }
+
+  const style: CSSProperties = {
+    position: "absolute",
+    backgroundColor: "transparent", // #0099ff
+    opacity: 1,
+    willChange: "transform",
+    pointerEvents: "none",
+    border: "1px solid #0099ff",
+  };
+  // if (isSelected && el != null) {
+  //   const styles = window.getComputedStyle(el);
+  //   console.log(
+  //     "computedStyles: ",
+  //     styles,
+  //     el?.offsetWidth,
+  //     el?.offsetHeight,
+  //     bounds?.width,
+  //     bounds?.height,
+  //     styles.transform
+  //   );
+  //   // style.width = el.offsetWidth;
+  //   // style.height = el.offsetHeight;
+  //   // style.transform = styles.transform;
+  // }
+
+  const ew = el.offsetWidth * scale;
+  const eh = el.offsetHeight * scale;
+  style.transform = `translateX(${
+    bounds.x + (bounds.width - ew) / 2
+  }px) translateY(${
+    bounds.y + (bounds.height - eh) / 2
+  }px) rotate(${rotation}deg)`;
+  style.width = ew; //bounds.width;
+  style.height = eh; //bounds.height;
+
+  // console.log("selection view");
+
+  return (
+    <div style={style}>
+      {isSelected && node && (
+        <SelectionHandleView
+          node={node}
+          bounds={bounds!}
+          globalScale={globalScale}
+          nodeScale={scale}
+          nodeRotation={rotation}
+        />
+      )}
+    </div>
+  );
+};
+
+const HandleResizeComponent: FunctionComponent<{
+  rotation: number;
+  direction: string;
+  handle: ReactDOMAttributes;
+}> = ({ rotation, direction, handle }) => {
+  return (
+    <div
+      style={{
+        cursor: `url("data:image/svg+xml,${resizeCursor.replaceAll(
+          "*rotate*",
+          `${rotation}`
+        )}") 12 12, pointer`,
+      }}
+      className={`handle-resize-${direction} select-none text-center content-center text-sm ${
+        direction.length > 1 ? "handle-resize-round" : ""
+      }`}
+      {...handle}
+    >
+      {direction.length == 1 ? direction : ""}
+    </div>
+  );
+};
+
+const HandleRotateComponent: FunctionComponent<{
+  rotation: number;
+  direction: string;
+  handle: ReactDOMAttributes;
+}> = ({ rotation, direction, handle }) => {
+  return (
+    <div
+      style={{
+        cursor: `url("data:image/svg+xml,${rotateCursor.replaceAll(
+          "*rotate*",
+          `${rotation}`
+        )}") 12 12, pointer`,
+      }}
+      className={`handle-rotate-${direction} select-none text-sm text-center`}
+      {...handle}
+    >
+      {direction}
+    </div>
+  );
+};
+
+const SelectionHandleView: FunctionComponent<{
+  node: FrameNode;
+  bounds: DOMRect;
+  globalScale: number;
+  nodeScale: number;
+  nodeRotation: number;
+}> = ({ node, bounds, globalScale, nodeScale, nodeRotation }) => {
+  // console.log(
+  //   "123",
+  //   node.width,
+  //   node.height,
+  //   bounds,
+  //   node.rotation
+  //   // Math.sin(rotation)
+  //   // Math.sin(0),
+  //   // Math.sin(45),
+  //   // Math.sin(90),
+  //   // Math.sin(135),
+  //   // Math.sin(180),
+  //   // Math.sin(360)
+  // );
+
+  // console.log(
+  //   "123",
+  //   node.rotation,
+  //   rotation,
+  //   r,
+  //   bw,
+  //   bh,
+  //   vs,
+  //   vc,
+  //   x,
+  //   y
+  //   // bw * vc - bh * vs,
+  //   // vc * vc - vs * vs,
+  //   // bw - x * vc
+  // );
+
+  // const { scale } = useStudioStore((state) => ({
+  //   scale: state.scale,
+  // }));
+
+  const store = useProjectStore((state) => ({
+    resize: state.resize,
+    updateNode: state.updateNode,
+  }));
+
+  const resizeHandle = useDrag(
+    ({ delta: [dx, dy], args }) => {
+      const ht: number = args[0];
+      if (ht == 2 || ht == 4 || ht == 7) {
+        dx = -dx;
+      }
+      if (ht == 3 || ht == 4 || ht == 8) {
+        dy = -dy;
+      }
+      var newWidth =
+        (node.widthType ?? 0) == 0 && ht != 5 && ht != 8
+          ? node.width! - dx / globalScale
+          : undefined;
+      var newHeight =
+        (node.heightType ?? 0) == 0 && ht != 6 && ht != 7
+          ? node.height! - dy / globalScale
+          : undefined;
+      if (node.aspectRatio) {
+        if (newWidth) {
+          if (node.heightType ?? 0 == 0)
+            newHeight = newWidth / node.aspectRatio;
+        } else if (newHeight) {
+          if ((node.widthType ?? 0) == 0)
+            newWidth = newHeight * node.aspectRatio;
+        }
+      }
+      // console.log(
+      //   "drag",
+      //   [x, y],
+      //   [sx, sy],
+      //   [mx, my],
+      //   [dx, dy],
+      //   args,
+      //   memo,
+      //   rest
+      // );
+      store.resize(node.id!, newWidth, newHeight);
+    }
+    // {
+    //   from: [bounds.x, bounds.y],
+    // }
+  );
+
+  const rotateHandle = useDrag(
+    ({
+      xy: [clientX, clientY],
+      delta: [dx, dy],
+      first,
+      active,
+      memo = {},
+      ...rest
+    }) => {
+      // console.log(
+      //   "rotate",
+      //   node.rotation,
+      //   node.rotateX,
+      //   node.rotateY,
+      //   node.rotate3d,
+      //   rest
+      // );
+
+      if (first) {
+        memo.angle = node.rotation ?? 0;
+        memo.clientX = clientX;
+        memo.clientY = clientY;
+        // 计算旋转中心点相对于元素的偏移量
+        memo.originX = bounds.left + bounds.width * 0.5;
+        memo.originY = bounds.top + bounds.height * 0.5;
+      }
+
+      if (active) {
+        // 计算起始点向量和结束点向量
+        const startVector = [
+          memo.clientX - memo.originX,
+          memo.clientY - memo.originY,
+        ];
+        const endVector = [clientX - memo.originX, clientY - memo.originY];
+
+        // 计算向量的点积和叉积
+        const dotProduct =
+          startVector[0] * endVector[0] + startVector[1] * endVector[1];
+        const crossProduct =
+          startVector[0] * endVector[1] - startVector[1] * endVector[0];
+
+        // 计算弧度
+        const angleRad = Math.atan2(crossProduct, dotProduct);
+
+        // 将弧度转换为度数
+        const angleDeg = angleRad * (180 / Math.PI);
+        // console.log(
+        //   "rotate delta:",
+        //   dx,
+        //   dy,
+        //   startVector,
+        //   endVector,
+        //   dotProduct,
+        //   crossProduct,
+        //   angleRad,
+        //   angleDeg,
+        //   node.rotation
+        // );
+        if (angleDeg != 0) {
+          store.updateNode(node.id!, { rotation: memo.angle + angleDeg });
+        }
+      }
+
+      return memo;
+    }
+  );
+
+  // var rotation = node.rotation ?? 0;
+  // var bw = bounds.width;
+  // var bh = bounds.height;
+  // var r = rotation % 180;
+  // var ox, oy;
+  // if (r == 0 || r == 90) {
+  //   ox = bw;
+  //   oy = bh;
+  // } else {
+  //   var vr = ((rotation % 90) * Math.PI) / 180;
+  //   var vs = Math.sin(vr);
+  //   var vc = Math.cos(vr);
+
+  //   ox = (bw * vc - bh * vs) / (vc * vc - vs * vs);
+  //   oy = (bw - ox * vc) / vs;
+  //   if (r >= 90) {
+  //     var t = ox;
+  //     ox = oy;
+  //     oy = t;
+  //   }
+  // }
+
+  // console.log(-250 % 180, 250 % 180, nodeRotation, nodeRotation % 180);
+
+  var rotation = nodeRotation % 180;
+  var rotateHandleAttrs = rotateHandle();
+
+  return (
+    <>
+      {/* 四个角旋转 */}
+      <HandleRotateComponent
+        rotation={rotation - 135}
+        direction="tl"
+        handle={rotateHandleAttrs}
+      />
+      <HandleRotateComponent
+        rotation={rotation - 45}
+        direction="tr"
+        handle={rotateHandleAttrs}
+      />
+      <HandleRotateComponent
+        rotation={rotation + 135}
+        direction="bl"
+        handle={rotateHandleAttrs}
+      />
+      <HandleRotateComponent
+        rotation={rotation + 45}
+        direction="br"
+        handle={rotateHandleAttrs}
+      />
+
+      {/* 四个角 */}
+      <HandleResizeComponent
+        rotation={rotation - 135}
+        direction="tl"
+        handle={resizeHandle(1)}
+      />
+      <HandleResizeComponent
+        rotation={rotation - 45}
+        direction="tr"
+        handle={resizeHandle(2)}
+      />
+      <HandleResizeComponent
+        rotation={rotation + 135}
+        direction="bl"
+        handle={resizeHandle(3)}
+      />
+      <HandleResizeComponent
+        rotation={rotation + 45}
+        direction="br"
+        handle={resizeHandle(4)}
+      />
+
+      {/* 四条边 */}
+      <HandleResizeComponent
+        rotation={rotation - 90}
+        direction="t"
+        handle={resizeHandle(5)}
+      />
+      <HandleResizeComponent
+        rotation={rotation + 180}
+        direction="l"
+        handle={resizeHandle(6)}
+      />
+      <HandleResizeComponent
+        rotation={rotation + 0}
+        direction="r"
+        handle={resizeHandle(7)}
+      />
+      <HandleResizeComponent
+        rotation={rotation + 90}
+        direction="b"
+        handle={resizeHandle(8)}
+      />
+    </>
+  );
+};
+
+export { SelectionView };

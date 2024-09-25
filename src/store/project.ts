@@ -78,7 +78,6 @@ export const getNodeScale = (
 ) => {
   var scale = 1;
   var node = getNodeById(state, id);
-  console.log("222222222", node);
   while (node) {
     scale *= node.scale ?? 1;
     node = getNodeById(state, node?.parentid);

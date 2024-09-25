@@ -23,10 +23,10 @@
     </defs>
     <g fill='none' fill-rule='evenodd'>
         <use fill='#000' filter='url(#a)' xlink:href='#b'
-            transform='translate(0, 0.75) rotate(180 0 0)' transform-origin='center center' />
-        <use fill='#000' filter='url(#c)' xlink:href='#b'
-            transform='translate(0, 1) rotate(180 0 0)' transform-origin='center center' />
-        <g transform='rotate(180 0 0)' transform-origin='center center'>
+            transform='translate(0, 0.75) rotate({rotate} 0 0)' transform-origin='center center' />
+        <use fill='#000' filter='url(#c)' xlink:href='#b' transform='translate(0, 1) rotate({rotate} 0 0)'
+            transform-origin='center center' />
+        <g transform='rotate({rotate} 0 0)' transform-origin='center center'>
             <use fill='#FFF' xlink:href='#b' />
             <path fill='#000' d='M16 13v2l3.5-3L16 9v2H8V9l-3.5 3L8 15v-2z' />
         </g>

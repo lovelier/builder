@@ -22,13 +22,13 @@
         </filter>
     </defs>
     <g fill='none' fill-rule='evenodd'>
-        <g transform='translate(0, 0.75) rotate(-45 12 12)'>
+        <g transform='translate(0, 0.75) rotate({rotate} 12 12)'>
             <use fill='#000' filter='url(#a)' xlink:href='#b' />
         </g>
-        <g transform='translate(0, 1) rotate(-45 12 12)'>
+        <g transform='translate(0, 1) rotate({rotate} 12 12)'>
             <use fill='#000' filter='url(#c)' xlink:href='#b' />
         </g>
-        <g transform='rotate(-45 12 12)'>
+        <g transform='rotate({rotate} 12 12)'>
             <use fill='#FFF' xlink:href='#b' />
             <path
                 d='M11,19 L11,14.5 L12.8568184,16.3571474 C14.160342,15.3514059 15,13.7737593 15,12 C15,10.2262407 14.160342,8.6485941 12.8568184,7.64285263 L11,9.5 L11,5 L12.193,4.99949654 L15.5,5 L14.2798125,6.22017067 C15.9414235,7.59584189 17,9.67429905 17,12 C17,14.3257233 15.9414031,16.4041981 14.2797646,17.779869 L15.5,19 L11,19 Z'
