@@ -147,15 +147,27 @@ const HandleResizeComponent: FunctionComponent<{
   direction: string;
   handle: ReactDOMAttributes;
 }> = ({ rotation, direction, handle }) => {
+  const selectors: Record<string, string> = {
+    t: "handle-resize-t",
+    b: "handle-resize-b",
+    l: "handle-resize-l",
+    r: "handle-resize-r",
+    tl: "handle-resize-tl",
+    tr: "handle-resize-tr",
+    bl: "handle-resize-bl",
+    br: "handle-resize-br",
+  };
   return (
     <div
-      style={{
-        cursor: `url("data:image/svg+xml,${resizeCursor.replaceAll(
-          "*rotate*",
-          `${rotation}`
-        )}") 12 12, pointer`,
-      }}
-      className={`handle-resize-${direction} select-none text-center content-center text-sm ${
+      // style={{
+      //   cursor: `url("data:image/svg+xml,${resizeCursor.replaceAll(
+      //     "*rotate*",
+      //     `${rotation}`
+      //   )}") 12 12, pointer`,
+      // }}
+      className={`${
+        selectors[direction]
+      } select-none text-center content-center text-sm ${
         direction.length > 1 ? "handle-resize-round" : ""
       }`}
       {...handle}
@@ -170,6 +182,12 @@ const HandleRotateComponent: FunctionComponent<{
   direction: string;
   handle: ReactDOMAttributes;
 }> = ({ rotation, direction, handle }) => {
+  const selectors: Record<string, string> = {
+    tl: "handle-rotate-tl",
+    tr: "handle-rotate-tr",
+    bl: "handle-rotate-bl",
+    br: "handle-rotate-br",
+  };
   return (
     <div
       style={{
@@ -178,7 +196,7 @@ const HandleRotateComponent: FunctionComponent<{
           `${rotation}`
         )}") 12 12, pointer`,
       }}
-      className={`handle-rotate-${direction} select-none text-sm text-center`}
+      className={`${selectors[direction]} select-none text-sm text-center`}
       {...handle}
     >
       {direction}
@@ -235,6 +253,7 @@ const SelectionHandleView: FunctionComponent<{
 
   const resizeHandle = useDrag(
     ({ delta: [dx, dy], args }) => {
+      // console.log("drag", "delta", [dx, dy], [dx, dy], args);
       const ht: number = args[0];
       if (ht == 2 || ht == 4 || ht == 7) {
         dx = -dx;
@@ -287,10 +306,15 @@ const SelectionHandleView: FunctionComponent<{
     }) => {
       // console.log(
       //   "rotate",
-      //   node.rotation,
-      //   node.rotateX,
-      //   node.rotateY,
-      //   node.rotate3d,
+      //   "xy",
+      //   [clientX, clientY],
+      //   "delta",
+      //   [dx, dy],
+      //   "first",
+      //   first,
+      //   "memo",
+      //   memo,
+      //   "rest",
       //   rest
       // );
 
