@@ -16,6 +16,21 @@ const resizeCursor =
 const rotateCursor =
   "<svg width='24px' height='24px' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'><defs><path d='M10.25,20 C10.1119288,20 10,19.8880712 10,19.75 L10,12.6035534 C10,12.4654822 10.1119288,12.3535534 10.25,12.3535534 C10.3163041,12.3535534 10.3798926,12.3798926 10.4267767,12.4267767 L12.9218922,14.9225703 C13.5940823,14.1362843 14,13.1155457 14,12 C14,10.8844543 13.5940823,9.86371572 12.9218922,9.07742971 L10.4267767,11.5732233 C10.3798926,11.6201074 10.3163041,11.6464466 10.25,11.6464466 C10.1119288,11.6464466 10,11.5345178 10,11.3964466 L10,4.25 C10,4.11192881 10.1119288,4 10.25,4 L17.3964466,4 C17.4627507,4 17.5263392,4.02633921 17.5732233,4.0732233 C17.6708544,4.17085438 17.6708544,4.32914562 17.5732233,4.4267767 L15.7556302,6.24518726 C17.1490803,7.75912242 18,9.78018974 18,12 C18,14.2195857 17.1492525,16.2404687 15.7560531,17.7543533 L17.5732233,19.5732233 C17.6708544,19.6708544 17.6708544,19.8291456 17.5732233,19.9267767 C17.5263392,19.9736608 17.4627507,20 17.3964466,20 L10.25,20 Z' id='b'/><filter x='-38.0%' y='-19.0%' width='178.1%' height='137.9%' filterUnits='objectBoundingBox' id='a'><feOffset in='SourceAlpha' result='shadowOffsetOuter1'/><feGaussianBlur stdDeviation='0.5' in='shadowOffsetOuter1' result='shadowBlurOuter1'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0' in='shadowBlurOuter1' result='shadowMatrixOuter1'/></filter><filter x='-38.0%' y='-19.0%' width='178.1%' height='137.9%' filterUnits='objectBoundingBox' id='c'><feMorphology radius='0.25' operator='dilate' in='SourceAlpha' result='shadowSpreadOuter2'/><feOffset in='shadowSpreadOuter2' result='shadowOffsetOuter2'/><feGaussianBlur stdDeviation='0.75' in='shadowOffsetOuter2' result='shadowBlurOuter2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0' in='shadowBlurOuter2' result='shadowMatrixOuter2'/></filter></defs><g fill='none' fill-rule='evenodd'><g transform='translate(0, 0.75) rotate(*rotate* 12 12)'><use fill='%23000' filter='url(%23a)' xlink:href='%23b'/></g><g transform='translate(0, 1) rotate(*rotate* 12 12)'><use fill='%23000' filter='url(%23c)' xlink:href='%23b'/></g><g transform='rotate(*rotate* 12 12)'><use fill='%23FFF' xlink:href='%23b'/><path d='M11,19 L11,14.5 L12.8568184,16.3571474 C14.160342,15.3514059 15,13.7737593 15,12 C15,10.2262407 14.160342,8.6485941 12.8568184,7.64285263 L11,9.5 L11,5 L12.193,4.99949654 L15.5,5 L14.2798125,6.22017067 C15.9414235,7.59584189 17,9.67429905 17,12 C17,14.3257233 15.9414031,16.4041981 14.2797646,17.779869 L15.5,19 L11,19 Z' fill='%23000'/></g></g></svg>";
 
+const angleToRadian = (angle: number) => (angle * Math.PI) / 180;
+function calculateRotatedPointCoordinate(
+  point: { x: number; y: number },
+  center: { x: number; y: number },
+  rotate: number
+) {
+  var dx = point.x - center.x;
+  var dy = point.y - center.y;
+  var radian = angleToRadian(rotate);
+  return {
+    x: dx * Math.cos(radian) - dy * Math.sin(radian) + center.x,
+    y: dx * Math.sin(radian) + dy * Math.cos(radian) + center.y,
+  };
+}
+
 const SelectionView: FunctionComponent<{
   nodeId: string;
   isSelected: boolean;
@@ -117,6 +132,7 @@ const SelectionView: FunctionComponent<{
 
   const ew = el.offsetWidth * scale;
   const eh = el.offsetHeight * scale;
+  el.offsetLeft;
   style.transform = `translateX(${
     bounds.x + (bounds.width - ew) / 2
   }px) translateY(${
@@ -136,6 +152,12 @@ const SelectionView: FunctionComponent<{
           globalScale={globalScale}
           nodeScale={scale}
           nodeRotation={rotation}
+          nodeRect={{
+            x: el.offsetLeft,
+            y: el.offsetTop,
+            width: el.offsetWidth,
+            height: el.offsetHeight,
+          }}
         />
       )}
     </div>
@@ -210,7 +232,8 @@ const SelectionHandleView: FunctionComponent<{
   globalScale: number;
   nodeScale: number;
   nodeRotation: number;
-}> = ({ node, bounds, globalScale, nodeScale, nodeRotation }) => {
+  nodeRect: { x: number; y: number; width: number; height: number };
+}> = ({ node, bounds, globalScale, nodeScale, nodeRotation, nodeRect }) => {
   // console.log(
   //   "123",
   //   node.width,
@@ -252,32 +275,100 @@ const SelectionHandleView: FunctionComponent<{
   }));
 
   const resizeHandle = useDrag(
-    ({ delta: [dx, dy], args }) => {
+    ({ xy: [clientX, clientY], delta: [dx, dy], args, first, memo = {} }) => {
       // console.log("drag", "delta", [dx, dy], [dx, dy], args);
-      const ht: number = args[0];
-      if (ht == 2 || ht == 4 || ht == 7) {
-        dx = -dx;
+      if (first) {
+        var center = {
+          x: nodeRect.x + nodeRect.width * 0.5,
+          y: nodeRect.y + nodeRect.height * 0.5,
+        };
+        // 获取对称点的坐标
+        const symmetricPoint = {
+          x: center.x - (clientX - nodeRect.x - center.x),
+          y: center.y - (clientY - nodeRect.y - center.y),
+        };
+        memo = {
+          center: center,
+          symmetricPoint: symmetricPoint,
+          bounds: { x: nodeRect.x, y: nodeRect.y },
+        };
+        console.log(
+          "drag",
+          nodeRect,
+          memo,
+          dx,
+          dy,
+          args,
+          bounds,
+          clientX,
+          clientY,
+          symmetricPoint
+        );
       }
-      if (ht == 3 || ht == 4 || ht == 8) {
-        dy = -dy;
+
+      // const {symmetricPoint, bounds, center} = memo;
+
+      const curPositon = {
+        x: clientX - memo.bounds.x,
+        y: clientY - memo.bounds.y,
+      };
+
+      const newCenterPoint = {
+        x: curPositon.x + (memo.symmetricPoint.x - curPositon.x) / 2,
+        y: curPositon.y + (memo.symmetricPoint.y - curPositon.y) / 2,
+      };
+      const newTopLeftPoint = calculateRotatedPointCoordinate(
+        curPositon,
+        newCenterPoint,
+        -nodeRotation
+      );
+
+      const newBottomRightPoint = calculateRotatedPointCoordinate(
+        memo.symmetricPoint,
+        newCenterPoint,
+        -nodeRotation
+      );
+
+      const newWidth = newBottomRightPoint.x - newTopLeftPoint.x;
+      const newHeight = newBottomRightPoint.y - newTopLeftPoint.y;
+
+      if (newWidth >= 0 && newHeight >= 0) {
       }
-      var newWidth =
-        (node.widthType ?? 0) == 0 && ht != 5 && ht != 8
-          ? node.width! - dx / globalScale
-          : undefined;
-      var newHeight =
-        (node.heightType ?? 0) == 0 && ht != 6 && ht != 7
-          ? node.height! - dy / globalScale
-          : undefined;
-      if (node.aspectRatio) {
-        if (newWidth) {
-          if (node.heightType ?? 0 == 0)
-            newHeight = newWidth / node.aspectRatio;
-        } else if (newHeight) {
-          if ((node.widthType ?? 0) == 0)
-            newWidth = newHeight * node.aspectRatio;
-        }
-      }
+      console.log(
+        "resize",
+        curPositon,
+        newCenterPoint,
+        newTopLeftPoint,
+        newBottomRightPoint,
+        newWidth,
+        newHeight
+      );
+
+      // const ht: number = args[0];
+      // if (ht == 2 || ht == 4 || ht == 7) {
+      //   dx = -dx;
+      // }
+      // if (ht == 3 || ht == 4 || ht == 8) {
+      //   dy = -dy;
+      // }
+      // var newWidth =
+      //   (node.widthType ?? 0) == 0 && ht != 5 && ht != 8
+      //     ? node.width! - dx / globalScale
+      //     : undefined;
+      // var newHeight =
+      //   (node.heightType ?? 0) == 0 && ht != 6 && ht != 7
+      //     ? node.height! - dy / globalScale
+      //     : undefined;
+      // if (node.aspectRatio) {
+      //   if (newWidth) {
+      //     if (node.heightType ?? 0 == 0)
+      //       newHeight = newWidth / node.aspectRatio;
+      //   } else if (newHeight) {
+      //     if ((node.widthType ?? 0) == 0)
+      //       newWidth = newHeight * node.aspectRatio;
+      //   }
+      // }
+
       // console.log(
       //   "drag",
       //   [x, y],
@@ -288,7 +379,9 @@ const SelectionHandleView: FunctionComponent<{
       //   memo,
       //   rest
       // );
-      store.resize(node.id!, newWidth, newHeight);
+
+      // store.resize(node.id!, newWidth, newHeight);
+      return memo;
     }
     // {
     //   from: [bounds.x, bounds.y],
