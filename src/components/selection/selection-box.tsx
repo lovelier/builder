@@ -276,14 +276,17 @@ const SelectionHandleView: FunctionComponent<{
 
   const resizeHandle = useDrag(
     ({
-      xy: [clientX, clientY],
-      delta: [dx, dy],
+      // xy: [clientX, clientY],
+      // delta: [dx, dy],
+      movement: [mx, my],
       args,
       first,
       active,
-      offset: [ox, oy],
+      // offset: [ox, oy],
       memo = {},
     }) => {
+      const dir: String = args[0];
+
       // console.log("drag", "delta", [dx, dy], [dx, dy], args);
       if (first) {
         var center = {
@@ -296,20 +299,26 @@ const SelectionHandleView: FunctionComponent<{
         //   y: center.y - (clientY - nodeRect.y - center.y),
         // };
         const startPoint = calculateRotatedPointCoordinate(
-          { x: nodeRect.x, y: nodeRect.y },
+          {
+            x: nodeRect.x + (dir.includes("r") ? nodeRect.width : 0),
+            y: nodeRect.y + (dir.includes("b") ? nodeRect.height : 0),
+          },
           center,
           globalRotation
         );
         const symmetricPoint = calculateRotatedPointCoordinate(
-          { x: nodeRect.x + nodeRect.width, y: nodeRect.y + nodeRect.height },
+          {
+            x: nodeRect.x + (dir.includes("r") ? 0 : nodeRect.width),
+            y: nodeRect.y + (dir.includes("b") ? 0 : nodeRect.height),
+          },
           center,
           globalRotation
         );
         memo = {
-          center: center,
+          // center: center,
           startPoint: startPoint,
           symmetricPoint: symmetricPoint,
-          bounds: { x: nodeRect.x, y: nodeRect.y },
+          // bounds: { x: nodeRect.x, y: nodeRect.y },
         };
         console.log(
           "drag",
@@ -325,11 +334,9 @@ const SelectionHandleView: FunctionComponent<{
       }
 
       if (active && !first) {
-        // const {symmetricPoint, bounds, center} = memo;
-
         const curPositon = {
-          x: ox + memo.startPoint.x,
-          y: oy + memo.startPoint.y,
+          x: mx + memo.startPoint.x,
+          y: my + memo.startPoint.y,
         };
 
         const newCenterPoint = {
@@ -348,15 +355,19 @@ const SelectionHandleView: FunctionComponent<{
           -globalRotation
         );
 
-        const newWidth = newBottomRightPoint.x - newTopLeftPoint.x;
-        const newHeight = newBottomRightPoint.y - newTopLeftPoint.y;
+        var newWidth =
+          (node.widthType ?? 0) == 0 && dir != "t" && dir != "b"
+            ? Math.abs(newBottomRightPoint.x - newTopLeftPoint.x)
+            : undefined;
+        var newHeight =
+          (node.heightType ?? 0) == 0 && dir != "l" && dir != "r"
+            ? Math.abs(newBottomRightPoint.y - newTopLeftPoint.y)
+            : undefined;
 
-        if (newWidth >= 0 && newHeight >= 0) {
-        }
         console.log(
           "resize",
           // [first, active],
-          [ox, oy],
+          [mx, my],
           curPositon,
           newCenterPoint,
           newTopLeftPoint,
@@ -379,15 +390,15 @@ const SelectionHandleView: FunctionComponent<{
         //   (node.heightType ?? 0) == 0 && ht != 6 && ht != 7
         //     ? node.height! - dy / globalScale
         //     : undefined;
-        // if (node.aspectRatio) {
-        //   if (newWidth) {
-        //     if (node.heightType ?? 0 == 0)
-        //       newHeight = newWidth / node.aspectRatio;
-        //   } else if (newHeight) {
-        //     if ((node.widthType ?? 0) == 0)
-        //       newWidth = newHeight * node.aspectRatio;
-        //   }
-        // }
+        if (node.aspectRatio) {
+          if (newWidth) {
+            if (node.heightType ?? 0 == 0)
+              newHeight = newWidth / node.aspectRatio;
+          } else if (newHeight) {
+            if ((node.widthType ?? 0) == 0)
+              newWidth = newHeight * node.aspectRatio;
+          }
+        }
 
         // console.log(
         //   "drag",
@@ -400,7 +411,7 @@ const SelectionHandleView: FunctionComponent<{
         //   rest
         // );
 
-        // store.resize(node.id!, newWidth, newHeight);
+        store.resize(node.id!, newWidth, newHeight);
       }
 
       return memo;
@@ -537,44 +548,44 @@ const SelectionHandleView: FunctionComponent<{
       <HandleResizeComponent
         rotation={rotation - 135}
         direction="tl"
-        handle={resizeHandle(1)}
+        handle={resizeHandle("tl")}
       />
       <HandleResizeComponent
         rotation={rotation - 45}
         direction="tr"
-        handle={resizeHandle(2)}
+        handle={resizeHandle("tr")}
       />
       <HandleResizeComponent
         rotation={rotation + 135}
         direction="bl"
-        handle={resizeHandle(3)}
+        handle={resizeHandle("bl")}
       />
       <HandleResizeComponent
         rotation={rotation + 45}
         direction="br"
-        handle={resizeHandle(4)}
+        handle={resizeHandle("br")}
       />
 
       {/* 四条边 */}
       <HandleResizeComponent
         rotation={rotation - 90}
         direction="t"
-        handle={resizeHandle(5)}
+        handle={resizeHandle("t")}
       />
       <HandleResizeComponent
         rotation={rotation + 180}
         direction="l"
-        handle={resizeHandle(6)}
+        handle={resizeHandle("l")}
       />
       <HandleResizeComponent
         rotation={rotation + 0}
         direction="r"
-        handle={resizeHandle(7)}
+        handle={resizeHandle("r")}
       />
       <HandleResizeComponent
         rotation={rotation + 90}
         direction="b"
-        handle={resizeHandle(8)}
+        handle={resizeHandle("b")}
       />
     </>
   );
