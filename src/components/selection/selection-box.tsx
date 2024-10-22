@@ -293,11 +293,7 @@ const SelectionHandleView: FunctionComponent<{
           x: nodeRect.x + nodeRect.width * 0.5,
           y: nodeRect.y + nodeRect.height * 0.5,
         };
-        // 获取对称点的坐标
-        // const symmetricPoint = {
-        //   x: center.x - (clientX - nodeRect.x - center.x),
-        //   y: center.y - (clientY - nodeRect.y - center.y),
-        // };
+        // 获取起始点的坐标
         const startPoint = calculateRotatedPointCoordinate(
           {
             x: nodeRect.x + (dir.includes("r") ? nodeRect.width : 0),
@@ -306,6 +302,7 @@ const SelectionHandleView: FunctionComponent<{
           center,
           globalRotation
         );
+        // 获取对称点的坐标
         const symmetricPoint = calculateRotatedPointCoordinate(
           {
             x: nodeRect.x + (dir.includes("r") ? 0 : nodeRect.width),
@@ -320,23 +317,23 @@ const SelectionHandleView: FunctionComponent<{
           symmetricPoint: symmetricPoint,
           // bounds: { x: nodeRect.x, y: nodeRect.y },
         };
-        console.log(
-          "drag",
-          nodeRect,
-          memo,
-          // dx,
-          // dy,
-          // ox,
-          // oy,
-          args,
-          bounds
-        );
+        // console.log(
+        //   "drag",
+        //   nodeRect,
+        //   memo,
+        //   // dx,
+        //   // dy,
+        //   // ox,
+        //   // oy,
+        //   args,
+        //   bounds
+        // );
       }
 
       if (active && !first) {
         const curPositon = {
-          x: mx + memo.startPoint.x,
-          y: my + memo.startPoint.y,
+          x: mx / globalScale + memo.startPoint.x,
+          y: my / globalScale + memo.startPoint.y,
         };
 
         const newCenterPoint = {
@@ -364,16 +361,16 @@ const SelectionHandleView: FunctionComponent<{
             ? Math.abs(newBottomRightPoint.y - newTopLeftPoint.y)
             : undefined;
 
-        console.log(
-          "resize",
-          // [first, active],
-          [mx, my],
-          curPositon,
-          newCenterPoint,
-          newTopLeftPoint,
-          newBottomRightPoint,
-          [newWidth, newHeight]
-        );
+        // console.log(
+        //   "resize",
+        //   // [first, active],
+        //   [mx, my],
+        //   curPositon,
+        //   newCenterPoint,
+        //   newTopLeftPoint,
+        //   newBottomRightPoint,
+        //   [newWidth, newHeight]
+        // );
 
         // const ht: number = args[0];
         // if (ht == 2 || ht == 4 || ht == 7) {
