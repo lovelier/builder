@@ -149,8 +149,7 @@ const SelectionView: FunctionComponent<{
           <SelectionHandleView
             node={node}
             bounds={bounds!}
-            globalScale={globalScale}
-            globalRotation={rotation}
+            nodeRotation={rotation}
             nodeScale={scale}
             nodeRect={{
               x: el.offsetLeft,
@@ -159,7 +158,12 @@ const SelectionView: FunctionComponent<{
               height: el.offsetHeight,
             }}
           />
-          {/* <HandleSwapButtonComponent nodeRect /> */}
+          {rotation % 360 == 0 && (
+            <HandleSwapButtonComponent
+              nodeRotation={rotation}
+              nodeScale={scale}
+            />
+          )}
         </>
       )}
     </div>
@@ -228,7 +232,10 @@ const HandleRotateComponent: FunctionComponent<{
   );
 };
 
-const HandleSwapButtonComponent: FunctionComponent<{}> = ({}) => {
+const HandleSwapButtonComponent: FunctionComponent<{
+  nodeRotation: number;
+  nodeScale: number;
+}> = ({ nodeRotation, nodeScale }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12">
       <path
@@ -247,14 +254,26 @@ const HandleSwapButtonComponent: FunctionComponent<{}> = ({}) => {
   );
 };
 
+const HandleRoundComponent: FunctionComponent<{
+  radius: number;
+  radiusPerCorner: boolean | undefined;
+  radiusTopLeft: number | undefined;
+  radiusTopRight: number | undefined;
+  radiusBottomLeft: number | undefined;
+  radiusBottomRight: number | undefined;
+  direction: string;
+  handle: ReactDOMAttributes;
+}> = (args) => {
+  return <div className="absolute "></div>;
+};
+
 const SelectionHandleView: FunctionComponent<{
   node: FrameNode;
   bounds: DOMRect;
-  globalScale: number;
-  globalRotation: number;
+  nodeRotation: number;
   nodeScale: number;
   nodeRect: { x: number; y: number; width: number; height: number };
-}> = ({ node, bounds, globalScale, nodeScale, globalRotation, nodeRect }) => {
+}> = ({ node, bounds, nodeScale, nodeRotation, nodeRect }) => {
   // console.log(
   //   "123",
   //   node.width,
@@ -321,7 +340,7 @@ const SelectionHandleView: FunctionComponent<{
             y: nodeRect.y + (dir.includes("b") ? nodeRect.height : 0),
           },
           center,
-          globalRotation
+          nodeRotation
         );
         // 获取对称点的坐标
         const symmetricPoint = calculateRotatedPointCoordinate(
@@ -330,7 +349,7 @@ const SelectionHandleView: FunctionComponent<{
             y: nodeRect.y + (dir.includes("b") ? 0 : nodeRect.height),
           },
           center,
-          globalRotation
+          nodeRotation
         );
         memo = {
           // center: center,
@@ -353,8 +372,8 @@ const SelectionHandleView: FunctionComponent<{
 
       if (active && !first) {
         const curPositon = {
-          x: mx / globalScale + memo.startPoint.x,
-          y: my / globalScale + memo.startPoint.y,
+          x: mx / nodeScale + memo.startPoint.x,
+          y: my / nodeScale + memo.startPoint.y,
         };
 
         const newCenterPoint = {
@@ -364,13 +383,13 @@ const SelectionHandleView: FunctionComponent<{
         const newTopLeftPoint = calculateRotatedPointCoordinate(
           curPositon,
           newCenterPoint,
-          -globalRotation
+          -nodeRotation
         );
 
         const newBottomRightPoint = calculateRotatedPointCoordinate(
           memo.symmetricPoint,
           newCenterPoint,
-          -globalRotation
+          -nodeRotation
         );
 
         var newWidth =
@@ -535,7 +554,7 @@ const SelectionHandleView: FunctionComponent<{
 
   // console.log(-250 % 180, 250 % 180, nodeRotation, nodeRotation % 180);
 
-  var rotation = globalRotation % 180;
+  var rotation = nodeRotation % 180;
   var rotateHandleAttrs = rotateHandle();
 
   return (

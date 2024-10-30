@@ -21,7 +21,7 @@ interface Actions {
 const initialState: State = {
   hovered: undefined,
   selected: undefined,
-  scale: 1,
+  scale: 0.5,
   x: 0,
   y: 0,
 };
