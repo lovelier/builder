@@ -62,25 +62,25 @@
   .handle-rotate-tl {
     /* cursor: url("/cursors/rotate-tl.svg") 12 12, pointer; */
     pointer-events: auto;
-    @apply touch-none absolute w-5 h-5 bg-red-100 -left-4 -top-4;
+    @apply touch-none absolute w-5 h-5 -left-4 -top-4;
   }
 
   .handle-rotate-tr {
     /* cursor: url("/cursors/rotate-tr.svg") 12 12, pointer; */
     pointer-events: auto;
-    @apply touch-none absolute w-5 h-5 bg-red-100 -right-4 -top-4;
+    @apply touch-none absolute w-5 h-5 -right-4 -top-4;
   }
 
   .handle-rotate-bl {
     /* cursor: url("/cursors/rotate-bl.svg") 12 12, pointer; */
     pointer-events: auto;
-    @apply touch-none absolute w-5 h-5 bg-red-100 -left-4 -bottom-4;
+    @apply touch-none absolute w-5 h-5 -left-4 -bottom-4;
   }
 
   .handle-rotate-br {
     /* cursor: url("/cursors/rotate-br.svg") 12 12, pointer; */
     pointer-events: auto;
-    @apply touch-none absolute w-5 h-5 bg-red-100 -right-4 -bottom-4;
+    @apply touch-none absolute w-5 h-5 -right-4 -bottom-4;
   }
 
   .handle-resize-round {
@@ -111,22 +111,22 @@
   .handle-resize-t {
     /* cursor: url("/cursors/resize-t.svg") 12 12, pointer; */
     pointer-events: auto;
-    @apply touch-none absolute z-0 left-0 right-0 h-[9px] -top-[4.5px] bg-red-100 opacity-80;
+    @apply touch-none absolute z-0 left-0 right-0 h-[9px] -top-[4.5px] opacity-80;
   }
   .handle-resize-l {
     /* cursor: url("/cursors/resize-l.svg") 12 12, pointer; */
     pointer-events: auto;
-    @apply touch-none absolute z-0 top-0 bottom-0 w-[9px] -left-[4.5px] bg-red-100 opacity-80;
+    @apply touch-none absolute z-0 top-0 bottom-0 w-[9px] -left-[4.5px] opacity-80;
   }
   .handle-resize-r {
     /* cursor: url("/cursors/resize-r.svg") 12 12, pointer; */
     pointer-events: auto;
-    @apply touch-none absolute z-0 top-0 bottom-0 w-[9px] -right-[4.5px] bg-red-100 opacity-80;
+    @apply touch-none absolute z-0 top-0 bottom-0 w-[9px] -right-[4.5px] opacity-80;
   }
   .handle-resize-b {
     /* cursor: url("/cursors/resize-b.svg") 12 12, pointer; */
     pointer-events: auto;
-    @apply touch-none absolute z-0 left-0 right-0 h-[9px] -bottom-[4.5px] bg-red-100 opacity-80;
+    @apply touch-none absolute z-0 left-0 right-0 h-[9px] -bottom-[4.5px] opacity-80;
   }
 }
 
