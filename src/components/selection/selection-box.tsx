@@ -34,7 +34,9 @@ function calculateRotatedPointCoordinate(
 const SelectionView: FunctionComponent<{
   nodeId: string;
   isSelected: boolean;
-}> = ({ nodeId, isSelected }) => {
+  showHandles: boolean;
+  // showSwapButton: boolean;
+}> = ({ nodeId, isSelected, showHandles }) => {
   const globalScale = useStudioStore((state) => state.scale);
   const node = useProjectStore((state) => getNodeById(state, nodeId));
   const scale = useProjectStore((state) =>
@@ -112,7 +114,7 @@ const SelectionView: FunctionComponent<{
     opacity: 1,
     willChange: "transform",
     pointerEvents: "none",
-    border: "1px solid #0099ff",
+    border: `1px ${isSelected && !showHandles ? "dashed" : "solid"} #0099ff`,
   };
   // if (isSelected && el != null) {
   //   const styles = window.getComputedStyle(el);
@@ -140,33 +142,34 @@ const SelectionView: FunctionComponent<{
   style.width = ew; //bounds.width;
   style.height = eh; //bounds.height;
 
-  // console.log("selection view");
+  const nodeRect: DOMRect = DOMRect.fromRect({
+    x: el.offsetLeft,
+    y: el.offsetTop,
+    width: el.offsetWidth,
+    height: el.offsetHeight,
+  });
+
+  console.log("selection view");
 
   return (
     <div style={style}>
-      {isSelected && node && (
-        <>
-          <SelectionHandleView
-            node={node}
-            bounds={bounds!}
-            nodeRotation={rotation}
-            nodeScale={scale}
-            nodeRect={{
-              x: el.offsetLeft,
-              y: el.offsetTop,
-              width: el.offsetWidth,
-              height: el.offsetHeight,
-            }}
-          />
-          {rotation % 360 == 0 && (
-            <HandleSwapButtonComponent
-              node={node}
-              nodeRotation={rotation}
-              nodeScale={scale}
-              bounds={bounds!}
-            />
-          )}
-        </>
+      {node && isSelected && showHandles && (
+        <SelectionHandleView
+          node={node}
+          bounds={bounds!}
+          nodeRotation={rotation}
+          nodeScale={scale}
+          nodeRect={nodeRect}
+        />
+      )}
+      {node && isSelected && rotation % 360 == 0 && (
+        <HandleSwapButtonComponent
+          node={node}
+          nodeRotation={rotation}
+          nodeScale={scale}
+          bounds={bounds!}
+          nodeRect={nodeRect}
+        />
       )}
     </div>
   );
@@ -239,40 +242,78 @@ const HandleSwapButtonComponent: FunctionComponent<{
   nodeRotation: number;
   nodeScale: number;
   bounds: DOMRect;
-}> = ({ nodeRotation, nodeScale, bounds, node }) => {
+  nodeRect: DOMRect;
+  // style: CSSProperties;
+}> = ({ nodeRotation, nodeScale, bounds, node, nodeRect }) => {
+  console.log("selection view: HandleSwapButtonComponent");
+
   const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
   var direction = undefined;
   if (parent && parent.layout == "stack") {
     direction = parent.stackDirection;
   }
-  if (direction == undefined) return <></>;
-  return (
-    <button
-      className="absolute flex items-center justify-center w-5 h-5 overflow-hidden cursor-grab"
-      style={{
-        top: bounds.height + 20,
-        left: (bounds.width - 12) / 2,
-        borderRadius: "9999px",
-        color: "#ffffff",
-        backgroundColor: "#0099ff",
-      }}
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12">
-        <path
-          d="M 1 2.5 C 1 1.948 1.448 1.5 2 1.5 L 10 1.5 C 10.552 1.5 11 1.948 11 2.5 L 11 2.5 C 11 3.052 10.552 3.5 10 3.5 L 2 3.5 C 1.448 3.5 1 3.052 1 2.5 Z"
-          fill="currentColor"
-        ></path>
-        <path
-          d="M 1 6 C 1 5.448 1.448 5 2 5 L 10 5 C 10.552 5 11 5.448 11 6 L 11 6 C 11 6.552 10.552 7 10 7 L 2 7 C 1.448 7 1 6.552 1 6 Z"
-          fill="currentColor"
-        ></path>
-        <path
-          d="M 1 9.5 C 1 8.948 1.448 8.5 2 8.5 L 10 8.5 C 10.552 8.5 11 8.948 11 9.5 L 11 9.5 C 11 10.052 10.552 10.5 10 10.5 L 2 10.5 C 1.448 10.5 1 10.052 1 9.5 Z"
-          fill="currentColor"
-        ></path>
-      </svg>
-    </button>
-  );
+  //
+  if (direction == "horizontal") {
+    return (
+      <button
+        className="absolute flex items-center justify-center w-5 h-5 overflow-hidden cursor-grab"
+        style={{
+          top: (nodeRect.height + 20) * nodeScale,
+          left: (nodeRect.width * nodeScale - 20) / 2,
+          borderRadius: "9999px",
+          color: "#ffffff",
+          backgroundColor: "#0099ff",
+          rotate: "90deg",
+        }}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+          <path
+            d="M 1 2.5 C 1 1.948 1.448 1.5 2 1.5 L 10 1.5 C 10.552 1.5 11 1.948 11 2.5 L 11 2.5 C 11 3.052 10.552 3.5 10 3.5 L 2 3.5 C 1.448 3.5 1 3.052 1 2.5 Z"
+            fill="currentColor"
+          ></path>
+          <path
+            d="M 1 6 C 1 5.448 1.448 5 2 5 L 10 5 C 10.552 5 11 5.448 11 6 L 11 6 C 11 6.552 10.552 7 10 7 L 2 7 C 1.448 7 1 6.552 1 6 Z"
+            fill="currentColor"
+          ></path>
+          <path
+            d="M 1 9.5 C 1 8.948 1.448 8.5 2 8.5 L 10 8.5 C 10.552 8.5 11 8.948 11 9.5 L 11 9.5 C 11 10.052 10.552 10.5 10 10.5 L 2 10.5 C 1.448 10.5 1 10.052 1 9.5 Z"
+            fill="currentColor"
+          ></path>
+        </svg>
+      </button>
+    );
+  }
+  //
+  if (direction == "vertical") {
+    return (
+      <button
+        className="absolute flex items-center justify-center w-5 h-5 overflow-hidden cursor-grab"
+        style={{
+          left: -20 * nodeScale - 20,
+          top: (nodeRect.height * nodeScale - 20) / 2,
+          borderRadius: "9999px",
+          color: "#ffffff",
+          backgroundColor: "#0099ff",
+        }}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+          <path
+            d="M 1 2.5 C 1 1.948 1.448 1.5 2 1.5 L 10 1.5 C 10.552 1.5 11 1.948 11 2.5 L 11 2.5 C 11 3.052 10.552 3.5 10 3.5 L 2 3.5 C 1.448 3.5 1 3.052 1 2.5 Z"
+            fill="currentColor"
+          ></path>
+          <path
+            d="M 1 6 C 1 5.448 1.448 5 2 5 L 10 5 C 10.552 5 11 5.448 11 6 L 11 6 C 11 6.552 10.552 7 10 7 L 2 7 C 1.448 7 1 6.552 1 6 Z"
+            fill="currentColor"
+          ></path>
+          <path
+            d="M 1 9.5 C 1 8.948 1.448 8.5 2 8.5 L 10 8.5 C 10.552 8.5 11 8.948 11 9.5 L 11 9.5 C 11 10.052 10.552 10.5 10 10.5 L 2 10.5 C 1.448 10.5 1 10.052 1 9.5 Z"
+            fill="currentColor"
+          ></path>
+        </svg>
+      </button>
+    );
+  }
+  return <></>;
 };
 
 const HandleRoundComponent: FunctionComponent<{
@@ -293,8 +334,10 @@ const SelectionHandleView: FunctionComponent<{
   bounds: DOMRect;
   nodeRotation: number;
   nodeScale: number;
-  nodeRect: { x: number; y: number; width: number; height: number };
+  nodeRect: DOMRect;
 }> = ({ node, bounds, nodeScale, nodeRotation, nodeRect }) => {
+  console.log("selection view: SelectionHandleView");
+
   // console.log(
   //   "123",
   //   node.width,

@@ -623,15 +623,37 @@ const HudView: FunctionComponent = () => {
     selected: state.selected,
   }));
 
+  const parentId = selected ? selected.parentid : undefined;
+
   // console.log("hud view", hovered, selected);
 
   return (
     <>
+      {/* hover 状态 */}
       {hovered && selected != hovered ? (
-        <SelectionView nodeId={hovered.id!} isSelected={false} />
+        <SelectionView
+          nodeId={hovered.id!}
+          isSelected={false}
+          showHandles={false}
+        />
       ) : undefined}
+
+      {/* 选中元素的父节点状态 */}
+      {parentId ? (
+        <SelectionView
+          nodeId={parentId}
+          isSelected={true}
+          showHandles={false}
+        />
+      ) : undefined}
+
+      {/* 选中对象状态 */}
       {selected ? (
-        <SelectionView nodeId={selected.id!} isSelected={true} />
+        <SelectionView
+          nodeId={selected.id!}
+          isSelected={true}
+          showHandles={true}
+        />
       ) : undefined}
     </>
   );
