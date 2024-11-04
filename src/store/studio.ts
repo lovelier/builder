@@ -6,14 +6,19 @@ import { immer } from "zustand/middleware/immer";
 interface State {
   hovered?: FrameNode;
   selected?: FrameNode;
+  captured?: FrameNode;
+  moving: boolean;
+  scaling: boolean;
   scale: number;
   x: number;
   y: number;
 }
 
 interface Actions {
-  setHover: (node: FrameNode | undefined) => void;
+  setHovered: (node: FrameNode | undefined) => void;
   setSelected: (node: FrameNode | undefined) => void;
+  setCaptured: (node: FrameNode | undefined) => void;
+  setToolState: (moving: boolean, scaling: boolean) => void;
   setScale: (scale: number) => void;
   setPosition: (x: number, y: number) => void;
 }
@@ -21,6 +26,9 @@ interface Actions {
 const initialState: State = {
   hovered: undefined,
   selected: undefined,
+  captured: undefined,
+  moving: false,
+  scaling: false,
   scale: 0.5,
   x: 0,
   y: 0,
@@ -30,9 +38,15 @@ const useStudioStore = createWithEqualityFn<State & Actions>()(
   devtools(
     immer((set) => ({
       ...initialState,
-      setHover: (node) => set((state) => void (state.hovered = node)),
+      setHovered: (node) => set((state) => void (state.hovered = node)),
       setSelected: (node) => set((state) => void (state.selected = node)),
+      setCaptured: (node) => set((state) => void (state.captured = node)),
       setScale: (scale) => set((state) => void (state.scale = scale)),
+      setToolState: (moving, scaling) =>
+        set((state) => {
+          state.moving = moving;
+          state.scaling = scaling;
+        }),
       setPosition: (x, y) =>
         set((state) => {
           state.x = x;

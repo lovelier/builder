@@ -477,17 +477,28 @@ const ViewContainer: FunctionComponent<{
     scale: state.scale,
     setScale: state.setScale,
     setPosition: state.setPosition,
+    setToolState: state.setToolState,
   }));
 
   // move
   useGesture(
     {
-      onDrag: ({ pinching, cancel, offset: [x, y], ...rest }) => {
+      onDrag: ({ pinching, cancel, offset: [x, y], active, ...rest }) => {
         if (pinching) return cancel();
-        store.setPosition(x, y);
+        if (active) {
+          store.setPosition(x, y);
+          store.setToolState(true, false);
+        } else {
+          store.setToolState(false, false);
+        }
       },
-      onWheel: ({ delta: [dx, dy] }) => {
-        store.setPosition(store.x + dx * -1, store.y + dy * -1);
+      onWheel: ({ delta: [dx, dy], active }) => {
+        if (active) {
+          store.setPosition(store.x + dx * -1, store.y + dy * -1);
+          store.setToolState(true, false);
+        } else {
+          store.setToolState(false, false);
+        }
       },
     },
     {
@@ -560,6 +571,7 @@ const ViewContainer: FunctionComponent<{
         offset: [s, a],
         memo,
         event,
+        active,
       }) => {
         // console.log("scale pinch:", event);
         event.stopPropagation();
@@ -570,10 +582,16 @@ const ViewContainer: FunctionComponent<{
           memo = [store.x, store.y, tx, ty];
         }
 
-        const x = memo[0] - (ms - 1) * memo[2];
-        const y = memo[1] - (ms - 1) * memo[3];
-        store.setScale(s);
-        store.setPosition(x, y);
+        if (active) {
+          const x = memo[0] - (ms - 1) * memo[2];
+          const y = memo[1] - (ms - 1) * memo[3];
+          store.setScale(s);
+          store.setPosition(x, y);
+          store.setToolState(false, true);
+        } else {
+          store.setToolState(false, false);
+        }
+
         return memo;
       },
     },
@@ -663,8 +681,8 @@ const MouseEventWrapper: FunctionComponent<{
   node: FrameNode;
   children: React.ReactNode;
 }> = ({ node, children }) => {
-  const [setHover, setSelected] = useStudioStore((state) => [
-    state.setHover,
+  const [setHovered, setSelected] = useStudioStore((state) => [
+    state.setHovered,
     state.setSelected,
   ]);
 
@@ -672,11 +690,11 @@ const MouseEventWrapper: FunctionComponent<{
     <Slot
       onMouseOver={(e) => {
         e.stopPropagation();
-        setHover(node);
+        setHovered(node);
       }}
       onMouseOut={(e) => {
         e.stopPropagation();
-        setHover(undefined);
+        setHovered(undefined);
       }}
       onClick={(e) => {
         e.stopPropagation();

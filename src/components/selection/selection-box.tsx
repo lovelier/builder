@@ -1,12 +1,13 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import useProjectStore, {
   getNodeById,
   getNodeRotation,
   getNodeScale,
 } from "@/store/project";
 import useStudioStore from "@/store/studio";
-import { useDrag } from "@use-gesture/react";
+import { useDrag, useGesture } from "@use-gesture/react";
 import { ReactDOMAttributes } from "@use-gesture/react/dist/declarations/src/types";
 
 import { CSSProperties, FunctionComponent } from "react";
@@ -108,13 +109,21 @@ const SelectionView: FunctionComponent<{
   //   );
   // }
 
+  const ew = el.offsetWidth * scale;
+  const eh = el.offsetHeight * scale;
+  const ex = bounds.x + (bounds.width - ew) / 2;
+  const ey = bounds.y + (bounds.height - eh) / 2;
+
   const style: CSSProperties = {
     position: "absolute",
     backgroundColor: "transparent", // #0099ff
     opacity: 1,
     willChange: "transform",
     pointerEvents: "none",
-    border: `1px ${isSelected && !showHandles ? "dashed" : "solid"} #0099ff`,
+    // border: `1px ${isSelected && !showHandles ? "dashed" : "solid"} #0099ff`,
+    transform: `translateX(${ex}px) translateY(${ey}px) rotate(${rotation}deg)`,
+    width: ew,
+    height: eh,
   };
   // if (isSelected && el != null) {
   //   const styles = window.getComputedStyle(el);
@@ -132,15 +141,13 @@ const SelectionView: FunctionComponent<{
   //   // style.transform = styles.transform;
   // }
 
-  const ew = el.offsetWidth * scale;
-  const eh = el.offsetHeight * scale;
-  style.transform = `translateX(${
-    bounds.x + (bounds.width - ew) / 2
-  }px) translateY(${
-    bounds.y + (bounds.height - eh) / 2
-  }px) rotate(${rotation}deg)`;
-  style.width = ew; //bounds.width;
-  style.height = eh; //bounds.height;
+  // style.transform = `translateX(${
+  //   bounds.x + (bounds.width - ew) / 2
+  // }px) translateY(${
+  //   bounds.y + (bounds.height - eh) / 2
+  // }px) rotate(${rotation}deg)`;
+  // style.width = ew; //bounds.width;
+  // style.height = eh; //bounds.height;
 
   const nodeRect: DOMRect = DOMRect.fromRect({
     x: el.offsetLeft,
@@ -149,10 +156,20 @@ const SelectionView: FunctionComponent<{
     height: el.offsetHeight,
   });
 
-  console.log("selection view");
+  // console.log("selection view");
 
   return (
     <div style={style}>
+      {node && (
+        <div
+          className="absolute inset-0"
+          style={{
+            border: `1px ${
+              isSelected && !showHandles ? "dashed" : "solid"
+            } #0099ff`,
+          }}
+        ></div>
+      )}
       {node && isSelected && showHandles && (
         <SelectionHandleView
           node={node}
@@ -169,6 +186,7 @@ const SelectionView: FunctionComponent<{
           nodeScale={scale}
           bounds={bounds!}
           nodeRect={nodeRect}
+          primary={isSelected && showHandles}
         />
       )}
     </div>
@@ -243,27 +261,39 @@ const HandleSwapButtonComponent: FunctionComponent<{
   nodeScale: number;
   bounds: DOMRect;
   nodeRect: DOMRect;
-  // style: CSSProperties;
-}> = ({ nodeRotation, nodeScale, bounds, node, nodeRect }) => {
-  console.log("selection view: HandleSwapButtonComponent");
+  primary: boolean;
+}> = ({ nodeRotation, nodeScale, bounds, node, nodeRect, primary }) => {
+  // console.log("selection view: HandleSwapButtonComponent");
+
+  const className = primary
+    ? "bg-[#0099ff] text-[#ffffff]"
+    : "bg-[#ffffff] text-[#0099ff] after:opacity-20 after:bg-[#0099ff] after:inset-0 after:absolute";
+
+  var setCaptured = useStudioStore((state) => state.setCaptured);
+  const bind = useGesture({
+    onHover: (state) => {
+      // console.log(state);
+      setCaptured(state.active ? node : undefined);
+    },
+  });
 
   const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
   var direction = undefined;
   if (parent && parent.layout == "stack") {
     direction = parent.stackDirection;
   }
-  //
+
   if (direction == "horizontal") {
     return (
       <button
-        className="absolute flex items-center justify-center w-5 h-5 overflow-hidden cursor-grab"
+        {...bind()}
+        className={cn(
+          "absolute flex items-center justify-center w-5 h-5 overflow-hidden pointer-events-auto cursor-grab rotate-90 rounded-full",
+          className
+        )}
         style={{
-          top: (nodeRect.height + 20) * nodeScale,
+          top: nodeRect.height * nodeScale + 10,
           left: (nodeRect.width * nodeScale - 20) / 2,
-          borderRadius: "9999px",
-          color: "#ffffff",
-          backgroundColor: "#0099ff",
-          rotate: "90deg",
         }}
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12">
@@ -287,13 +317,14 @@ const HandleSwapButtonComponent: FunctionComponent<{
   if (direction == "vertical") {
     return (
       <button
-        className="absolute flex items-center justify-center w-5 h-5 overflow-hidden cursor-grab"
+        {...bind()}
+        className={cn(
+          "absolute flex items-center justify-center w-5 h-5 overflow-hidden pointer-events-auto cursor-grab rounded-full",
+          className
+        )}
         style={{
-          left: -20 * nodeScale - 20,
+          left: -(20 + 10),
           top: (nodeRect.height * nodeScale - 20) / 2,
-          borderRadius: "9999px",
-          color: "#ffffff",
-          backgroundColor: "#0099ff",
         }}
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12">
@@ -313,6 +344,7 @@ const HandleSwapButtonComponent: FunctionComponent<{
       </button>
     );
   }
+  //
   return <></>;
 };
 
@@ -336,7 +368,7 @@ const SelectionHandleView: FunctionComponent<{
   nodeScale: number;
   nodeRect: DOMRect;
 }> = ({ node, bounds, nodeScale, nodeRotation, nodeRect }) => {
-  console.log("selection view: SelectionHandleView");
+  // console.log("selection view: SelectionHandleView");
 
   // console.log(
   //   "123",
