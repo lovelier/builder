@@ -437,6 +437,7 @@ const BreakpointView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
 
 export default function EditorPage() {
   // return <AppEditor />;
+  // const showTools = useStudioStore((state) => !state.moving && !state.scaling);
   const pages = useProjectStore((state) => state.pages);
   const page = useProjectStore((state) => getNodeById(state, pages[0]));
   const nodeId = page?.children?.[0];
@@ -446,9 +447,7 @@ export default function EditorPage() {
       <ViewContainer>
         <BreakpointView nodeId={nodeId!} />
       </ViewContainer>
-      <div className="fixed left-0 top-0">
-        <HudView />
-      </div>
+      <HudView />
     </div>
   );
 }
@@ -636,44 +635,78 @@ const ViewContainer: FunctionComponent<{
 };
 
 const HudView: FunctionComponent = () => {
-  const { hovered, selected } = useStudioStore((state) => ({
-    hovered: state.hovered,
-    selected: state.selected,
-  }));
+  const { hovered, selected, captured, showTools } = useStudioStore(
+    (state) => ({
+      hovered: state.hovered,
+      selected: state.selected,
+      captured: state.captured,
+      showTools: !state.moving && !state.scaling,
+    })
+  );
+
+  if (!showTools) return <></>;
 
   const parentId = selected ? selected.parentid : undefined;
 
-  // console.log("hud view", hovered, selected);
-
   return (
-    <>
-      {/* hover 状态 */}
-      {hovered && selected != hovered ? (
-        <SelectionView
-          nodeId={hovered.id!}
-          isSelected={false}
-          showHandles={false}
-        />
-      ) : undefined}
-
+    <div className="fixed left-0 top-0">
       {/* 选中元素的父节点状态 */}
-      {parentId ? (
+      {parentId && (
         <SelectionView
           nodeId={parentId}
-          isSelected={true}
-          showHandles={false}
+          isDimmed={true}
+          showSelectionBox={!captured || captured.id == parentId}
+          showSelectionColored={captured?.id == parentId}
+          showSpaceHandles={false}
+          showRoundHandles={false}
+          showResizeHandles={false}
+          showRotateHandles={false}
+          showRewriteButton={false}
+          showExchangeButton={true}
+          showAddSectionButton={!captured}
+          // isSelected={true}
+          // showHandles={false}
         />
-      ) : undefined}
+      )}
+
+      {/* hover 状态 */}
+      {hovered && selected != hovered && (
+        <SelectionView
+          nodeId={hovered.id!}
+          isDimmed={false}
+          showSelectionBox={true}
+          showSelectionColored={false}
+          showSpaceHandles={false}
+          showRoundHandles={false}
+          showResizeHandles={false}
+          showRotateHandles={false}
+          showRewriteButton={false}
+          showExchangeButton={false}
+          showAddSectionButton={false}
+          // isSelected={false}
+          // showHandles={false}
+        />
+      )}
 
       {/* 选中对象状态 */}
-      {selected ? (
+      {selected && (
         <SelectionView
           nodeId={selected.id!}
-          isSelected={true}
-          showHandles={true}
+          isDimmed={false}
+          showSelectionBox={!captured || captured.id == selected.id}
+          showSelectionColored={captured?.id == selected.id}
+          showSpaceHandles={!captured}
+          showRoundHandles={!captured}
+          showResizeHandles={!captured}
+          showRotateHandles={!captured}
+          showRewriteButton={!captured}
+          showExchangeButton={true}
+          showAddSectionButton={!captured}
+          // isSelected={true}
+          // showHandles={true}
         />
-      ) : undefined}
-    </>
+      )}
+    </div>
   );
 };
 
@@ -699,6 +732,7 @@ const MouseEventWrapper: FunctionComponent<{
       onClick={(e) => {
         e.stopPropagation();
         setSelected(node);
+        console.log("xxxxxxx");
       }}
     >
       {children}

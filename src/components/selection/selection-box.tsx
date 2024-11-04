@@ -38,8 +38,9 @@ interface Props extends PropsWithChildren<any> {
   // showHandles: boolean;
   isDimmed?: boolean;
   showSelectionBox?: boolean;
-  showSelectionBoxColored?: boolean;
+  showSelectionColored?: boolean;
   showSpaceHandles?: boolean;
+  showRoundHandles?: boolean;
   showResizeHandles?: boolean;
   showRotateHandles?: boolean;
   showRewriteButton?: boolean;
@@ -48,6 +49,22 @@ interface Props extends PropsWithChildren<any> {
 }
 
 const SelectionView: FunctionComponent<Props> = (props) => {
+  props = {
+    isDimmed: false,
+    showSelectionBox: true,
+    showSelectionColored: false,
+    showSpaceHandles: true,
+    showRoundHandles: true,
+    showResizeHandles: true,
+    showRotateHandles: true,
+    showExchangeButton: true,
+    showAddSectionButton: true,
+    showRewriteButton: true,
+    ...props,
+  };
+
+  const { nodeId } = props;
+
   const globalScale = useStudioStore((state) => state.scale);
   const node = useProjectStore((state) => getNodeById(state, nodeId));
   const scale = useProjectStore((state) =>
@@ -124,41 +141,6 @@ const SelectionView: FunctionComponent<Props> = (props) => {
   const ex = bounds.x + (bounds.width - ew) / 2;
   const ey = bounds.y + (bounds.height - eh) / 2;
 
-  const style: CSSProperties = {
-    position: "absolute",
-    backgroundColor: "transparent", // #0099ff
-    opacity: 1,
-    willChange: "transform",
-    pointerEvents: "none",
-    // border: `1px ${isSelected && !showHandles ? "dashed" : "solid"} #0099ff`,
-    transform: `translateX(${ex}px) translateY(${ey}px) rotate(${rotation}deg)`,
-    width: ew,
-    height: eh,
-  };
-  // if (isSelected && el != null) {
-  //   const styles = window.getComputedStyle(el);
-  //   console.log(
-  //     "computedStyles: ",
-  //     styles,
-  //     el?.offsetWidth,
-  //     el?.offsetHeight,
-  //     bounds?.width,
-  //     bounds?.height,
-  //     styles.transform
-  //   );
-  //   // style.width = el.offsetWidth;
-  //   // style.height = el.offsetHeight;
-  //   // style.transform = styles.transform;
-  // }
-
-  // style.transform = `translateX(${
-  //   bounds.x + (bounds.width - ew) / 2
-  // }px) translateY(${
-  //   bounds.y + (bounds.height - eh) / 2
-  // }px) rotate(${rotation}deg)`;
-  // style.width = ew; //bounds.width;
-  // style.height = eh; //bounds.height;
-
   const nodeRect: DOMRect = DOMRect.fromRect({
     x: el.offsetLeft,
     y: el.offsetTop,
@@ -169,34 +151,56 @@ const SelectionView: FunctionComponent<Props> = (props) => {
   // console.log("selection view");
 
   return (
-    <div style={style}>
-      {node && (
+    <div
+      className="absolute bg-transparent will-change-transform pointer-events-none opacity-100"
+      style={{
+        transform: `translateX(${ex}px) translateY(${ey}px) rotate(${rotation}deg)`,
+        width: ew,
+        height: eh,
+      }}
+    >
+      {node && props.showSelectionBox && !props.showSelectionColored && (
         <div
           className="absolute inset-0"
           style={{
-            border: `1px ${
-              isSelected && !showHandles ? "dashed" : "solid"
-            } #0099ff`,
+            border: props.isDimmed ? "1px dashed #0099ff" : "1px solid #0099ff",
           }}
         ></div>
       )}
-      {node && isSelected && showHandles && (
-        <SelectionHandleView
-          node={node}
-          bounds={bounds!}
-          nodeRotation={rotation}
-          nodeScale={scale}
-          nodeRect={nodeRect}
-        />
+
+      {node &&
+        (props.showResizeHandles ||
+          props.showRoundHandles ||
+          props.showRotateHandles) && (
+          <SelectionHandleView
+            node={node}
+            bounds={bounds!}
+            nodeRotation={rotation}
+            nodeScale={scale}
+            nodeRect={nodeRect}
+            showRoundHandles={props.showRoundHandles!}
+            showResizeHandles={props.showResizeHandles!}
+            showRotateHandles={props.showRotateHandles!}
+          />
+        )}
+
+      {node && props.showSelectionBox && props.showSelectionColored && (
+        <div
+          className="absolute inset-0 bg-[#0099ff]/20 border-[#0099ff] border-solid border"
+          // style={{
+          //   border: "1px solid #0099ff",
+          // }}
+        ></div>
       )}
-      {node && isSelected && rotation % 360 == 0 && (
+
+      {node && rotation % 360 == 0 && props.showExchangeButton && (
         <HandleSwapButtonComponent
           node={node}
           nodeRotation={rotation}
           nodeScale={scale}
           bounds={bounds!}
           nodeRect={nodeRect}
-          primary={isSelected && showHandles}
+          isDimmed={props.isDimmed!}
         />
       )}
     </div>
@@ -273,18 +277,20 @@ const HandleSwapButtonComponent: FunctionComponent<{
   nodeScale: number;
   bounds: DOMRect;
   nodeRect: DOMRect;
-  primary: boolean;
-}> = ({ nodeRotation, nodeScale, bounds, node, nodeRect, primary }) => {
+  // primary: boolean;
+  isDimmed: boolean;
+}> = ({ nodeRotation, nodeScale, bounds, node, nodeRect, isDimmed }) => {
   // console.log("selection view: HandleSwapButtonComponent");
 
-  const className = primary
-    ? "bg-[#0099ff] text-[#ffffff]"
-    : "bg-[#ffffff] text-[#0099ff] after:opacity-20 after:bg-[#0099ff] after:inset-0 after:absolute";
+  const className = isDimmed
+    ? "bg-[#ffffff] text-[#0099ff] after:opacity-20 after:bg-[#0099ff] after:inset-0 after:absolute"
+    : "bg-[#0099ff] text-[#ffffff]";
 
   var setCaptured = useStudioStore((state) => state.setCaptured);
   const bind = useGesture({
     onHover: (state) => {
       // console.log(state);
+      // if (state.down) return;
       setCaptured(state.active ? node : undefined);
     },
   });
@@ -379,7 +385,19 @@ const SelectionHandleView: FunctionComponent<{
   nodeRotation: number;
   nodeScale: number;
   nodeRect: DOMRect;
-}> = ({ node, bounds, nodeScale, nodeRotation, nodeRect }) => {
+  showRoundHandles: boolean;
+  showResizeHandles: boolean;
+  showRotateHandles: boolean;
+}> = ({
+  node,
+  bounds,
+  nodeScale,
+  nodeRotation,
+  nodeRect,
+  showRoundHandles,
+  showResizeHandles,
+  showRotateHandles,
+}) => {
   // console.log("selection view: SelectionHandleView");
 
   // console.log(
@@ -630,7 +648,9 @@ const SelectionHandleView: FunctionComponent<{
         //   node.rotation
         // );
         if (angleDeg != 0) {
-          store.updateNode(node.id!, { rotation: memo.angle + angleDeg });
+          store.updateNode(node.id!, {
+            rotation: Math.round(memo.angle + angleDeg),
+          });
         }
       }
 
@@ -668,70 +688,78 @@ const SelectionHandleView: FunctionComponent<{
   return (
     <>
       {/* 四个角旋转 */}
-      <HandleRotateComponent
-        rotation={rotation - 135}
-        direction="tl"
-        handle={rotateHandleAttrs}
-      />
-      <HandleRotateComponent
-        rotation={rotation - 45}
-        direction="tr"
-        handle={rotateHandleAttrs}
-      />
-      <HandleRotateComponent
-        rotation={rotation + 135}
-        direction="bl"
-        handle={rotateHandleAttrs}
-      />
-      <HandleRotateComponent
-        rotation={rotation + 45}
-        direction="br"
-        handle={rotateHandleAttrs}
-      />
+      {showRotateHandles && (
+        <>
+          <HandleRotateComponent
+            rotation={rotation - 135}
+            direction="tl"
+            handle={rotateHandleAttrs}
+          />
+          <HandleRotateComponent
+            rotation={rotation - 45}
+            direction="tr"
+            handle={rotateHandleAttrs}
+          />
+          <HandleRotateComponent
+            rotation={rotation + 135}
+            direction="bl"
+            handle={rotateHandleAttrs}
+          />
+          <HandleRotateComponent
+            rotation={rotation + 45}
+            direction="br"
+            handle={rotateHandleAttrs}
+          />
+        </>
+      )}
 
-      {/* 四个角 */}
-      <HandleResizeComponent
-        rotation={rotation - 135}
-        direction="tl"
-        handle={resizeHandle("tl")}
-      />
-      <HandleResizeComponent
-        rotation={rotation - 45}
-        direction="tr"
-        handle={resizeHandle("tr")}
-      />
-      <HandleResizeComponent
-        rotation={rotation + 135}
-        direction="bl"
-        handle={resizeHandle("bl")}
-      />
-      <HandleResizeComponent
-        rotation={rotation + 45}
-        direction="br"
-        handle={resizeHandle("br")}
-      />
+      {showResizeHandles && (
+        <>
+          {/* 四个角 */}
+          <HandleResizeComponent
+            rotation={rotation - 135}
+            direction="tl"
+            handle={resizeHandle("tl")}
+          />
+          <HandleResizeComponent
+            rotation={rotation - 45}
+            direction="tr"
+            handle={resizeHandle("tr")}
+          />
+          <HandleResizeComponent
+            rotation={rotation + 135}
+            direction="bl"
+            handle={resizeHandle("bl")}
+          />
+          <HandleResizeComponent
+            rotation={rotation + 45}
+            direction="br"
+            handle={resizeHandle("br")}
+          />
 
-      {/* 四条边 */}
-      <HandleResizeComponent
-        rotation={rotation - 90}
-        direction="t"
-        handle={resizeHandle("t")}
-      />
-      <HandleResizeComponent
-        rotation={rotation + 180}
-        direction="l"
-        handle={resizeHandle("l")}
-      />
-      <HandleResizeComponent
-        rotation={rotation + 0}
-        direction="r"
-        handle={resizeHandle("r")}
-      />
-      <HandleResizeComponent
-        rotation={rotation + 90}
-        direction="b"
-        handle={resizeHandle("b")}
-      />
+          {/* 四条边 */}
+          <HandleResizeComponent
+            rotation={rotation - 90}
+            direction="t"
+            handle={resizeHandle("t")}
+          />
+          <HandleResizeComponent
+            rotation={rotation + 180}
+            direction="l"
+            handle={resizeHandle("l")}
+          />
+          <HandleResizeComponent
+            rotation={rotation + 0}
+            direction="r"
+            handle={resizeHandle("r")}
+          />
+          <HandleResizeComponent
+            rotation={rotation + 90}
+            direction="b"
+            handle={resizeHandle("b")}
+          />
+        </>
+      )}
     </>
   );
 };
