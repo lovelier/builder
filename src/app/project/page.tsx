@@ -445,9 +445,12 @@ export default function EditorPage() {
   return (
     <div className="absolute inset-0">
       <ViewContainer>
+        {/* <div className="flex flex-row gap-60"> */}
         <BreakpointView nodeId={nodeId!} />
+        {/* <BreakpointView nodeId={nodeId!} /> */}
+        {/* </div> */}
       </ViewContainer>
-      <HudView />
+      {/* <HudView /> */}
     </div>
   );
 }
@@ -477,6 +480,7 @@ const ViewContainer: FunctionComponent<{
     setScale: state.setScale,
     setPosition: state.setPosition,
     setToolState: state.setToolState,
+    setSelected: state.setSelected,
   }));
 
   // move
@@ -504,6 +508,7 @@ const ViewContainer: FunctionComponent<{
       target: wheelRef,
       drag: {
         from: [store.x, store.y],
+        filterTaps: true,
       },
       wheel: {
         from: [store.x, store.y],
@@ -511,55 +516,6 @@ const ViewContainer: FunctionComponent<{
     }
   );
 
-  // const dragHandle = useDrag(
-  //   ({ pinching, cancel, offset: [x, y], ...rest }) => {
-  //     if (pinching) return cancel();
-  //     store.setPosition(x, y);
-  //   },
-  //   {
-  //     from: [store.x, store.y],
-  //   }
-  // );
-  // const wheelHandle = useWheel(
-  //   ({ delta: [dx, dy] }) => {
-  //     store.setPosition(store.x + dx * -1, store.y + dy * -1);
-  //   },
-  //   {
-  //     from: [store.x, store.y],
-  //   }
-  // );
-
-  // const pinchHandle = usePinch(
-  //   ({
-  //     origin: [ox, oy],
-  //     first,
-  //     movement: [ms],
-  //     offset: [s, a],
-  //     memo,
-  //     event,
-  //   }) => {
-  //     // console.log("scale pinch:", event);
-  //     event.stopPropagation();
-  //     if (first) {
-  //       const { width, height, x, y } = ref.current!.getBoundingClientRect();
-  //       const tx = ox - x;
-  //       const ty = oy - y;
-  //       memo = [store.x, store.y, tx, ty];
-  //     }
-
-  //     const x = memo[0] - (ms - 1) * memo[2];
-  //     const y = memo[1] - (ms - 1) * memo[3];
-  //     store.setScale(s);
-  //     store.setPosition(x, y);
-  //     return memo;
-  //   },
-  //   {
-  //     scaleBounds: { min: 0.01, max: 32 },
-  //     rubberband: false,
-  //     from: [store.scale, 0],
-  //     // target: ref,
-  //   }
-  // );
   // pinch
   useGesture(
     {
@@ -611,12 +567,13 @@ const ViewContainer: FunctionComponent<{
       // {...dragHandle()}
       // {...wheelHandle()}
       ref={wheelRef}
-      className="absolute inset-0 touch-none"
+      className="absolute inset-0 touch-none bg-red-50"
+      onClick={() => store.setSelected(undefined)}
     >
       <div
         // {...pinchHandle()}
         ref={pinchRef}
-        className="absolute touch-none inset-0 border-red-100 border-2"
+        className="absolute touch-none inset-0 bg-green-50"
       >
         <div
           ref={ref}
@@ -629,6 +586,7 @@ const ViewContainer: FunctionComponent<{
         >
           {props.children}
         </div>
+        <HudView />
       </div>
     </div>
   );
