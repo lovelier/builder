@@ -10,6 +10,15 @@ import useStudioStore from "@/store/studio";
 import { useDrag, useGesture } from "@use-gesture/react";
 import { ReactDOMAttributes } from "@use-gesture/react/dist/declarations/src/types";
 
+import React, {
+  ForwardedRef,
+  ReactNode,
+  forwardRef,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
 import { CSSProperties, FunctionComponent, PropsWithChildren } from "react";
 
 const resizeCursor =
@@ -71,6 +80,8 @@ const SelectionView: FunctionComponent<Props> = (props) => {
     getNodeScale(state, nodeId, globalScale)
   );
   const rotation = useProjectStore((state) => getNodeRotation(state, nodeId));
+
+  const ref = React.useRef<HTMLDivElement>(null);
 
   // console.log("----------------", rotation, scale, rotation);
 
@@ -282,18 +293,40 @@ const HandleSwapButtonComponent: FunctionComponent<{
 }> = ({ nodeRotation, nodeScale, bounds, node, nodeRect, isDimmed }) => {
   // console.log("selection view: HandleSwapButtonComponent");
 
+  useEffect(() => {
+    const handler = (e: Event) => e.preventDefault();
+    document.addEventListener("gesturestart", handler);
+    document.addEventListener("gesturechange", handler);
+    document.addEventListener("gestureend", handler);
+    return () => {
+      document.removeEventListener("gesturestart", handler);
+      document.removeEventListener("gesturechange", handler);
+      document.removeEventListener("gestureend", handler);
+    };
+  }, []);
+
   const className = isDimmed
     ? "bg-[#ffffff] text-[#0099ff] after:opacity-20 after:bg-[#0099ff] after:inset-0 after:absolute"
     : "bg-[#0099ff] text-[#ffffff]";
 
   var setCaptured = useStudioStore((state) => state.setCaptured);
-  const bind = useGesture({
-    onHover: (state) => {
-      // console.log(state);
-      // if (state.down) return;
-      setCaptured(state.active ? node : undefined);
+  const bind = useGesture(
+    {
+      onHover: (state) => {
+        // console.log(state);
+        // if (state.down) return;
+        setCaptured(state.active ? node : undefined);
+      },
+      onDrag: (state) => {
+        console.log(state);
+      },
     },
-  });
+    {
+      drag: {
+        filterTaps: true,
+      },
+    }
+  );
 
   const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
   var direction = undefined;
@@ -306,7 +339,7 @@ const HandleSwapButtonComponent: FunctionComponent<{
       <button
         {...bind()}
         className={cn(
-          "absolute flex items-center justify-center w-5 h-5 overflow-hidden pointer-events-auto cursor-grab rotate-90 rounded-full",
+          "absolute flex items-center justify-center w-5 h-5 overflow-hidden pointer-events-auto touch-none cursor-grab rotate-90 rounded-full",
           className
         )}
         style={{
@@ -337,9 +370,10 @@ const HandleSwapButtonComponent: FunctionComponent<{
       <button
         {...bind()}
         className={cn(
-          "absolute flex items-center justify-center w-5 h-5 overflow-hidden pointer-events-auto cursor-grab rounded-full",
+          "absolute flex items-center justify-center w-5 h-5 overflow-hidden pointer-events-auto touch-none cursor-grab rounded-full",
           className
         )}
+        draggable={true}
         style={{
           left: -(20 + 10),
           top: (nodeRect.height * nodeScale - 20) / 2,
