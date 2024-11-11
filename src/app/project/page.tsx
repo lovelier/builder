@@ -508,7 +508,7 @@ const ViewContainer: FunctionComponent<{
       target: wheelRef,
       drag: {
         from: [store.x, store.y],
-        filterTaps: true,
+        // filterTaps: true,
       },
       wheel: {
         from: [store.x, store.y],
@@ -568,7 +568,10 @@ const ViewContainer: FunctionComponent<{
       // {...wheelHandle()}
       ref={wheelRef}
       className="absolute inset-0 touch-none bg-red-50"
-      onClick={() => store.setSelected(undefined)}
+      onClick={(e) => {
+        console.log("click:", e);
+        store.setSelected(undefined);
+      }}
     >
       <div
         // {...pinchHandle()}
@@ -677,21 +680,51 @@ const MouseEventWrapper: FunctionComponent<{
     state.setSelected,
   ]);
 
+  var bind = useGesture(
+    {
+      onDrag: () => {},
+      onPointerOut: ({ event }) => {
+        event.stopPropagation();
+        setHovered(undefined);
+      },
+      onPointerOver: ({ event }) => {
+        event.stopPropagation();
+        setHovered(node);
+      },
+      onClick: ({ event }) => {
+        event.stopPropagation();
+        console.log(event);
+        setSelected(node);
+      },
+    },
+    {
+      hover: {},
+      drag: {
+        // filterTaps: true,
+      },
+    }
+  );
+
   return (
     <Slot
-      onMouseOver={(e) => {
-        e.stopPropagation();
-        setHovered(node);
-      }}
-      onMouseOut={(e) => {
-        e.stopPropagation();
-        setHovered(undefined);
-      }}
-      onClick={(e) => {
-        e.stopPropagation();
-        setSelected(node);
-        console.log("xxxxxxx");
-      }}
+      {...bind()}
+      // onMouseOver={(e) => {
+      //   e.stopPropagation();
+      //   setHovered(node);
+      // }}
+      // onMouseOut={(e) => {
+      //   e.stopPropagation();
+      //   setHovered(undefined);
+      // }}
+      // onMouseDown={(e) => {
+      //   e.stopPropagation();
+      //   console.log("onmousedown", e);
+      // }}
+      // onClick={(e) => {
+      //   e.stopPropagation();
+      //   setSelected(node);
+      //   console.log("xxxxxxx");
+      // }}
     >
       {children}
     </Slot>

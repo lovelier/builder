@@ -487,7 +487,7 @@ const SelectionHandleView: FunctionComponent<{
     }) => {
       const dir: String = args[0];
 
-      // console.log("drag", "delta", [dx, dy], [dx, dy], args);
+      console.log("drag", "delta", args);
       if (first) {
         var center = {
           x: nodeRect.x + nodeRect.width * 0.5,
@@ -625,8 +625,10 @@ const SelectionHandleView: FunctionComponent<{
       first,
       active,
       memo = {},
+      event,
       ...rest
     }) => {
+      event.stopPropagation();
       // console.log(
       //   "rotate",
       //   "xy",
@@ -690,6 +692,14 @@ const SelectionHandleView: FunctionComponent<{
 
       return memo;
     }
+    // {
+    //   pointer: {
+    //     touch: true,
+    //     // mouse: true,
+    //     // capture: true,
+    //     // lock: true,
+    //   },
+    // }
   );
 
   // var rotation = node.rotation ?? 0;
