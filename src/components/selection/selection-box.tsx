@@ -305,10 +305,6 @@ const HandleSwapButtonComponent: FunctionComponent<{
     };
   }, []);
 
-  const className = isDimmed
-    ? "bg-[#ffffff] text-[#0099ff] after:opacity-20 after:bg-[#0099ff] after:inset-0 after:absolute"
-    : "bg-[#0099ff] text-[#ffffff]";
-
   var setCaptured = useStudioStore((state) => state.setCaptured);
   const bind = useGesture(
     {
@@ -317,23 +313,33 @@ const HandleSwapButtonComponent: FunctionComponent<{
         // if (state.down) return;
         setCaptured(state.active ? node : undefined);
       },
-      onDrag: (state) => {
-        console.log(state);
+      onDrag: ({ event }) => {
+        event.stopPropagation();
+        console.log("drag", event);
+      },
+      onClick: ({ event }) => {
+        event.stopPropagation();
+        setCaptured(node);
+        console.log("click", event);
       },
     },
     {
       drag: {
-        filterTaps: true,
+        // filterTaps: true,
       },
     }
   );
 
   const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
+
   var direction = undefined;
   if (parent && parent.layout == "stack") {
     direction = parent.stackDirection;
   }
 
+  const className = isDimmed
+    ? "bg-[#ffffff] text-[#0099ff] after:opacity-20 after:bg-[#0099ff] after:inset-0 after:absolute"
+    : "bg-[#0099ff] text-[#ffffff]";
   if (direction == "horizontal") {
     return (
       <button

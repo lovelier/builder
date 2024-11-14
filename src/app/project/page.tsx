@@ -472,7 +472,7 @@ const ViewContainer: FunctionComponent<{
 
   const ref = React.useRef<HTMLDivElement>(null);
   const pinchRef = React.useRef<HTMLDivElement>(null);
-  const wheelRef = React.useRef<HTMLDivElement>(null);
+  // const wheelRef = React.useRef<HTMLDivElement>(null);
   const store = useStudioStore((state) => ({
     x: state.x,
     y: state.y,
@@ -483,8 +483,85 @@ const ViewContainer: FunctionComponent<{
     setSelected: state.setSelected,
   }));
 
+  // // move
+  // useGesture(
+  //   {
+  //     onDrag: ({ pinching, cancel, offset: [x, y], active, ...rest }) => {
+  //       if (pinching) return cancel();
+  //       if (active) {
+  //         store.setPosition(x, y);
+  //         store.setToolState(true, false);
+  //       } else {
+  //         store.setToolState(false, false);
+  //       }
+  //     },
+  //     onWheel: ({ delta: [dx, dy], active }) => {
+  //       if (active) {
+  //         store.setPosition(store.x + dx * -1, store.y + dy * -1);
+  //         store.setToolState(true, false);
+  //       } else {
+  //         store.setToolState(false, false);
+  //       }
+  //     },
+  //   },
+  //   {
+  //     target: wheelRef,
+  //     drag: {
+  //       from: [store.x, store.y],
+  //       // filterTaps: true,
+  //     },
+  //     wheel: {
+  //       from: [store.x, store.y],
+  //     },
+  //   }
+  // );
+
+  // // pinch
+  // useGesture(
+  //   {
+  //     onPinch: ({
+  //       origin: [ox, oy],
+  //       first,
+  //       movement: [ms],
+  //       offset: [s, a],
+  //       memo,
+  //       event,
+  //       active,
+  //     }) => {
+  //       // console.log("scale pinch:", event);
+  //       event.stopPropagation();
+  //       if (first) {
+  //         const { width, height, x, y } = ref.current!.getBoundingClientRect();
+  //         const tx = ox - x;
+  //         const ty = oy - y;
+  //         memo = [store.x, store.y, tx, ty];
+  //       }
+
+  //       if (active) {
+  //         const x = memo[0] - (ms - 1) * memo[2];
+  //         const y = memo[1] - (ms - 1) * memo[3];
+  //         store.setScale(s);
+  //         store.setPosition(x, y);
+  //         store.setToolState(false, true);
+  //       } else {
+  //         store.setToolState(false, false);
+  //       }
+
+  //       return memo;
+  //     },
+  //   },
+  //   {
+  //     target: pinchRef,
+  //     pinch: {
+  //       scaleBounds: { min: 0.01, max: 32 },
+  //       rubberband: false,
+  //       from: [store.scale, 0],
+  //     },
+  //   }
+  // );
+
   // move
-  useGesture(
+  var bind = useGesture(
     {
       onDrag: ({ pinching, cancel, offset: [x, y], active, ...rest }) => {
         if (pinching) return cancel();
@@ -503,16 +580,55 @@ const ViewContainer: FunctionComponent<{
           store.setToolState(false, false);
         }
       },
+      // onPinch: ({
+      //   origin: [ox, oy],
+      //   first,
+      //   movement: [ms],
+      //   offset: [s, a],
+      //   memo,
+      //   event,
+      //   active,
+      // }) => {
+      //   // console.log("scale pinch:", event);
+      //   event.stopPropagation();
+      //   if (first) {
+      //     const { width, height, x, y } = ref.current!.getBoundingClientRect();
+      //     const tx = ox - x;
+      //     const ty = oy - y;
+      //     memo = [store.x, store.y, tx, ty];
+      //   }
+
+      //   if (active) {
+      //     const x = memo[0] - (ms - 1) * memo[2];
+      //     const y = memo[1] - (ms - 1) * memo[3];
+      //     store.setScale(s);
+      //     store.setPosition(x, y);
+      //     store.setToolState(false, true);
+      //   } else {
+      //     store.setToolState(false, false);
+      //   }
+
+      //   return memo;
+      // },
+      onClick: ({ event }) => {
+        console.log("click:", event);
+        store.setSelected(undefined);
+      },
     },
     {
-      target: wheelRef,
+      // target: wheelRef,
       drag: {
         from: [store.x, store.y],
-        // filterTaps: true,
+        filterTaps: true,
       },
       wheel: {
         from: [store.x, store.y],
       },
+      // pinch: {
+      //   scaleBounds: { min: 0.01, max: 32 },
+      //   rubberband: false,
+      //   from: [store.scale, 0],
+      // },
     }
   );
 
@@ -559,19 +675,19 @@ const ViewContainer: FunctionComponent<{
       },
     }
   );
-
   // console.log("View Container build:", "scale", store.scale, store.x, store.y);
 
   return (
     <div
       // {...dragHandle()}
       // {...wheelHandle()}
-      ref={wheelRef}
+      // ref={wheelRef}
+      {...bind()}
       className="absolute inset-0 touch-none bg-red-50"
-      onClick={(e) => {
-        console.log("click:", e);
-        store.setSelected(undefined);
-      }}
+      // onClick={(e) => {
+      //   console.log("click:", e);
+      //   store.setSelected(undefined);
+      // }}
     >
       <div
         // {...pinchHandle()}
@@ -682,7 +798,7 @@ const MouseEventWrapper: FunctionComponent<{
 
   var bind = useGesture(
     {
-      onDrag: () => {},
+      // onDrag: () => {},
       onPointerOut: ({ event }) => {
         event.stopPropagation();
         setHovered(undefined);
@@ -708,6 +824,7 @@ const MouseEventWrapper: FunctionComponent<{
   return (
     <Slot
       {...bind()}
+      className="touch-none"
       // onMouseOver={(e) => {
       //   e.stopPropagation();
       //   setHovered(node);

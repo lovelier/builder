@@ -31,15 +31,15 @@ const MouseEventWrapper: FunctionComponent<{
         event.stopPropagation();
         console.log(value, "drag", event);
       },
-      onPointerOut: ({ event }) => {
-        event.stopPropagation();
-      },
-      onPointerOver: ({ event }) => {
-        event.stopPropagation();
-      },
+      // onPointerOut: ({ event }) => {
+      //   event.stopPropagation();
+      // },
+      // onPointerOver: ({ event }) => {
+      //   event.stopPropagation();
+      // },
       onClick: ({ event }) => {
         event.stopPropagation();
-        console.log(value, "click", event);
+        console.log(value, "click", event.target, event);
         // setSelected(node);
       },
     },
@@ -87,7 +87,7 @@ const ViewContainer: FunctionComponent<{
   // }));
 
   // move
-  useGesture(
+  var bind = useGesture(
     {
       onDrag: ({ pinching, cancel, offset: [x, y], active, ...rest }) => {
         console.log("ondrag");
@@ -102,8 +102,8 @@ const ViewContainer: FunctionComponent<{
       // onClickCapture: (e) => {
       //   console.log("onclickcapture", e);
       // },
-      onClick: (e) => {
-        console.log("onclick viewcontainer", e);
+      onClick: ({ event }) => {
+        console.log("onclick viewcontainer", event.target, event);
       },
       onWheel: ({ delta: [dx, dy], active }) => {
         //   if (active) {
@@ -115,7 +115,7 @@ const ViewContainer: FunctionComponent<{
       },
     },
     {
-      target: wheelRef,
+      // target: wheelRef,
       drag: {
         //   from: [store.x, store.y],
         // filterTaps: true,
@@ -176,7 +176,8 @@ const ViewContainer: FunctionComponent<{
     <div
       // {...dragHandle()}
       // {...wheelHandle()}
-      ref={wheelRef}
+      // ref={wheelRef}
+      {...bind()}
       className="absolute inset-0 touch-none bg-red-50"
       //   onClick={(e) => {
       //     console.log("click:", e);
