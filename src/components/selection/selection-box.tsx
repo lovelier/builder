@@ -697,15 +697,16 @@ const SelectionHandleView: FunctionComponent<{
       }
 
       return memo;
+    },
+    {
+      // pointer: {
+      //   touch: true,
+      //   // mouse: true,
+      //   // capture: true,
+      //   // lock: true,
+      // },
+      filterTaps: true,
     }
-    // {
-    //   pointer: {
-    //     touch: true,
-    //     // mouse: true,
-    //     // capture: true,
-    //     // lock: true,
-    //   },
-    // }
   );
 
   // var rotation = node.rotation ?? 0;
