@@ -350,6 +350,31 @@ const getFrameStyle = (
   return style;
 };
 
+const InnerHTMLView: FunctionComponent<{
+  id?: string;
+  style?: React.CSSProperties;
+  className?: string;
+  html?: string;
+  children?: ReactNode;
+}> = ({ id, style, className, html, children }) => {
+  // var scale = useStudioStore((state) => state.scale);
+  // console.log(scale);
+  return (
+    <div
+      id={id}
+      className={className}
+      style={style}
+      dangerouslySetInnerHTML={html != undefined ? { __html: html } : undefined}
+    >
+      {children}
+    </div>
+  );
+};
+
+const HTML_BACKGROUND_IMAGE_WRAPPER =
+  '<div data-framer-background-image-wrapper="true" style="position: absolute; border-radius: inherit; inset: 0px; background-repeat: repeat; background-position: left top; background-size: 126px; background-image: url(&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMTI2IiBoZWlnaHQ9IjEyNiI+PGRlZnM+PHBhdGggaWQ9ImEiIGQ9Ik0xMjYgMHYyMS41ODRMMjEuNTg0IDEyNkgwdi0xNy41ODVMMTA4LjQxNSAwSDEyNlptMCAxMDguNDE0VjEyNmgtMTcuNTg2TDEyNiAxMDguNDE0Wm0wLTg0djM5LjE3MUw2My41ODUgMTI2SDI0LjQxNEwxMjYgMjQuNDE0Wm0wIDQydjM5LjE3TDEwNS41ODQgMTI2aC0zOS4xN0wxMjYgNjYuNDE0Wk0xMDUuNTg2IDAgMCAxMDUuNTg2VjY2LjQxNUw2Ni40MTUgMGgzOS4xNzFabS00MiAwTDAgNjMuNTg2VjI0LjQxNUwyNC40MTUgMGgzOS4xNzFabS00MiAwTDAgMjEuNTg2VjBoMjEuNTg2WiIvPjwvZGVmcz48dXNlIHhsaW5rOmhyZWY9IiNhIiBmaWxsPSIjODg4IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4=&quot;); opacity: 0.2;"></div>';
+// const BACKGROUND_IMAGE_WRAPPER_HTML = '<div data-framer-background-image-wrapper="true" style="position: absolute; border-radius: inherit; inset: 0px; background-size: 16px 16px; background-image: repeating-linear-gradient(45deg, rgba(180, 180, 180, 0.8) 0px, rgba(180, 180, 180, 0.8) 1px, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 50%); border: 1px solid rgb(196, 196, 196);"></div>';
+
 const FrameView: FunctionComponent<{
   node: FrameNode;
   parent?: LayoutProps;
@@ -370,10 +395,7 @@ const FrameView: FunctionComponent<{
           node.fillEnabled != false &&
           node.fillType == "image" &&
           !node.fillImage
-            ? {
-                __html:
-                  '<div data-framer-background-image-wrapper="true" style="position: absolute; border-radius: inherit; inset: 0px; background-size: 16px 16px; background-image: repeating-linear-gradient(45deg, rgba(180, 180, 180, 0.8) 0px, rgba(180, 180, 180, 0.8) 1px, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 50%); border: 1px solid rgb(196, 196, 196);"></div>',
-              }
+            ? { __html: HTML_BACKGROUND_IMAGE_WRAPPER }
             : undefined
         }
       >
@@ -381,6 +403,21 @@ const FrameView: FunctionComponent<{
           <NodeView key={item} nodeId={item} />
         ))}
       </div>
+      {/* <InnerHTMLView
+        id={node.id}
+        style={overrideStyle == null ? style : { ...style, ...overrideStyle }}
+        html={
+          node.fillEnabled != false &&
+          node.fillType == "image" &&
+          !node.fillImage
+            ? HTML_BACKGROUND_IMAGE_WRAPPER
+            : undefined
+        }
+      >
+        {node.children?.map((item) => (
+          <NodeView key={item} nodeId={item} />
+        ))}
+      </InnerHTMLView> */}
     </MouseEventWrapper>
   );
 };
@@ -396,18 +433,16 @@ const RichTextView: FunctionComponent<{
     <MouseEventWrapper node={node}>
       <div
         id={node.id}
+        className="RichTextContainer"
+        style={overrideStyle == null ? style : { ...style, ...overrideStyle }}
+        dangerouslySetInnerHTML={node.html ? { __html: node.html } : undefined}
+      ></div>
+      {/* <InnerHTMLView
+        id={node.id}
         style={overrideStyle == null ? style : { ...style, ...overrideStyle }}
         className="RichTextContainer"
-        dangerouslySetInnerHTML={node.html ? { __html: node.html } : undefined}
-        // onMouseOut={(e) => {
-        //   e.stopPropagation();
-        //   setHover(undefined);
-        // }}
-        // onClick={(e) => {
-        //   e.stopPropagation();
-        //   setSelected(node);
-        // }}
-      ></div>
+        html={node.html}
+      /> */}
     </MouseEventWrapper>
   );
 };

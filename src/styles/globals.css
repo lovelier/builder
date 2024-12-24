@@ -159,3 +159,8 @@
 .grabbing * {
   cursor: grabbing;
 }
+
+/* img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+} */
