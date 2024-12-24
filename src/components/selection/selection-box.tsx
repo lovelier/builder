@@ -1,5 +1,6 @@
 "use client";
 
+import { RealNodeView } from "@/app/project/page";
 import { cn } from "@/lib/utils";
 import useProjectStore, {
   getNodeById,
@@ -56,6 +57,41 @@ interface Props extends PropsWithChildren<any> {
   showExchangeButton?: boolean;
   showAddSectionButton?: boolean;
 }
+
+const SelectionBox: FunctionComponent<{
+  node: FrameNode;
+  showSelectionColored?: boolean;
+  isDimmed?: boolean;
+}> = ({ node, showSelectionColored, isDimmed }) => {
+  const isGrabbing = useStudioStore(
+    (state) => state.grabbing && state.captured == node
+  );
+
+  // grabbing
+  if (isGrabbing) return <></>;
+
+  // hovered
+  if (showSelectionColored) {
+    return (
+      <div
+        className="absolute inset-0 bg-[#0099ff]/20 border-[#0099ff] border-solid border"
+        // style={{
+        //   border: "1px solid #0099ff",
+        // }}
+      ></div>
+    );
+  }
+
+  // selected
+  return (
+    <div
+      className="absolute inset-0"
+      style={{
+        border: isDimmed ? "1px dashed #0099ff" : "1px solid #0099ff",
+      }}
+    ></div>
+  );
+};
 
 const SelectionView: FunctionComponent<Props> = (props) => {
   props = {
@@ -162,60 +198,107 @@ const SelectionView: FunctionComponent<Props> = (props) => {
   // console.log("selection view");
 
   return (
-    <div
-      className="absolute bg-transparent will-change-transform pointer-events-none opacity-100"
-      style={{
-        transform: `translateX(${ex}px) translateY(${ey}px) rotate(${rotation}deg)`,
-        width: ew,
-        height: eh,
-      }}
-    >
-      {node && props.showSelectionBox && !props.showSelectionColored && (
-        <div
-          className="absolute inset-0"
-          style={{
-            border: props.isDimmed ? "1px dashed #0099ff" : "1px solid #0099ff",
-          }}
-        ></div>
-      )}
+    <GrabWrapper node={node}>
+      <div
+        className="absolute bg-transparent will-change-transform pointer-events-none opacity-100"
+        style={{
+          transform: `translateX(${ex}px) translateY(${ey}px) rotate(${rotation}deg)`,
+          width: ew,
+          height: eh,
+        }}
+      >
+        {/* grabbing node */}
+        <CapturedNodeContainer node={node} scale={globalScale} />
 
-      {node &&
-        (props.showResizeHandles ||
-          props.showRoundHandles ||
-          props.showRotateHandles) && (
-          <SelectionHandleView
+        {/* selection box */}
+        {node && props.showSelectionBox && (
+          <SelectionBox
+            showSelectionColored={props.showSelectionColored}
+            isDimmed={props.isDimmed}
             node={node}
-            bounds={bounds!}
-            nodeRotation={rotation}
-            nodeScale={scale}
-            nodeRect={nodeRect}
-            showRoundHandles={props.showRoundHandles!}
-            showResizeHandles={props.showResizeHandles!}
-            showRotateHandles={props.showRotateHandles!}
           />
         )}
 
-      {node && props.showSelectionBox && props.showSelectionColored && (
-        <div
-          className="absolute inset-0 bg-[#0099ff]/20 border-[#0099ff] border-solid border"
-          // style={{
-          //   border: "1px solid #0099ff",
-          // }}
-        ></div>
-      )}
+        {/* {node && props.showSelectionBox && !props.showSelectionColored && (
+          <div
+            className="absolute inset-0"
+            style={{
+              border: props.isDimmed
+                ? "1px dashed #0099ff"
+                : "1px solid #0099ff",
+            }}
+          ></div>
+        )} */}
 
-      {node && rotation % 360 == 0 && props.showExchangeButton && (
-        <HandleSwapButtonComponent
-          node={node}
-          nodeRotation={rotation}
-          nodeScale={scale}
-          bounds={bounds!}
-          nodeRect={nodeRect}
-          isDimmed={props.isDimmed!}
-        />
-      )}
-    </div>
+        {/* grab box */}
+        {/* {node && props.showSelectionBox && props.showSelectionColored && (
+          <div
+            className="absolute inset-0 bg-[#0099ff]/20 border-[#0099ff] border-solid border"
+            // style={{
+            //   border: "1px solid #0099ff",
+            // }}
+          ></div>
+        )} */}
+
+        {/* handles */}
+        {node &&
+          (props.showResizeHandles ||
+            props.showRoundHandles ||
+            props.showRotateHandles) && (
+            <SelectionHandleView
+              node={node}
+              bounds={bounds!}
+              nodeRotation={rotation}
+              nodeScale={scale}
+              nodeRect={nodeRect}
+              showRoundHandles={props.showRoundHandles!}
+              showResizeHandles={props.showResizeHandles!}
+              showRotateHandles={props.showRotateHandles!}
+            />
+          )}
+
+        {/* grab button */}
+        {node && rotation % 360 == 0 && props.showExchangeButton && (
+          <HandleGrabButtonComponent
+            node={node}
+            nodeRotation={rotation}
+            nodeScale={scale}
+            bounds={bounds!}
+            nodeRect={nodeRect}
+            isDimmed={props.isDimmed!}
+          />
+        )}
+      </div>
+    </GrabWrapper>
   );
+};
+
+const CapturedNodeContainer: FunctionComponent<{
+  node: FrameNode;
+  scale: number;
+}> = ({ node, scale }) => {
+  const grabbingNode = useStudioStore((state) =>
+    state.grabbing ? state.captured : undefined
+  );
+  if (grabbingNode && node == grabbingNode) {
+    return (
+      <div className="absolute inset-0 pointer-events-none touch-none box-border border border-[#0099ff] opacity-65">
+        <div
+          className="absolute inset-0"
+          style={{
+            transformOrigin: "top left",
+            transform: `scale(${scale})`,
+          }}
+        >
+          <RealNodeView
+            node={grabbingNode}
+            overrideStyle={{ left: 0, top: 0 }}
+          />
+        </div>
+      </div>
+    );
+  }
+  return <></>;
 };
 
 // SelectionView.defaultProps = defaultProps;
@@ -237,12 +320,12 @@ const HandleResizeComponent: FunctionComponent<{
   };
   return (
     <div
-      // style={{
-      //   cursor: `url("data:image/svg+xml,${resizeCursor.replaceAll(
-      //     "*rotate*",
-      //     `${rotation}`
-      //   )}") 12 12, pointer`,
-      // }}
+      style={{
+        cursor: `url("data:image/svg+xml,${resizeCursor.replaceAll(
+          "*rotate*",
+          `${rotation}`
+        )}") 12 12, pointer`,
+      }}
       className={`${
         selectors[direction]
       } select-none text-center content-center text-sm ${
@@ -282,7 +365,33 @@ const HandleRotateComponent: FunctionComponent<{
   );
 };
 
-const HandleSwapButtonComponent: FunctionComponent<{
+const GrabWrapper: FunctionComponent<{
+  node: FrameNode;
+  children: React.ReactNode;
+}> = ({ node, children }) => {
+  const isGrabbing = useStudioStore(
+    (state) => state.grabbing && state.captured == node
+  );
+  const { grabbingX, grabbingY } = useStudioStore((state) => ({
+    grabbingX: isGrabbing ? state.grabbingX : 0,
+    grabbingY: isGrabbing ? state.grabbingY : 0,
+  }));
+
+  console.log("grab offset:", grabbingX, grabbingY, node);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: `${grabbingX}px`,
+        top: `${grabbingY}px`,
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
+const HandleGrabButtonComponent: FunctionComponent<{
   node: FrameNode;
   nodeRotation: number;
   nodeScale: number;
@@ -305,27 +414,57 @@ const HandleSwapButtonComponent: FunctionComponent<{
     };
   }, []);
 
-  var setCaptured = useStudioStore((state) => state.setCaptured);
+  var store = useStudioStore((state) => ({
+    setCaptured: state.setCaptured,
+    setGrabbing: state.setGrabbing,
+    setGrabbingOffset: state.setGrabbingOffset,
+  }));
+
   const bind = useGesture(
     {
       onHover: (state) => {
         // console.log(state);
         // if (state.down) return;
-        setCaptured(state.active ? node : undefined);
+        store.setCaptured(state.active ? node : undefined);
       },
-      onDrag: ({ event }) => {
+      onDrag: ({ event, first, last, active, movement: [mx, my], args }) => {
         event.stopPropagation();
-        console.log("drag", event);
+        if (first) {
+          document.body.classList.add("grabbing");
+          store.setGrabbing(true);
+          // const el = document.getElementById(node.id!);
+          // if (el != null) {
+          //   React.cloneElement(<RealNodeView node={node} />);
+          //   // var clone = el.cloneNode(true);
+          //   // setCloneElement(clone);
+          // }
+          store.setGrabbingOffset(0, 0);
+        } else if (last) {
+          document.body.classList.remove("grabbing");
+          store.setGrabbing(false);
+          store.setGrabbingOffset(0, 0);
+        }
+
+        if (active) {
+          const direction = args[0];
+          store.setGrabbingOffset(
+            direction == "horizontal" ? mx : 0,
+            direction == "vertical" ? my : 0
+          );
+        }
+
+        console.log("drag 111", first, last, mx, my);
       },
       onClick: ({ event }) => {
         event.stopPropagation();
-        setCaptured(node);
+        store.setCaptured(node);
         console.log("click", event);
       },
     },
     {
       drag: {
-        // filterTaps: true,
+        filterTaps: true,
+        // axis: "y",
       },
     }
   );
@@ -343,7 +482,7 @@ const HandleSwapButtonComponent: FunctionComponent<{
   if (direction == "horizontal") {
     return (
       <button
-        {...bind()}
+        {...bind(direction)}
         className={cn(
           "absolute flex items-center justify-center w-5 h-5 overflow-hidden pointer-events-auto touch-none cursor-grab rotate-90 rounded-full",
           className
@@ -374,12 +513,12 @@ const HandleSwapButtonComponent: FunctionComponent<{
   if (direction == "vertical") {
     return (
       <button
-        {...bind()}
+        {...bind(direction)}
         className={cn(
           "absolute flex items-center justify-center w-5 h-5 overflow-hidden pointer-events-auto touch-none cursor-grab rounded-full",
           className
         )}
-        draggable={true}
+        // draggable={true}
         style={{
           left: -(20 + 10),
           top: (nodeRect.height * nodeScale - 20) / 2,
@@ -489,8 +628,10 @@ const SelectionHandleView: FunctionComponent<{
       first,
       active,
       // offset: [ox, oy],
+      event,
       memo = {},
     }) => {
+      event.stopPropagation();
       const dir: String = args[0];
 
       console.log("drag", "delta", args);
@@ -618,10 +759,11 @@ const SelectionHandleView: FunctionComponent<{
       }
 
       return memo;
+    },
+    {
+      // from: [bounds.x, bounds.y],
+      filterTaps: true,
     }
-    // {
-    //   from: [bounds.x, bounds.y],
-    // }
   );
 
   const rotateHandle = useDrag(

@@ -353,7 +353,8 @@ const getFrameStyle = (
 const FrameView: FunctionComponent<{
   node: FrameNode;
   parent?: LayoutProps;
-}> = ({ node }) => {
+  overrideStyle?: React.CSSProperties;
+}> = ({ node, overrideStyle }) => {
   // const parent = undefined;
   const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
   // console.log(node);
@@ -364,7 +365,7 @@ const FrameView: FunctionComponent<{
     <MouseEventWrapper node={node}>
       <div
         id={node.id}
-        style={style}
+        style={overrideStyle == null ? style : { ...style, ...overrideStyle }}
         dangerouslySetInnerHTML={
           node.fillEnabled != false &&
           node.fillType == "image" &&
@@ -386,7 +387,8 @@ const FrameView: FunctionComponent<{
 
 const RichTextView: FunctionComponent<{
   node: RichTextNode;
-}> = ({ node }) => {
+  overrideStyle?: React.CSSProperties;
+}> = ({ node, overrideStyle }) => {
   const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
 
   const style = getRichTextStyle(node, parent);
@@ -394,7 +396,7 @@ const RichTextView: FunctionComponent<{
     <MouseEventWrapper node={node}>
       <div
         id={node.id}
-        style={style}
+        style={overrideStyle == null ? style : { ...style, ...overrideStyle }}
         className="RichTextContainer"
         dangerouslySetInnerHTML={node.html ? { __html: node.html } : undefined}
         // onMouseOut={(e) => {
@@ -410,12 +412,34 @@ const RichTextView: FunctionComponent<{
   );
 };
 
+export const RealNodeView: FunctionComponent<{
+  node: FrameNode;
+  overrideStyle?: React.CSSProperties;
+}> = ({ node, overrideStyle }) => {
+  if (node.__class == "RichTextNode") {
+    return <RichTextView node={node} overrideStyle={overrideStyle} />;
+  }
+  return <FrameView node={node} overrideStyle={overrideStyle} />;
+};
+
 const NodeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
   const node = useProjectStore((state) => getNodeById(state, nodeId))!;
   // console.log(node);
 
-  if (node.__class == "RichTextNode") return <RichTextView node={node} />;
-  return <FrameView node={node} />;
+  const isGrabbing = useStudioStore(
+    (state) => state.captured == node && state.grabbing
+  );
+
+  if (isGrabbing) {
+    console.log("grabbing", node);
+    return (
+      <div className="relative bg-[rgb(230,245,255)]">
+        <RealNodeView node={node} overrideStyle={{ opacity: 0 }} />
+      </div>
+    );
+  }
+
+  return <RealNodeView node={node} />;
 };
 
 const BreakpointView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
