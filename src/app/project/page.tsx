@@ -378,8 +378,9 @@ const HTML_BACKGROUND_IMAGE_WRAPPER =
 const FrameView: FunctionComponent<{
   node: FrameNode;
   parent?: LayoutProps;
+  id?: string;
   overrideStyle?: React.CSSProperties;
-}> = ({ node, overrideStyle }) => {
+}> = ({ node, overrideStyle, id }) => {
   // const parent = undefined;
   const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
   // console.log(node);
@@ -389,7 +390,7 @@ const FrameView: FunctionComponent<{
   return (
     <MouseEventWrapper node={node}>
       <div
-        id={node.id}
+        id={id ?? node.id}
         style={overrideStyle == null ? style : { ...style, ...overrideStyle }}
         dangerouslySetInnerHTML={
           node.fillEnabled != false &&
@@ -400,7 +401,7 @@ const FrameView: FunctionComponent<{
         }
       >
         {node.children?.map((item) => (
-          <NodeView key={item} nodeId={item} />
+          <NodeView key={item} nodeId={item} parent={node} />
         ))}
       </div>
       {/* <InnerHTMLView
@@ -423,16 +424,17 @@ const FrameView: FunctionComponent<{
 };
 
 const RichTextView: FunctionComponent<{
+  id?: string;
   node: RichTextNode;
   overrideStyle?: React.CSSProperties;
-}> = ({ node, overrideStyle }) => {
+}> = ({ node, overrideStyle, id }) => {
   const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
 
   const style = getRichTextStyle(node, parent);
   return (
     <MouseEventWrapper node={node}>
       <div
-        id={node.id}
+        id={id ?? node.id}
         className="RichTextContainer"
         style={overrideStyle == null ? style : { ...style, ...overrideStyle }}
         dangerouslySetInnerHTML={node.html ? { __html: node.html } : undefined}
@@ -448,16 +450,22 @@ const RichTextView: FunctionComponent<{
 };
 
 export const RealNodeView: FunctionComponent<{
+  id?: string;
   node: FrameNode;
+  // overrideAttrs?: React.HTMLAttributes<HTMLElement>;
   overrideStyle?: React.CSSProperties;
-}> = ({ node, overrideStyle }) => {
+}> = ({ node, overrideStyle, id }) => {
+  // console.log("grab:node:id:", id ?? node.id);
   if (node.__class == "RichTextNode") {
-    return <RichTextView node={node} overrideStyle={overrideStyle} />;
+    return <RichTextView node={node} overrideStyle={overrideStyle} id={id} />;
   }
-  return <FrameView node={node} overrideStyle={overrideStyle} />;
+  return <FrameView node={node} overrideStyle={overrideStyle} id={id} />;
 };
 
-const NodeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
+const NodeView: FunctionComponent<{ nodeId: string; parent?: LayoutProps }> = ({
+  nodeId,
+  parent,
+}) => {
   const node = useProjectStore((state) => getNodeById(state, nodeId))!;
   // console.log(node);
 
@@ -467,8 +475,20 @@ const NodeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
 
   if (isGrabbing) {
     console.log("grabbing", node);
+    const style: CSSProperties = {
+      // ...getPositionStyle(node),
+      // ...getLayoutStyle(node),
+      ...getSizeStyle(node, parent),
+      // ...getStylesStyle(node),
+      // ...getTransformStyle(node),
+      // ...getCursorStyle(node),
+    };
+    // getSizeStyle
     return (
-      <div className="relative bg-[rgb(230,245,255)]">
+      <div
+        className="flex relative bg-[rgb(230,245,255)] w-full h-full"
+        style={style}
+      >
         <RealNodeView node={node} overrideStyle={{ opacity: 0 }} />
       </div>
     );

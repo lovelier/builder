@@ -208,7 +208,11 @@ const SelectionView: FunctionComponent<Props> = (props) => {
         }}
       >
         {/* grabbing node */}
-        <CapturedNodeContainer node={node} scale={globalScale} />
+        <CapturedNodeContainer
+          node={node}
+          scale={globalScale}
+          nodeRect={nodeRect}
+        />
 
         {/* selection box */}
         {node && props.showSelectionBox && (
@@ -276,24 +280,29 @@ const SelectionView: FunctionComponent<Props> = (props) => {
 const CapturedNodeContainer: FunctionComponent<{
   node: FrameNode;
   scale: number;
-}> = ({ node, scale }) => {
+  nodeRect: DOMRect;
+}> = ({ node, scale, nodeRect }) => {
   const grabbingNode = useStudioStore((state) =>
     state.grabbing ? state.captured : undefined
   );
   if (grabbingNode && node == grabbingNode) {
     return (
-      <div className="absolute inset-0 pointer-events-none touch-none box-border border border-[#0099ff] opacity-65">
+      <div className="absolute inset-0 pointer-events-none touch-none opacity-65">
         <div
           className="absolute inset-0"
           style={{
+            width: nodeRect.width,
+            height: nodeRect.height,
             transformOrigin: "top left",
             transform: `scale(${scale})`,
           }}
         >
           <RealNodeView
+            id={`grab_${node.id}`}
             node={grabbingNode}
-            overrideStyle={{ left: 0, top: 0 }}
+            overrideStyle={{ left: 0, top: 0, position: "relative" }}
           />
+          <div className="absolute inset-0 box-border border border-[#0099ff]"></div>
         </div>
       </div>
     );
@@ -427,7 +436,15 @@ const HandleGrabButtonComponent: FunctionComponent<{
         // if (state.down) return;
         store.setCaptured(state.active ? node : undefined);
       },
-      onDrag: ({ event, first, last, active, movement: [mx, my], args }) => {
+      onDrag: ({
+        event,
+        first,
+        last,
+        active,
+        movement: [mx, my],
+        args,
+        memo = {},
+      }) => {
         event.stopPropagation();
         if (first) {
           document.body.classList.add("grabbing");
@@ -439,6 +456,13 @@ const HandleGrabButtonComponent: FunctionComponent<{
           //   // setCloneElement(clone);
           // }
           store.setGrabbingOffset(0, 0);
+
+          // const el = document.getElementById(node.id!);
+          // if (el != null) {
+          //   memo.el = el;
+          //   memo.parent = el.parentElement;
+          //   console.log("drag 333", memo.el, memo.parent);
+          // }
         } else if (last) {
           document.body.classList.remove("grabbing");
           store.setGrabbing(false);
@@ -451,9 +475,28 @@ const HandleGrabButtonComponent: FunctionComponent<{
             direction == "horizontal" ? mx : 0,
             direction == "vertical" ? my : 0
           );
+
+          const el = document.getElementById(node.id!);
+          const parent = el?.parentElement;
+          if (parent) {
+            for (var i = 0, count = parent.childElementCount; i < count; i++) {
+              var e = parent.children[i];
+              // if (e == el) continue;
+              var b = e.getBoundingClientRect();
+              console.log("drag e: ", e, b);
+            }
+          }
+
+          // // memo.el
+          // const el = document.getElementById(node.id!);
+          // const bounds = el?.getBoundingClientRect();
+          // const parentBounds = memo.parent?.getBoundingClientRect();
+          // console.log("drag 222", bounds, parentBounds);
         }
 
         console.log("drag 111", first, last, mx, my);
+
+        return memo;
       },
       onClick: ({ event }) => {
         event.stopPropagation();
@@ -472,7 +515,11 @@ const HandleGrabButtonComponent: FunctionComponent<{
   const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
 
   var direction = undefined;
-  if (parent && parent.layout == "stack") {
+  if (
+    parent &&
+    parent.layout == "stack" &&
+    (parent.children?.length ?? 0) > 1
+  ) {
     direction = parent.stackDirection;
   }
 

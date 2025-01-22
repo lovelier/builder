@@ -1,5 +1,5 @@
 import { shallow } from "zustand/shallow";
-import { createWithEqualityFn } from "zustand/traditional";
+import { createWithEqualityFn as create } from "zustand/traditional";
 import { devtools } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
@@ -42,7 +42,7 @@ const initialState: State = {
   grabbing: false,
 };
 
-const useStudioStore = createWithEqualityFn<State & Actions>()(
+const useStudioStore = create<State & Actions>()(
   devtools(
     immer((set) => ({
       ...initialState,

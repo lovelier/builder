@@ -1,10 +1,10 @@
-import { create, useStore } from "zustand";
+// import { create, useStore } from "zustand";
 import { devtools } from "zustand/middleware";
 
 import data from "../../public/data/project.json";
 import { immer } from "zustand/middleware/immer";
 import { shallow } from "zustand/shallow";
-import { createWithEqualityFn } from "zustand/traditional";
+import { createWithEqualityFn as create } from "zustand/traditional";
 
 interface State {
   pages: string[];
@@ -20,7 +20,7 @@ interface Actions {
 
 const initialState: State = data as State;
 
-const useProjectStore = createWithEqualityFn<State & Actions>()(
+const useProjectStore = create<State & Actions>()(
   devtools(
     immer((set) => ({
       ...initialState,
