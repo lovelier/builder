@@ -791,11 +791,12 @@ const ViewContainer: FunctionComponent<{
 };
 
 const HudView: FunctionComponent = () => {
-  const { hovered, selected, captured, showTools } = useStudioStore(
+  const { hovered, selected, captured, grabbing, showTools } = useStudioStore(
     (state) => ({
       hovered: state.hovered,
       selected: state.selected,
       captured: state.captured,
+      grabbing: state.grabbing,
       showTools: !state.moving && !state.scaling,
     })
   );
@@ -818,7 +819,7 @@ const HudView: FunctionComponent = () => {
           showResizeHandles={false}
           showRotateHandles={false}
           showRewriteButton={false}
-          showExchangeButton={true}
+          showExchangeButton={!grabbing || captured?.id == parentId}
           showAddSectionButton={!captured}
           // isSelected={true}
           // showHandles={false}
@@ -856,7 +857,7 @@ const HudView: FunctionComponent = () => {
           showResizeHandles={!captured}
           showRotateHandles={!captured}
           showRewriteButton={!captured}
-          showExchangeButton={true}
+          showExchangeButton={!grabbing || captured?.id == selected.id}
           showAddSectionButton={!captured}
           // isSelected={true}
           // showHandles={true}
