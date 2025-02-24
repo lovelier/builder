@@ -16,6 +16,7 @@ interface Actions {
   // removePage: (pageId: string) => void;
   resize: (nodeId: string, width?: number, height?: number) => void;
   updateNode: (nodeId: string, updates: Partial<FrameNode>) => void;
+  updateNodeIndex: (nodeId: string, index: number) => void;
 }
 
 const initialState: State = data as State;
@@ -39,6 +40,32 @@ const useProjectStore = create<State & Actions>()(
         set((state) => {
           const node = state.nodes[nodeId];
           state.nodes[nodeId] = { ...node, ...updates };
+        }),
+      updateNodeIndex: (nodeId, index) =>
+        set((state) => {
+          const node = state.nodes[nodeId];
+          if (node?.parentid) {
+            const parent = state.nodes[node.parentid];
+            const children = parent?.children;
+            if (children) {
+              var idx = children.indexOf(nodeId);
+              if (idx < 0) return;
+              children.splice(idx, 1);
+              // console.log(
+              //   "drag e: ",
+              //   index,
+              //   children.join(","),
+              //   children.slice(0, index).join(","),
+              //   children.slice(index).join(",")
+              // );
+              parent.children = [
+                ...children.slice(0, index),
+                nodeId,
+                ...children.slice(index),
+              ];
+              // console.log("drag e: ", children, parent.children);
+            }
+          }
         }),
     })),
     {

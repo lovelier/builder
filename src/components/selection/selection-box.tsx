@@ -386,7 +386,7 @@ const GrabWrapper: FunctionComponent<{
     grabbingY: isGrabbing ? state.grabbingY : 0,
   }));
 
-  console.log("grab offset:", grabbingX, grabbingY, node);
+  // console.log("grab offset:", grabbingX, grabbingY, node);
   return (
     <div
       style={{
@@ -428,6 +428,8 @@ const HandleGrabButtonComponent: FunctionComponent<{
     setGrabbing: state.setGrabbing,
     setGrabbingOffset: state.setGrabbingOffset,
   }));
+
+  var updateNodeIndex = useProjectStore((state) => state.updateNodeIndex);
 
   const bind = useGesture(
     {
@@ -476,25 +478,59 @@ const HandleGrabButtonComponent: FunctionComponent<{
             direction == "vertical" ? my : 0
           );
 
-          const el = document.getElementById(node.id!);
-          const parent = el?.parentElement;
-          if (parent) {
-            for (var i = 0, count = parent.childElementCount; i < count; i++) {
-              var e = parent.children[i];
-              // if (e == el) continue;
-              var b = e.getBoundingClientRect();
-              console.log("drag e: ", e, b);
+          if (!first) {
+            var el = memo.el;
+            if (!el) {
+              var grab = document.getElementById("grab_" + node.id);
+              memo.grab = grab;
+              el = document.getElementById(node.id!);
+              memo.el = el;
+            }
+            const parent = el?.parentElement;
+            if (parent) {
+              var grabBounds = memo.grab.getBoundingClientRect();
+              var foundDir = 1; // 1-before, 2-after
+              var foundIndex = -1; // 插入index
+              const count = parent.childElementCount;
+              for (var i = 0; i < count; i++) {
+                var e = parent.children[i];
+                if (e == el) {
+                  foundDir = 2;
+                  continue;
+                }
+                var b = e.getBoundingClientRect();
+                if (direction == "vertical") {
+                  if (foundDir == 1 && grabBounds.top < b.top + b.height / 3) {
+                    foundIndex = i;
+                    break;
+                  } else if (foundDir == 2) {
+                    if (grabBounds.bottom > b.top + (b.height / 3) * 2) {
+                      foundIndex = i;
+                      continue;
+                    } else break;
+                  }
+                } else if (direction == "horizontal") {
+                  if (foundDir == 1 && grabBounds.left < b.left + b.width / 3) {
+                    foundIndex = i;
+                    break;
+                  } else if (foundDir == 2) {
+                    if (grabBounds.right > b.left + (b.width / 3) * 2) {
+                      foundIndex = i;
+                      continue;
+                    } else break;
+                  }
+                }
+              }
+
+              if (foundIndex > -1) {
+                // console.log("drag e: 3", foundIndex, foundDir);
+                updateNodeIndex(node.id!, foundIndex);
+              }
             }
           }
-
-          // // memo.el
-          // const el = document.getElementById(node.id!);
-          // const bounds = el?.getBoundingClientRect();
-          // const parentBounds = memo.parent?.getBoundingClientRect();
-          // console.log("drag 222", bounds, parentBounds);
         }
 
-        console.log("drag 111", first, last, mx, my);
+        // console.log("drag 111", first, last, mx, my);
 
         return memo;
       },

@@ -474,7 +474,7 @@ const NodeView: FunctionComponent<{ nodeId: string; parent?: LayoutProps }> = ({
   );
 
   if (isGrabbing) {
-    console.log("grabbing", node);
+    // console.log("grabbing", node);
     const style: CSSProperties = {
       // ...getPositionStyle(node),
       // ...getLayoutStyle(node),
@@ -486,10 +486,11 @@ const NodeView: FunctionComponent<{ nodeId: string; parent?: LayoutProps }> = ({
     // getSizeStyle
     return (
       <div
+        id={node.id}
         className="flex relative bg-[rgb(230,245,255)] w-full h-full"
         style={style}
       >
-        <RealNodeView node={node} overrideStyle={{ opacity: 0 }} />
+        <RealNodeView id="" node={node} overrideStyle={{ opacity: 0 }} />
       </div>
     );
   }
@@ -690,7 +691,7 @@ const ViewContainer: FunctionComponent<{
       //   return memo;
       // },
       onClick: ({ event }) => {
-        console.log("click:", event);
+        // console.log("click:", event);
         store.setSelected(undefined);
       },
     },
@@ -889,7 +890,7 @@ const MouseEventWrapper: FunctionComponent<{
       },
       onClick: ({ event }) => {
         event.stopPropagation();
-        console.log(event);
+        // console.log(event);
         setSelected(node);
       },
     },
