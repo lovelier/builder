@@ -1,6 +1,6 @@
 "use client";
 
-import { RealNodeView } from "@/app/project/page";
+import { RealNodeView } from "@/app/project/components/CanvasRoot";
 import { cn } from "@/lib/utils";
 import useProjectStore, {
   getNodeById,
