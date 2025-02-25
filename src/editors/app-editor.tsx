@@ -6,11 +6,11 @@ export default function AppEditor() {
   return (
     <div className="select-none flex flex-col flex-nowrap h-full relative">
       <header></header>
-      <div className="flex flex-row w-full h-full flex-nowrap relative flex-grow">
+      <div className="flex flex-row w-full h-full flex-nowrap relative grow">
         <div>
           <aside></aside>
         </div>
-        <div className="flex flex-col flex-grow relative">
+        <div className="flex flex-col grow relative">
           <main className="flex flex-1 w-full flex-col relative">
             <div className="w-full h-full overflow-auto touch-pan-x touch-pan-y relative border">
               <div
