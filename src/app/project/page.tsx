@@ -5,6 +5,7 @@ import { BreakpointView, ViewContainer } from "./components/CanvasRoot";
 import NodeProps from "./components/NodeProps";
 import { FunctionComponent } from "react";
 import useStudioStore from "@/store/studio";
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function EditorPage() {
   // return <AppEditor />;
@@ -39,10 +40,14 @@ const NodePropsWrapper: FunctionComponent = () => {
   // );
   const node = useStudioStore((state) => state.selected);
   return node ? (
-    <div className="fixed right-5 top-5 bottom-5 w-80 bg-black">
+    <div className="fixed right-5 top-5 bottom-5 w-80 rounded-xl border bg-background">
+      {/* <Card className="h-full">
+        <CardContent> */}
       <NodeProps nodeId={node.id!} />
+      {/* </CardContent>
+      </Card> */}
     </div>
   ) : (
-    <div></div>
+    <></>
   );
 };
