@@ -1,6 +1,8 @@
+type NodePositionAttribute = "absolute" | "relative" | "fixed" | "sticky";
+
 interface PositionProps {
   // position
-  position?: "absolute" | "relative" | "fixed" | "sticky";
+  position?: NodePositionAttribute;
 
   top?: number | null;
   left?: number | null;
