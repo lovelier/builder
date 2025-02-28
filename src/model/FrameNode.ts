@@ -17,6 +17,9 @@ interface PositionProps {
   zIndex?: number;
 }
 
+type NodeGridItemHorizontalAlignment = "start" | "center" | "end";
+type NodeGridItemVerticalAlignment = "start" | "center" | "end";
+
 interface SizeProps {
   aspectRatio?: number;
 
@@ -38,8 +41,8 @@ interface SizeProps {
 
   gridItemFillCellWidth?: boolean;
   gridItemFillCellHeight?: boolean;
-  gridItemHorizontalAlignment?: "start" | "center" | "end";
-  gridItemVerticalAlignment?: "start" | "center" | "end";
+  gridItemHorizontalAlignment?: NodeGridItemHorizontalAlignment;
+  gridItemVerticalAlignment?: NodeGridItemVerticalAlignment;
 }
 
 interface StyleProps {
