@@ -28,10 +28,10 @@ interface SizeProps {
   widthType?: number; // 0-fixed, 1-relative, 2-fit-content, 3-fill
   heightType?: number; // 0-fixed, 1-relative, 2-fit-content, 3-fill, 4-viewport
 
-  minWidth?: number | string;
-  maxWidth?: number | string;
-  minHeight?: number | string;
-  maxHeight?: number | string;
+  minWidth?: string;
+  maxWidth?: string;
+  minHeight?: string;
+  maxHeight?: string;
 
   intrinsicWidth?: number;
   intrinsicHeight?: number;

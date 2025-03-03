@@ -1,13 +1,344 @@
-function Section({ title, children, ...props }: React.ComponentProps<"div">) {
-  return <div></div>;
+import * as React from "react";
+import { Tabs, TabsList, TabsTrigger } from "./ui/tabs";
+import { TextField } from "./textfield";
+import { Button } from "./ui/button";
+import { Slider } from "./ui/slider";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
+
+type TKey = keyof FrameNode | `__${keyof FrameNode}`;
+type TProps = { [K in TKey]?: any };
+type TControls = { [K in TKey]?: ControlTypeProps };
+
+type TOnValueChange = (key: TKey, value: number | string | boolean) => void;
+
+enum ControlType {
+  Boolean,
+  //   Color,
+  //   Date,
+  Enum,
+  //   Font,
+  Number,
+  //   Object,
+  Couple,
+  String,
+  //   Fill,
+  //   File,
+  //   EventHandler,
 }
 
-Section.Header = ({ ...props }: React.ComponentProps<"div">) => {
-  return <div></div>;
+export interface ControlTypeProps {
+  type: ControlType;
+  title: string;
+  description?: string;
+  hidden?: (props: TProps) => boolean;
+  defaultValue?: number | string | boolean;
+
+  // ControlType.Number
+  min?: number;
+  max?: number;
+  unit?: string;
+  step?: number;
+  displayStepper?: boolean;
+
+  // ControlType.Enum
+  displaySegmentedControl?: boolean;
+  segmentedControlDirection?: "horizontal" | "vertical";
+  options?: string[];
+  optionTitles?: string[];
+
+  // ControlType.File
+  allowedFileTypes?: string[];
+
+  // ControlType.String
+  placeholder?: string;
+
+  // ControlType.Object
+  buttonTitle?: string;
+  icon?: string;
+  // ControlType.Object / Couple
+  controls?: TControls;
+
+  // ControlType.Boolean
+  enabledTitle?: string;
+  disabledTitle?: string;
+}
+
+export interface ControlHeaderProps {
+  title: string;
+}
+
+// 创建Context
+const ControlContext = React.createContext<{
+  props?: TProps;
+  onValueChange?: TOnValueChange;
+}>({});
+
+const ControlSection: React.FC<{
+  props: TProps;
+  header?: ControlHeaderProps;
+  controls?: TControls;
+  onValueChange?: TOnValueChange;
+  children?: React.ReactNode;
+}> = ({ props, header, controls, children, onValueChange }) => {
+  const contextValue = {
+    onValueChange,
+    props,
+  };
+
+  return (
+    <ControlContext.Provider value={contextValue}>
+      <div className="flex flex-col px-3 pb-1 select-none border-t border-t-gray-200">
+        {header && <ControlSectionHeader header={header} />}
+        {controls && <ControlSectionContent controls={controls} />}
+        {children}
+      </div>
+    </ControlContext.Provider>
+  );
 };
 
-Section.Item = ({ ...props }: React.ComponentProps<"div">) => {
-  return <div></div>;
+const ControlSectionHeader: React.FC<{
+  //   props: FrameNode;
+  header?: ControlHeaderProps;
+  children?: React.ReactNode;
+  onValueChange?: (props: TProps) => void;
+}> = ({ header, children }) => {
+  //   const { props } = React.useContext(ControlContext);
+  return (
+    <div className="flex flex-row justify-between items-center h-12 text-xs">
+      {header && <div>{header.title}</div>}
+      {children}
+    </div>
+  );
 };
 
-export { Section };
+const ControlSectionContent: React.FC<{
+  //   props: FrameNode;
+  controls?: TControls;
+  children?: React.ReactNode;
+}> = ({ controls, children }) => {
+  return (
+    <div className="flex flex-col pl-3 text-xs">
+      {controls &&
+        Object.keys(controls).map((key, index) => (
+          <ControlSectionItem
+            key={key}
+            prop={key as TKey}
+            // props={props}
+            control={controls[key as TKey]}
+          />
+        ))}
+      {children}
+    </div>
+  );
+};
+
+const ControlSectionItem: React.FC<{
+  prop?: TKey;
+  //   props?: FrameNode;
+  control?: ControlTypeProps;
+  children?: React.ReactNode;
+  //   onValueChange?: (props: FrameNode) => void;
+}> = ({ prop, control, children }) => {
+  const { props, onValueChange } = React.useContext(ControlContext);
+  const isHidden = props && control && control.hidden && control.hidden(props);
+  if (isHidden) return <></>;
+  return (
+    <div className="flex flex-row items-center h-9">
+      {control != undefined && props != undefined && prop != undefined && (
+        <>
+          <ControlSectionItemLabel title={control.title} />
+          <ControlSectionItemValue>
+            <ControlTypeComponent
+              prop={prop}
+              //   props={props}
+              control={control}
+              //   onValueChange={onValueChange}
+            />
+          </ControlSectionItemValue>
+        </>
+      )}
+      {children}
+    </div>
+  );
+};
+
+const ControlSectionItemLabel: React.FC<{ title: string }> = ({ title }) => (
+  <div className="flex-1/3 text-gray-500">{title}</div>
+);
+const ControlSectionItemValue: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => <div className="flex-2/3">{children}</div>;
+
+const ControlTypeComponent: React.FC<{
+  prop: TKey;
+  //   props: FrameNode;
+  control: ControlTypeProps;
+  //   onValueChange?: (props: FrameNode) => void;
+}> = ({ prop, control }) => {
+  const { props, onValueChange } = React.useContext(ControlContext);
+  if (props == undefined) return <></>;
+
+  // ControlType.Boolean
+  if (control.type == ControlType.Boolean) {
+    return (
+      <Tabs
+        value={`${props[prop] ?? control.defaultValue ?? false}`}
+        className="h-7 items-center justify-center"
+        onValueChange={(value) => onValueChange?.(prop, value == "true")}
+      >
+        <TabsList className="grid w-full grid-cols-2 p-0.5">
+          <TabsTrigger value="true" className="text-xs">
+            {control.enabledTitle ?? "Yes"}
+          </TabsTrigger>
+          <TabsTrigger value="false" className="text-xs">
+            {control.disabledTitle ?? "No"}
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+    );
+  }
+
+  // ControlType.Number
+  if (control.type == ControlType.Number) {
+    const val = props[prop] ?? control.defaultValue ?? control.min ?? 0;
+    return (
+      <div className="flex flex-row justify-center items-center gap-1 text-xs">
+        <TextField
+          className="text-xs md:text-xs h-7 px-1.5 flex-1/2"
+          type={`${control.unit ? "number" : "text"}`}
+          value={`${val}${control.unit ?? ""}`}
+          onValueChange={(value) =>
+            onValueChange?.(prop, value == "" ? 0 : parseInt(value))
+          }
+        />
+        {control.displayStepper ? (
+          <div className="flex-1/2 grid grid-cols-2 p-0.5">
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-none rounded-l-sm h-7 grow"
+              onClick={() =>
+                onValueChange?.(
+                  prop,
+                  Math.max(
+                    val - (control.step ?? 1),
+                    control.min ?? Number.NEGATIVE_INFINITY
+                  )
+                )
+              }
+            >
+              -
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-none rounded-r-sm h-7"
+              onClick={() =>
+                onValueChange?.(
+                  prop,
+                  Math.min(
+                    val + (control.step ?? 1),
+                    control.min ?? Number.POSITIVE_INFINITY
+                  )
+                )
+              }
+            >
+              +
+            </Button>
+          </div>
+        ) : (
+          control.min != undefined &&
+          control.max != undefined && (
+            <Slider
+              className="flex-1/2 **:data-[slot=slider-thumb]:size-3  **:data-[slot=slider-thumb]:border-primary/50 **:data-[slot=slider-range]:bg-primary/50"
+              value={[
+                props[prop] ??
+                  (control.defaultValue as number) ??
+                  control.min ??
+                  0,
+              ]}
+              max={control.max}
+              min={control.min}
+              step={control.step}
+            />
+          )
+        )}
+      </div>
+    );
+  }
+
+  // ControlType.Enum
+  if (control.type == ControlType.Enum) {
+    return (
+      <Select
+        value={
+          props[prop]?.toString() ??
+          (control.defaultValue as string) ??
+          control.options![0]
+        }
+        onValueChange={(value) => onValueChange?.(prop, value)}
+      >
+        <SelectTrigger className="text-xs text-nowrap overflow-hidden h-7 px-1.5">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent position="item-aligned">
+          {control.options?.map((item, index) => (
+            <SelectItem key={`pos_${item}`} className="text-xs" value={item}>
+              {control.optionTitles ? control.optionTitles[index] : item}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    );
+  }
+
+  // ControlType.String
+  if (control.type == ControlType.String) {
+    return (
+      <TextField
+        className="text-xs md:text-xs h-7 px-1.5"
+        type="text"
+        value={props[prop] ?? (control.defaultValue as string) ?? ""}
+        placeholder={control.placeholder}
+        onValueChange={(value) => onValueChange?.(prop, value)}
+      />
+    );
+  }
+
+  // ControlType.Couple
+  if (control.type == ControlType.Couple && control.controls) {
+    return (
+      <div className="flex flex-row justify-center items-center gap-1 text-xs">
+        {Object.keys(control.controls).map((key, index) => {
+          if (index > 1) return;
+          return (
+            <div className="flex-1/2" key={key}>
+              <ControlTypeComponent
+                prop={key as TKey}
+                // props={props}
+                control={control.controls![key as TKey]!}
+                // onValueChange={onValueChange}
+              />
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+};
+
+export {
+  ControlType,
+  ControlSection,
+  ControlSectionHeader,
+  ControlSectionContent,
+  ControlSectionItem,
+  ControlSectionItemLabel,
+  ControlSectionItemValue,
+};
