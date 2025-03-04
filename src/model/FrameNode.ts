@@ -124,21 +124,26 @@ interface StyleProps {
   borderLeft?: number;
 }
 
+type NodeLayoutType = "stack" | "grid";
+type NodeLayoutStackAlignment = "start" | "center" | "end";
+type NodeLayoutStackDirection = "horizontal" | "vertical";
+type NodeLayoutStackDistribution =
+  | "start"
+  | "center"
+  | "end"
+  | "space-between"
+  | "space-around"
+  | "space-evenly";
+
 interface LayoutProps {
   // layout
-  layout?: "stack" | "grid";
+  layout?: NodeLayoutType;
   gap?: number;
 
   // stack
-  stackAlignment?: "start" | "center" | "end";
-  stackDirection?: "horizontal" | "vertical";
-  stackDistribution?:
-    | "start"
-    | "center"
-    | "end"
-    | "space-between"
-    | "space-around"
-    | "space-evenly";
+  stackAlignment?: NodeLayoutStackAlignment;
+  stackDirection?: NodeLayoutStackDirection;
+  stackDistribution?: NodeLayoutStackDistribution;
   stackWrapEnabled?: boolean;
 
   // grid

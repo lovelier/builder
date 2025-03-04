@@ -50,7 +50,7 @@ export interface ControlTypeProps {
   displaySegmentedControl?: boolean;
   segmentedControlDirection?: "horizontal" | "vertical";
   options?: string[];
-  optionTitles?: string[];
+  optionTitles?: (string | React.ReactNode)[];
 
   // ControlType.File
   allowedFileTypes?: string[];
@@ -65,8 +65,8 @@ export interface ControlTypeProps {
   controls?: TControls;
 
   // ControlType.Boolean
-  enabledTitle?: string;
-  disabledTitle?: string;
+  enabledTitle?: string | React.ReactNode;
+  disabledTitle?: string | React.ReactNode;
 }
 
 export interface ControlHeaderProps {
@@ -110,7 +110,7 @@ const ControlSectionHeader: React.FC<{
 }> = ({ header, children }) => {
   //   const { props } = React.useContext(ControlContext);
   return (
-    <div className="flex flex-row justify-between items-center h-12 text-xs">
+    <div className="flex flex-row justify-between items-center h-12 text-xs font-semibold">
       {header && <div>{header.title}</div>}
       {children}
     </div>
@@ -256,7 +256,7 @@ const ControlTypeComponent: React.FC<{
           control.min != undefined &&
           control.max != undefined && (
             <Slider
-              className="flex-1/2 **:data-[slot=slider-thumb]:size-3  **:data-[slot=slider-thumb]:border-primary/50 **:data-[slot=slider-range]:bg-primary/50"
+              className="flex-1/2 **:data-[slot=slider-track]:h-0.5 **:data-[slot=slider-thumb]:size-2.5 **:data-[slot=slider-thumb]:border-primary/50 **:data-[slot=slider-range]:bg-primary/50"
               value={[
                 props[prop] ??
                   (control.defaultValue as number) ??
@@ -266,6 +266,7 @@ const ControlTypeComponent: React.FC<{
               max={control.max}
               min={control.min}
               step={control.step}
+              onValueChange={(value) => onValueChange?.(prop, value[0])}
             />
           )
         )}
@@ -274,7 +275,39 @@ const ControlTypeComponent: React.FC<{
   }
 
   // ControlType.Enum
-  if (control.type == ControlType.Enum) {
+  if (control.type == ControlType.Enum && control.options) {
+    if (control.displaySegmentedControl) {
+      return (
+        <Tabs
+          orientation={control.segmentedControlDirection}
+          value={`${
+            props[prop] ?? control.defaultValue ?? control.options![0]
+          }`}
+          className="h-7 items-center justify-center"
+          onValueChange={(value) => onValueChange?.(prop, value)}
+        >
+          <TabsList
+            className="grid w-full p-0.5"
+            style={{
+              gridTemplateColumns: `repeat(${control.options.length}, minmax(0, 1fr))`,
+            }}
+          >
+            {control.options?.map((item, index) => (
+              <TabsTrigger
+                key={item}
+                value={item}
+                className="text-xs [&_svg:not([class*='size-'])]:size-min before:h-4 after:h-4"
+              >
+                {control.optionTitles
+                  ? control.optionTitles[index] ?? item
+                  : item}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+      );
+    }
+
     return (
       <Select
         value={
@@ -290,7 +323,9 @@ const ControlTypeComponent: React.FC<{
         <SelectContent position="item-aligned">
           {control.options?.map((item, index) => (
             <SelectItem key={`pos_${item}`} className="text-xs" value={item}>
-              {control.optionTitles ? control.optionTitles[index] : item}
+              {control.optionTitles
+                ? control.optionTitles[index] ?? item
+                : item}
             </SelectItem>
           ))}
         </SelectContent>
@@ -315,8 +350,20 @@ const ControlTypeComponent: React.FC<{
   if (control.type == ControlType.Couple && control.controls) {
     return (
       <div className="flex flex-row justify-center items-center gap-1 text-xs">
-        {Object.keys(control.controls).map((key, index) => {
-          if (index > 1) return;
+        {Object.keys(
+          Object.entries(control.controls).reduce<TControls>(
+            (acc, [key, value]) => {
+              if (
+                Object.keys(acc).length < 2 &&
+                (!value.hidden || !value.hidden(props))
+              ) {
+                acc[key as TKey] = value;
+              }
+              return acc;
+            },
+            {}
+          )
+        ).map((key, index) => {
           return (
             <div className="flex-1/2" key={key}>
               <ControlTypeComponent

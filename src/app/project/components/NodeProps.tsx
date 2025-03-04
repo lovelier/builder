@@ -30,6 +30,135 @@ import {
   ControlTypeProps,
 } from "@/components/property-section";
 
+const DirHorIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+    <path
+      d="M 2 7.75 L 14 7.75"
+      fill="transparent"
+      strokeWidth="1.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    ></path>
+    <path
+      d="M 4 5 L 1 7.75 L 4 10.5"
+      fill="transparent"
+      strokeWidth="1.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    ></path>
+    <path
+      d="M 12 5 L 15 7.75 L 12 10.5"
+      fill="transparent"
+      strokeWidth="1.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    ></path>
+  </svg>
+);
+const DirVetIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+    <path
+      d="M 7.75 3 L 7.75 13"
+      fill="transparent"
+      strokeWidth="1.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    ></path>
+    <path
+      d="M 10.5 5 L 7.75 2.5 L 5 5"
+      fill="transparent"
+      strokeWidth="1.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    ></path>
+    <path
+      d="M 10.5 11 L 7.75 13.5 L 5 11"
+      fill="transparent"
+      strokeWidth="1.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    ></path>
+  </svg>
+);
+const AlignTopIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="10">
+    <path
+      d="M 0 0.75 C 0 0.336 0.336 0 0.75 0 L 13.25 0 C 13.664 0 14 0.336 14 0.75 L 14 0.75 C 14 1.164 13.664 1.5 13.25 1.5 L 0.75 1.5 C 0.336 1.5 0 1.164 0 0.75 Z"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M 4 5 C 4 3.895 4.895 3 6 3 L 8 3 C 9.105 3 10 3.895 10 5 L 10 8 C 10 9.105 9.105 10 8 10 L 6 10 C 4.895 10 4 9.105 4 8 Z"
+      fill="currentColor"
+    ></path>
+  </svg>
+);
+const AlignCenterIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="14">
+    <path
+      d="M 0 6.75 C 0 6.336 0.336 6 0.75 6 L 15.25 6 C 15.664 6 16 6.336 16 6.75 L 16 6.75 C 16 7.164 15.664 7.5 15.25 7.5 L 0.75 7.5 C 0.336 7.5 0 7.164 0 6.75 Z"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M 5 3.5 C 5 2.395 5.895 1.5 7 1.5 L 9 1.5 C 10.105 1.5 11 2.395 11 3.5 L 11 10 C 11 11.105 10.105 12 9 12 L 7 12 C 5.895 12 5 11.105 5 10 Z"
+      fill="currentColor"
+    ></path>
+  </svg>
+);
+const AlignBottomIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="10">
+    <path
+      d="M 0 9.25 C 0 8.836 0.336 8.5 0.75 8.5 L 13.25 8.5 C 13.664 8.5 14 8.836 14 9.25 L 14 9.25 C 14 9.664 13.664 10 13.25 10 L 0.75 10 C 0.336 10 0 9.664 0 9.25 Z"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M 4 2 C 4 0.895 4.895 0 6 0 L 8 0 C 9.105 0 10 0.895 10 2 L 10 5 C 10 6.105 9.105 7 8 7 L 6 7 C 4.895 7 4 6.105 4 5 Z"
+      fill="currentColor"
+    ></path>
+  </svg>
+);
+const AlignLeftIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="12">
+    <path
+      d="M 0 0.75 C 0 0.336 0.336 0 0.75 0 L 0.75 0 C 1.164 0 1.5 0.336 1.5 0.75 L 1.5 11.25 C 1.5 11.664 1.164 12 0.75 12 L 0.75 12 C 0.336 12 0 11.664 0 11.25 Z"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M 3 5 C 3 3.895 3.895 3 5 3 L 9 3 C 10.105 3 11 3.895 11 5 L 11 7 C 11 8.105 10.105 9 9 9 L 5 9 C 3.895 9 3 8.105 3 7 Z"
+      fill="currentColor"
+    ></path>
+  </svg>
+);
+const AlignMiddleIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12">
+    <path
+      d="M 6 0.75 C 6 0.336 6.336 0 6.75 0 L 6.75 0 C 7.164 0 7.5 0.336 7.5 0.75 L 7.5 11.25 C 7.5 11.664 7.164 12 6.75 12 L 6.75 12 C 6.336 12 6 11.664 6 11.25 Z"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M 1.5 5 C 1.5 3.895 2.395 3 3.5 3 L 10 3 C 11.105 3 12 3.895 12 5 L 12 7 C 12 8.105 11.105 9 10 9 L 3.5 9 C 2.395 9 1.5 8.105 1.5 7 Z"
+      fill="currentColor"
+    ></path>
+  </svg>
+);
+const AlignRightIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12">
+    <path
+      d="M 10 0.75 C 10 0.336 10.336 0 10.75 0 L 10.75 0 C 11.164 0 11.5 0.336 11.5 0.75 L 11.5 11.25 C 11.5 11.664 11.164 12 10.75 12 L 10.75 12 C 10.336 12 10 11.664 10 11.25 Z"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M 0.5 5 C 0.5 3.895 1.395 3 2.5 3 L 6.5 3 C 7.605 3 8.5 3.895 8.5 5 L 8.5 7 C 8.5 8.105 7.605 9 6.5 9 L 2.5 9 C 1.395 9 0.5 8.105 0.5 7 Z"
+      fill="currentColor"
+    ></path>
+  </svg>
+);
+
 export default function NodeProps(props: { nodeId: string }) {
   const node = useProjectStore((state) => getNodeById(state, props.nodeId));
 
@@ -38,8 +167,8 @@ export default function NodeProps(props: { nodeId: string }) {
       <PositionView nodeId={props.nodeId} />
       <SizeView nodeId={props.nodeId} />
       <LayoutView nodeId={props.nodeId} />
-      <EffectsView nodeId={props.nodeId} />
-      <OverlaysView nodeId={props.nodeId} />
+      {/* <EffectsView nodeId={props.nodeId} />
+      <OverlaysView nodeId={props.nodeId} /> */}
       <StylesView nodeId={props.nodeId} />
       <TransformsView nodeId={props.nodeId} />
       <ComponentView nodeId={props.nodeId} />
@@ -375,7 +504,14 @@ const SizeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
               others["height"] = (value as number) / props.aspectRatio;
             else others["width"] = (value as number) * props.aspectRatio;
           }
-        } else if (key == "__minWidth") {
+        } else if (
+          key == "__minWidth" ||
+          key == "__maxWidth" ||
+          key == "__minHeight" ||
+          key == "__maxHeight"
+        ) {
+          // value = undefined;
+          return;
         }
         updateNode(nodeId, { [key]: value, ...others });
       }}
@@ -518,95 +654,184 @@ const SizeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
 };
 
 const LayoutView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
-  //   <SectionWrapper title="Layout">123</SectionWrapper>
-  const controls: Record<string, ControlTypeProps> = {
-    id: {
-      type: ControlType.Boolean,
-      title: "ID",
-    },
-    width: {
-      type: ControlType.Number,
-      title: "Width",
-      min: 0,
-      max: 100,
-      step: 0.5,
-      displayStepper: true,
-      defaultValue: 50,
-      unit: "%",
-    },
-    height: {
-      type: ControlType.Couple,
-      title: "Height",
-      controls: {
-        height: {
-          type: ControlType.Number,
-          title: "Height",
-          min: 0,
-          defaultValue: 100,
-        },
-        heightType: {
-          type: ControlType.Enum,
-          title: "Height Type",
-          options: ["0", "1", "2", "3", "4"],
-          optionTitles: [
-            "Fixed",
-            "Relative",
-            "Fit Content",
-            "Fill",
-            "Viewport",
-          ],
-        },
-      },
-    },
-    parentid: {
-      type: ControlType.String,
-      title: "Parent Id",
-      placeholder: "placeholder",
-      defaultValue: nodeId,
-    },
-  };
-
-  return (
-    <ControlSection
-      header={{ title: "Layout" }}
-      props={{ id: "1", width: 5, height: 10, heightType: 0, parentid: "2" }}
-      controls={controls}
-    />
-  );
-};
-
-const EffectsView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
   const props = useProjectStore((state) => {
     var node = getNodeById(state, nodeId)!;
     return {
-      position: node.position ?? "relative",
-      top: node.top,
-      left: node.left,
-      right: node.right,
-      bottom: node.bottom,
-      centerAnchorX: node.centerAnchorX,
-      centerAnchorY: node.centerAnchorY,
-      constraintsLocked: node.constraintsLocked,
-      positionStickyTop: node.positionStickyTop ?? 0,
-      zIndex: node.zIndex,
+      // layout
+      layout: node.layout,
+      gap: node.gap,
+
+      // stack
+      stackAlignment: node.stackAlignment,
+      stackDirection: node.stackDirection,
+      stackDistribution: node.stackDistribution,
+      stackWrapEnabled: node.stackWrapEnabled,
+
+      // grid
+      gridRowCount: node.gridRowCount,
+      gridColumnCount: node.gridColumnCount,
+      gridAlignment: node.gridAlignment,
+      gridColumnWidthType: node.gridColumnWidthType,
+      gridColumnWidth: node.gridColumnWidth,
+      gridColumnMinWidth: node.gridColumnMinWidth,
+      gridRowHeightType: node.gridRowHeightType,
+      gridRowHeight: node.gridRowHeight,
+
+      // padding
+      padding: node.padding,
+      paddingPerSide: node.paddingPerSide,
+      paddingTop: node.paddingTop,
+      paddingRight: node.paddingRight,
+      paddingBottom: node.paddingBottom,
+      paddingLeft: node.paddingLeft,
     };
   });
 
   const updateNode = useProjectStore((state) => state.updateNode);
 
   const controls: Record<string, ControlTypeProps> = {
-    position: {
+    layout: {
       type: ControlType.Enum,
       title: "Type",
-      options: ["absolute", "relative", "fixed", "sticky"],
-      optionTitles: ["Absolute", "Relative", "Fixed", "Sticky"],
+      options: ["stack", "grid"],
+      optionTitles: ["Stack", "Grid"],
+      displaySegmentedControl: true,
     },
-    positionStickyTop: {
+    stackDirection: {
+      type: ControlType.Enum,
+      title: "Direction",
+      options: ["horizontal", "vertical"],
+      optionTitles: [DirHorIcon, DirVetIcon],
+      displaySegmentedControl: true,
+      hidden: (props) => props.layout == "grid",
+    },
+    stackDistribution: {
+      type: ControlType.Enum,
+      title: "Distribute",
+      options: [
+        "start",
+        "center",
+        "end",
+        "space-between",
+        "space-around",
+        "space-evenly",
+      ],
+      optionTitles: [
+        "Start",
+        "Center",
+        "End",
+        "Space Between",
+        "Space Around",
+        "Space Evenly",
+      ],
+      hidden: (props) => props.layout == "grid",
+    },
+    stackAlignment: {
+      type: ControlType.Enum,
+      title: "Align",
+      options: ["start", "center", "end"],
+      optionTitles:
+        props.stackDirection == "vertical"
+          ? [AlignLeftIcon, AlignMiddleIcon, AlignRightIcon]
+          : [AlignTopIcon, AlignCenterIcon, AlignBottomIcon],
+      displaySegmentedControl: true,
+      hidden: (props) => props.layout == "grid",
+    },
+    stackWrapEnabled: {
+      type: ControlType.Boolean,
+      title: "Wrap",
+      defaultValue: props.stackWrapEnabled ?? false,
+      hidden: (props) => props.layout == "grid",
+    },
+
+    __gridColumnCount: {
+      type: ControlType.Boolean,
+      title: "Columns Type",
+      enabledTitle: "Auto",
+      disabledTitle: "Fixed",
+      defaultValue: props.gridColumnCount == "auto-fill",
+      hidden: (props) => props.layout != "grid",
+    },
+    gridColumnCount: {
       type: ControlType.Number,
-      title: "Sticky Top",
+      title: "Columns",
+      min: 1,
       displayStepper: true,
-      defaultValue: props.positionStickyTop,
-      hidden: (props) => props.position != "sticky",
+      hidden: (props) =>
+        props.layout != "grid" || props.gridColumnCount == "auto-fill",
+    },
+    gridRowCount: {
+      type: ControlType.Number,
+      title: "Rows",
+      min: 0,
+      displayStepper: true,
+      hidden: (props) =>
+        props.layout != "grid" || props.gridColumnCount == "auto-fill",
+    },
+    gridColumnWidth: {
+      type: ControlType.Couple,
+      title: "Width",
+      controls: {
+        gridColumnWidth: {
+          type: ControlType.Number,
+          title: "",
+          min: 1,
+          hidden: (props) =>
+            props.layout != "grid" || props.gridColumnWidthType == "minmax",
+        },
+        gridColumnMinWidth: {
+          type: ControlType.Number,
+          title: "",
+          min: 1,
+          hidden: (props) =>
+            props.layout != "grid" || props.gridColumnWidthType != "minmax",
+        },
+        gridColumnWidthType: {
+          type: ControlType.Enum,
+          title: "",
+          options: ["minmax", "fixed"],
+          optionTitles: ["Minmax", "Fixed"],
+        },
+      },
+    },
+    gridRowHeight: {
+      type: ControlType.Couple,
+      title: "Height",
+      controls: {
+        gridRowHeight: {
+          type: ControlType.Number,
+          title: "",
+          min: 1,
+          defaultValue: 200,
+        },
+        gridRowHeightType: {
+          type: ControlType.Enum,
+          title: "",
+          options: ["fixed", "auto", "fit"],
+          optionTitles: ["Fixed", "Fill Container", "Fit Content"],
+        },
+      },
+      hidden: (props) =>
+        props.layout != "grid" ||
+        props.gridRowHeightType == "auto" ||
+        props.gridRowHeightType == "fit",
+    },
+    gridRowHeightType: {
+      type: ControlType.Enum,
+      title: "Height",
+      options: ["fixed", "auto", "fit"],
+      optionTitles: ["Fixed", "Fill Container", "Fit Content"],
+      hidden: (props) =>
+        props.layout != "grid" ||
+        (props.gridRowHeightType != "auto" && props.gridRowHeightType != "fit"),
+    },
+    gap: {
+      type: ControlType.Number,
+      title: "Gap",
+      min: 0,
+      max: 100,
+      step: 1,
+      defaultValue: props.gap ?? 0,
     },
   };
 
@@ -617,15 +842,38 @@ const EffectsView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       controls={controls}
       onValueChange={(key, value) => {
         console.log("onvaluechanged:", { [key]: value });
+        if (key == "__gridColumnCount") {
+          key = "gridColumnCount";
+          if (value) {
+            value = "auto-fill";
+          } else {
+            value = 3;
+          }
+        }
         updateNode(nodeId, { [key]: value });
       }}
-    />
+    >
+      {/* <ControlSectionContent>
+            <ControlSectionItem>
+              <ControlSectionItemLabel
+                title={`${
+                  props.minWidth != undefined ||
+                  props.maxWidth != undefined ||
+                  props.minHeight != undefined ||
+                  props.maxHeight != undefined
+                    ? ""
+                    : "Min Max"
+                }`}
+              />
+              <ControlSectionItemValue>
+                <div></div>
+              </ControlSectionItemValue>
+            </ControlSectionItem>
+          </ControlSectionContent> */}
+    </ControlSection>
   );
 };
 
-const OverlaysView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => (
-  <SectionWrapper title="Overlays">123</SectionWrapper>
-);
 const StylesView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => (
   <SectionWrapper title="Styles">123</SectionWrapper>
 );
@@ -635,31 +883,3 @@ const TransformsView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => (
 const ComponentView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => (
   <SectionWrapper title="Component">123</SectionWrapper>
 );
-
-// const InputWrapper: FunctionComponent<{
-//   type: HTMLInputTypeAttribute;
-//   value: string;
-//   onValueChange: (value: string) => void;
-// }> = ({ value, type, onValueChange }) => {
-//   const [val, setVal] = useState(value);
-//   // 缓存val值，用于触发hook
-//   const [cache, setCache] = useState(value);
-
-//   useEffect(() => {
-//     console.log("effect", cache, val, value);
-//     setVal(value);
-//   }, [value, cache]);
-
-//   return (
-//     <Input
-//       className="text-xs md:text-xs h-7 px-1.5"
-//       value={val}
-//       type={type}
-//       onBlur={(e) => {
-//         setCache(val == cache ? Math.random().toString() : val);
-//         onValueChange(val);
-//       }}
-//       onChange={(e) => setVal(e.target.value)}
-//     />
-//   );
-// };
