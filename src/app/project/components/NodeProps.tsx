@@ -833,6 +833,70 @@ const LayoutView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       step: 1,
       defaultValue: props.gap ?? 0,
     },
+    // padding: {
+    //   type: ControlType.Number,
+    //   title: "value",
+    //   min: 0,
+    //   hidden: (props) => true,
+    // },
+    // paddingPerSide:{
+    //     type: ControlType.Boolean,
+    //     title: "perside",
+    //     defaultValue: props.paddingPerSide ?? false,
+    //   },
+    //   paddingTop:{
+    //     type: ControlType.Number,
+    //     title: "top",
+    //     min: 0,
+    //   },
+    //   paddingLeft:{
+    //     type: ControlType.Number,
+    //     title: "left",
+    //     min: 0,
+    //   },
+    padding: {
+      type: ControlType.Edge,
+      title: "Padding",
+      edges: {
+        value: {
+          key: "padding",
+          type: ControlType.Number,
+          title: "value",
+          min: 0,
+          hidden: (props) => true,
+        },
+        perSide: {
+          key: "paddingPerSide",
+          type: ControlType.Boolean,
+          title: "perside",
+          defaultValue: props.paddingPerSide ?? false,
+        },
+        top: {
+          key: "paddingTop",
+          type: ControlType.Number,
+          title: "top",
+          min: 0,
+        },
+        left: {
+          key: "paddingLeft",
+          type: ControlType.Number,
+          title: "left",
+          min: 0,
+        },
+        right: {
+          key: "paddingRight",
+          type: ControlType.Number,
+          title: "right",
+          min: 0,
+        },
+        bottom: {
+          key: "paddingBottom",
+          type: ControlType.Number,
+          title: "bottom",
+          min: 0,
+        },
+      },
+    },
   };
 
   return (

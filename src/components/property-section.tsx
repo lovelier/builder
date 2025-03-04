@@ -11,9 +11,13 @@ import {
   SelectValue,
 } from "./ui/select";
 
+type Concrete<T extends ControlTypeProps> = Required<Pick<T, "key">> &
+  Omit<T, "key">;
+
 type TKey = keyof FrameNode | `__${keyof FrameNode}`;
+type TValue = string | number | boolean;
 type TProps = { [K in TKey]?: any };
-type TControls = { [K in TKey]?: ControlTypeProps };
+type TControls = { [K in TKey]?: ControlTypeProps<ControlType, K, TValue> };
 
 type TOnValueChange = (key: TKey, value: number | string | boolean) => void;
 
@@ -30,14 +34,20 @@ enum ControlType {
   //   Fill,
   //   File,
   //   EventHandler,
+  Edge,
 }
 
-export interface ControlTypeProps {
-  type: ControlType;
+export interface ControlTypeProps<
+  T extends ControlType = ControlType,
+  K extends TKey = TKey,
+  V extends TValue = TValue
+> {
+  type: T;
   title: string;
+  key?: K;
+  defaultValue?: V;
   description?: string;
   hidden?: (props: TProps) => boolean;
-  defaultValue?: number | string | boolean;
 
   // ControlType.Number
   min?: number;
@@ -67,6 +77,16 @@ export interface ControlTypeProps {
   // ControlType.Boolean
   enabledTitle?: string | React.ReactNode;
   disabledTitle?: string | React.ReactNode;
+
+  // ControlType.Edge
+  edges?: {
+    value: Concrete<ControlTypeProps<ControlType.Number, TKey, number>>;
+    perSide: Concrete<ControlTypeProps<ControlType.Boolean, TKey, boolean>>;
+    top: Concrete<ControlTypeProps<ControlType.Number, TKey, number>>;
+    left: Concrete<ControlTypeProps<ControlType.Number, TKey, number>>;
+    right: Concrete<ControlTypeProps<ControlType.Number, TKey, number>>;
+    bottom: Concrete<ControlTypeProps<ControlType.Number, TKey, number>>;
+  };
 }
 
 export interface ControlHeaderProps {
@@ -361,7 +381,7 @@ const ControlTypeComponent: React.FC<{
               }
               return acc;
             },
-            {}
+            {} as TControls
           )
         ).map((key, index) => {
           return (
@@ -375,6 +395,23 @@ const ControlTypeComponent: React.FC<{
             </div>
           );
         })}
+      </div>
+    );
+  }
+
+  // ControlType.Edge
+  if (control.type == ControlType.Edge && control.edges) {
+    return (
+      <div className="flex flex-col">
+        <div>
+          <ControlTypeComponent
+            prop={control.edges.value.key}
+            // props={props}
+            control={control.edges?.value}
+            // onValueChange={onValueChange}
+          />
+        </div>
+        <div>456</div>
       </div>
     );
   }
