@@ -10,16 +10,23 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
-
-type Concrete<T extends ControlTypeProps> = Required<Pick<T, "key">> &
-  Omit<T, "key">;
+import { cn } from "@/lib/utils";
+import {
+  EdgeSide,
+  IconEdgeAllSide,
+  IconEdgePerSide,
+} from "./icons/framer-edge";
 
 type TKey = keyof FrameNode | `__${keyof FrameNode}`;
 type TValue = string | number | boolean;
 type TProps = { [K in TKey]?: any };
-type TControls = { [K in TKey]?: ControlTypeProps<ControlType, K, TValue> };
+type TControls = { [K in TKey]?: ControlTypeProps<ControlType, TValue> };
 
-type TOnValueChange = (key: TKey, value: number | string | boolean) => void;
+type TOnValueChange = (
+  key: TKey,
+  value: number | string | boolean,
+  props?: TProps
+) => void;
 
 enum ControlType {
   Boolean,
@@ -39,12 +46,10 @@ enum ControlType {
 
 export interface ControlTypeProps<
   T extends ControlType = ControlType,
-  K extends TKey = TKey,
   V extends TValue = TValue
 > {
   type: T;
   title: string;
-  key?: K;
   defaultValue?: V;
   description?: string;
   hidden?: (props: TProps) => boolean;
@@ -77,17 +82,23 @@ export interface ControlTypeProps<
   // ControlType.Boolean
   enabledTitle?: string | React.ReactNode;
   disabledTitle?: string | React.ReactNode;
+  disabledFirst?: boolean;
 
   // ControlType.Edge
   edges?: {
-    value: Concrete<ControlTypeProps<ControlType.Number, TKey, number>>;
-    perSide: Concrete<ControlTypeProps<ControlType.Boolean, TKey, boolean>>;
-    top: Concrete<ControlTypeProps<ControlType.Number, TKey, number>>;
-    left: Concrete<ControlTypeProps<ControlType.Number, TKey, number>>;
-    right: Concrete<ControlTypeProps<ControlType.Number, TKey, number>>;
-    bottom: Concrete<ControlTypeProps<ControlType.Number, TKey, number>>;
+    value: ControlTypePropsWithKey<ControlType.Number, number>;
+    perSide: ControlTypePropsWithKey<ControlType.Boolean, boolean>;
+    top: ControlTypePropsWithKey<ControlType.Number, number>;
+    left: ControlTypePropsWithKey<ControlType.Number, number>;
+    right: ControlTypePropsWithKey<ControlType.Number, number>;
+    bottom: ControlTypePropsWithKey<ControlType.Number, number>;
   };
 }
+
+type ControlTypePropsWithKey<
+  T extends ControlType = ControlType,
+  V extends TValue = TValue
+> = ControlTypeProps<T, V> & { prop: TKey };
 
 export interface ControlHeaderProps {
   title: string;
@@ -95,9 +106,9 @@ export interface ControlHeaderProps {
 
 // 创建Context
 const ControlContext = React.createContext<{
-  props?: TProps;
-  onValueChange?: TOnValueChange;
-}>({});
+  props: TProps;
+  onValueCommit?: TOnValueChange;
+}>({ props: {} });
 
 const ControlSection: React.FC<{
   props: TProps;
@@ -107,7 +118,7 @@ const ControlSection: React.FC<{
   children?: React.ReactNode;
 }> = ({ props, header, controls, children, onValueChange }) => {
   const contextValue = {
-    onValueChange,
+    onValueCommit: onValueChange,
     props,
   };
 
@@ -123,7 +134,7 @@ const ControlSection: React.FC<{
 };
 
 const ControlSectionHeader: React.FC<{
-  //   props: FrameNode;
+  //   props: TProps;
   header?: ControlHeaderProps;
   children?: React.ReactNode;
   onValueChange?: (props: TProps) => void;
@@ -138,7 +149,7 @@ const ControlSectionHeader: React.FC<{
 };
 
 const ControlSectionContent: React.FC<{
-  //   props: FrameNode;
+  //   props: TProps;
   controls?: TControls;
   children?: React.ReactNode;
 }> = ({ controls, children }) => {
@@ -160,26 +171,34 @@ const ControlSectionContent: React.FC<{
 
 const ControlSectionItem: React.FC<{
   prop?: TKey;
-  //   props?: FrameNode;
+  //   props?: TProps;
   control?: ControlTypeProps;
   children?: React.ReactNode;
-  //   onValueChange?: (props: FrameNode) => void;
+  //   onValueChange?: (props: TProps) => void;
 }> = ({ prop, control, children }) => {
-  const { props, onValueChange } = React.useContext(ControlContext);
+  const { props, onValueCommit } = React.useContext(ControlContext);
   const isHidden = props && control && control.hidden && control.hidden(props);
   if (isHidden) return <></>;
   return (
-    <div className="flex flex-row items-center h-9">
+    <div className="flex flex-row">
       {control != undefined && props != undefined && prop != undefined && (
         <>
           <ControlSectionItemLabel title={control.title} />
           <ControlSectionItemValue>
-            <ControlTypeComponent
-              prop={prop}
-              //   props={props}
-              control={control}
-              //   onValueChange={onValueChange}
-            />
+            <div className="flex flex-col">
+              <ControlTypeComponent
+                prop={prop}
+                //   props={props}
+                control={control}
+                //   onValueChange={onValueChange}
+              />
+              {control.description && (
+                <div
+                  className="text-xs text-muted-foreground pt-1 pb-2.5"
+                  dangerouslySetInnerHTML={{ __html: control.description }}
+                ></div>
+              )}
+            </div>
           </ControlSectionItemValue>
         </>
       )}
@@ -189,7 +208,9 @@ const ControlSectionItem: React.FC<{
 };
 
 const ControlSectionItemLabel: React.FC<{ title: string }> = ({ title }) => (
-  <div className="flex-1/3 text-gray-500">{title}</div>
+  <div className="flex-1/3 text-gray-500 flex items-center h-9">
+    <div>{title}</div>
+  </div>
 );
 const ControlSectionItemValue: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -197,15 +218,56 @@ const ControlSectionItemValue: React.FC<{ children: React.ReactNode }> = ({
 
 const ControlTypeComponent: React.FC<{
   prop: TKey;
-  //   props: FrameNode;
+  //   props: TProps;
   control: ControlTypeProps;
-  //   onValueChange?: (props: FrameNode) => void;
-}> = ({ prop, control }) => {
-  const { props, onValueChange } = React.useContext(ControlContext);
+  onValueChange?: TOnValueChange;
+}> = ({ prop, control, onValueChange }) => {
+  return control.type == ControlType.Edge ? (
+    <ControlTypeComponentContent
+      prop={prop}
+      control={control}
+      onValueChange={onValueChange}
+    />
+  ) : (
+    <div className="flex flex-col items-stretch justify-center h-9">
+      <ControlTypeComponentContent
+        prop={prop}
+        control={control}
+        onValueChange={onValueChange}
+      />
+    </div>
+  );
+};
+
+const ControlTypeComponentContent: React.FC<{
+  prop: TKey;
+  //   props: TProps;
+  control: ControlTypeProps;
+  onValueChange?: TOnValueChange;
+}> = ({ prop, control, onValueChange }) => {
+  const { props, onValueCommit } = React.useContext(ControlContext);
   if (props == undefined) return <></>;
+
+  onValueChange ??= onValueCommit;
 
   // ControlType.Boolean
   if (control.type == ControlType.Boolean) {
+    const enabled = (
+      <TabsTrigger
+        value="true"
+        className="text-xs [&_svg:not([class*='size-'])]:size-min before:h-4 after:h-4"
+      >
+        {control.enabledTitle ?? "Yes"}
+      </TabsTrigger>
+    );
+    const disabled = (
+      <TabsTrigger
+        value="false"
+        className="text-xs [&_svg:not([class*='size-'])]:size-min before:h-4 after:h-4"
+      >
+        {control.disabledTitle ?? "No"}
+      </TabsTrigger>
+    );
     return (
       <Tabs
         value={`${props[prop] ?? control.defaultValue ?? false}`}
@@ -213,12 +275,8 @@ const ControlTypeComponent: React.FC<{
         onValueChange={(value) => onValueChange?.(prop, value == "true")}
       >
         <TabsList className="grid w-full grid-cols-2 p-0.5">
-          <TabsTrigger value="true" className="text-xs">
-            {control.enabledTitle ?? "Yes"}
-          </TabsTrigger>
-          <TabsTrigger value="false" className="text-xs">
-            {control.disabledTitle ?? "No"}
-          </TabsTrigger>
+          {control.disabledFirst ? disabled : enabled}
+          {control.disabledFirst ? enabled : disabled}
         </TabsList>
       </Tabs>
     );
@@ -237,44 +295,8 @@ const ControlTypeComponent: React.FC<{
             onValueChange?.(prop, value == "" ? 0 : parseInt(value))
           }
         />
-        {control.displayStepper ? (
-          <div className="flex-1/2 grid grid-cols-2 p-0.5">
-            <Button
-              variant="outline"
-              size="sm"
-              className="rounded-none rounded-l-sm h-7 grow"
-              onClick={() =>
-                onValueChange?.(
-                  prop,
-                  Math.max(
-                    val - (control.step ?? 1),
-                    control.min ?? Number.NEGATIVE_INFINITY
-                  )
-                )
-              }
-            >
-              -
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="rounded-none rounded-r-sm h-7"
-              onClick={() =>
-                onValueChange?.(
-                  prop,
-                  Math.min(
-                    val + (control.step ?? 1),
-                    control.min ?? Number.POSITIVE_INFINITY
-                  )
-                )
-              }
-            >
-              +
-            </Button>
-          </div>
-        ) : (
-          control.min != undefined &&
-          control.max != undefined && (
+        {control.displayStepper &&
+          (control.min != undefined && control.max != undefined ? (
             <Slider
               className="flex-1/2 **:data-[slot=slider-track]:h-0.5 **:data-[slot=slider-thumb]:size-2.5 **:data-[slot=slider-thumb]:border-primary/50 **:data-[slot=slider-range]:bg-primary/50"
               value={[
@@ -288,8 +310,42 @@ const ControlTypeComponent: React.FC<{
               step={control.step}
               onValueChange={(value) => onValueChange?.(prop, value[0])}
             />
-          )
-        )}
+          ) : (
+            <div className="flex-1/2 grid grid-cols-2 p-0.5">
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-none rounded-l-sm h-7 grow"
+                onClick={() =>
+                  onValueChange?.(
+                    prop,
+                    Math.max(
+                      val - (control.step ?? 1),
+                      control.min ?? Number.NEGATIVE_INFINITY
+                    )
+                  )
+                }
+              >
+                -
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-none rounded-r-sm h-7"
+                onClick={() =>
+                  onValueChange?.(
+                    prop,
+                    Math.min(
+                      val + (control.step ?? 1),
+                      control.max ?? Number.POSITIVE_INFINITY
+                    )
+                  )
+                }
+              >
+                +
+              </Button>
+            </div>
+          ))}
       </div>
     );
   }
@@ -402,19 +458,149 @@ const ControlTypeComponent: React.FC<{
   // ControlType.Edge
   if (control.type == ControlType.Edge && control.edges) {
     return (
-      <div className="flex flex-col">
-        <div>
+      <ControlEdge
+        control={control as { edges: typeof control.edges }}
+        // onValueChange={(prop, value) => console.log(prop, value)}
+      />
+    );
+  }
+};
+
+const ControlNumber: React.FC<{
+  prop: TKey;
+  props: TProps;
+  control: ControlTypeProps;
+  onValueChange?: TOnValueChange;
+  className?: string;
+  onFocus?: () => void;
+  onBlur?: () => void;
+}> = ({ props, prop, control, className, onValueChange, onFocus, onBlur }) => {
+  const val = props[prop] ?? control.defaultValue ?? control.min ?? 0;
+  return (
+    <TextField
+      className={cn("text-xs md:text-xs h-7 px-1.5 flex-1/2", className)}
+      type={`${control.unit ? "text" : "number"}`}
+      value={`${val}${control.unit ?? ""}`}
+      onBlur={() => onBlur?.()}
+      onFocus={() => onFocus?.()}
+      onValueChange={(value) =>
+        onValueChange?.(prop, value == "" ? 0 : parseInt(value))
+      }
+    />
+  );
+};
+
+const ControlEdge: React.FC<{
+  control: Required<Pick<ControlTypeProps, "edges">>;
+  //   onValueChange?: TOnValueChange;
+}> = ({ control }) => {
+  const { props, onValueCommit } = React.useContext(ControlContext);
+  const [side, setSide] = React.useState(EdgeSide.All);
+
+  React.useEffect(() => {
+    setSide(EdgeSide.All);
+  }, [props[control.edges.perSide.prop]]);
+
+  return (
+    <div className="flex flex-col justify-start">
+      <div className="flex flex-row justify-center items-center gap-1 text-xs">
+        <div className="flex-1/2">
           <ControlTypeComponent
-            prop={control.edges.value.key}
+            prop={control.edges.value.prop}
             // props={props}
             control={control.edges?.value}
+            onValueChange={(prop, value) => {
+              console.log("edge", value);
+              if (value != props[control.edges.value.prop]) {
+                onValueCommit?.(control.edges.value.prop, value, {
+                  [control.edges.perSide.prop]: false,
+                });
+              }
+            }}
+          />
+        </div>
+        <div className="flex-1/2">
+          <ControlTypeComponent
+            prop={control.edges.perSide.prop}
+            // props={props}
+            control={{
+              ...control.edges?.perSide,
+              enabledTitle: <IconEdgePerSide side={side} />,
+              disabledTitle: <IconEdgeAllSide />,
+              disabledFirst: true,
+            }}
             // onValueChange={onValueChange}
           />
         </div>
-        <div>456</div>
       </div>
-    );
-  }
+
+      {(props[control.edges.perSide.prop] ??
+        control.edges.perSide.defaultValue ??
+        false) && (
+        <div>
+          <div className="flex flex-col items-stretch justify-center h-9">
+            <div className="grid grid-cols-4 gap-[1px] pb-0.5">
+              <ControlNumber
+                props={props}
+                prop={control.edges.top.prop}
+                control={{
+                  defaultValue: props[control.edges.value.prop],
+                  ...control.edges.top,
+                }}
+                className="rounded-r-none text-center"
+                onFocus={() => setSide(EdgeSide.Top)}
+                onBlur={() => setSide(EdgeSide.All)}
+                onValueChange={onValueCommit}
+              />
+              <ControlNumber
+                props={props}
+                prop={control.edges.right.prop}
+                control={{
+                  defaultValue: props[control.edges.value.prop],
+                  ...control.edges.right,
+                }}
+                className="rounded-none text-center"
+                onFocus={() => setSide(EdgeSide.Right)}
+                onBlur={() => setSide(EdgeSide.All)}
+                onValueChange={onValueCommit}
+              />
+              <ControlNumber
+                props={props}
+                prop={control.edges.bottom.prop}
+                control={{
+                  defaultValue: props[control.edges.value.prop],
+                  ...control.edges.bottom,
+                }}
+                className="rounded-none text-center"
+                onFocus={() => setSide(EdgeSide.Bottom)}
+                onBlur={() => setSide(EdgeSide.All)}
+                onValueChange={onValueCommit}
+              />
+              <ControlNumber
+                props={props}
+                prop={control.edges.left.prop}
+                control={{
+                  defaultValue: props[control.edges.value.prop],
+                  ...control.edges.left,
+                }}
+                className="rounded-l-none text-center"
+                onFocus={() => setSide(EdgeSide.Left)}
+                onBlur={() => setSide(EdgeSide.All)}
+                onValueChange={onValueCommit}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-4 text-center text-[9px] py-0.5 text-muted-foreground">
+            <div>{control.edges.top.title ?? "T"}</div>
+            <div>{control.edges.right.title ?? "R"}</div>
+            <div>{control.edges.bottom.title ?? "B"}</div>
+            <div>{control.edges.left.title ?? "L"}</div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 };
 
 export {

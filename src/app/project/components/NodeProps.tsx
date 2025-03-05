@@ -29,6 +29,7 @@ import {
   ControlType,
   ControlTypeProps,
 } from "@/components/property-section";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const DirHorIcon = (
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">
@@ -163,16 +164,18 @@ export default function NodeProps(props: { nodeId: string }) {
   const node = useProjectStore((state) => getNodeById(state, props.nodeId));
 
   return (
-    <div className="flex flex-col gap-2 text-sm py-3">
-      <PositionView nodeId={props.nodeId} />
-      <SizeView nodeId={props.nodeId} />
-      <LayoutView nodeId={props.nodeId} />
-      {/* <EffectsView nodeId={props.nodeId} />
+    <ScrollArea className="h-full" scrollHideDelay={0} type="hover">
+      <div className="flex flex-col gap-2 text-sm py-3">
+        <PositionView nodeId={props.nodeId} />
+        <SizeView nodeId={props.nodeId} />
+        <LayoutView nodeId={props.nodeId} />
+        {/* <EffectsView nodeId={props.nodeId} />
       <OverlaysView nodeId={props.nodeId} /> */}
-      <StylesView nodeId={props.nodeId} />
-      <TransformsView nodeId={props.nodeId} />
-      <ComponentView nodeId={props.nodeId} />
-    </div>
+        <StylesView nodeId={props.nodeId} />
+        <TransformsView nodeId={props.nodeId} />
+        {/* <ComponentView nodeId={props.nodeId} /> */}
+      </div>
+    </ScrollArea>
   );
 }
 
@@ -212,7 +215,6 @@ const PositionView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       centerAnchorY: node.centerAnchorY,
       constraintsLocked: node.constraintsLocked,
       positionStickyTop: node.positionStickyTop ?? 0,
-      zIndex: node.zIndex,
     };
   });
 
@@ -239,9 +241,9 @@ const PositionView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       header={{ title: "Position" }}
       props={props}
       controls={controls}
-      onValueChange={(key, value) => {
+      onValueChange={(key, value, others) => {
         console.log("onvaluechanged:", { [key]: value });
-        updateNode(nodeId, { [key]: value });
+        updateNode(nodeId, { ...others, [key]: value });
       }}
     />
   );
@@ -493,9 +495,9 @@ const SizeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       header={{ title: "Size" }}
       props={props}
       controls={controls}
-      onValueChange={(key, value) => {
+      onValueChange={(key, value, others) => {
         console.log("onvaluechanged:", { [key]: value });
-        const others: FrameNode = {};
+        others ??= {};
         if (key == "widthType" || key == "heightType") {
           value = parseInt(value as string);
         } else if (key == "width" || key == "height") {
@@ -513,7 +515,7 @@ const SizeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
           // value = undefined;
           return;
         }
-        updateNode(nodeId, { [key]: value, ...others });
+        updateNode(nodeId, { ...others, [key]: value });
       }}
     >
       {/* <ControlSectionContent>
@@ -831,68 +833,47 @@ const LayoutView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       min: 0,
       max: 100,
       step: 1,
+      displayStepper: true,
       defaultValue: props.gap ?? 0,
     },
-    // padding: {
-    //   type: ControlType.Number,
-    //   title: "value",
-    //   min: 0,
-    //   hidden: (props) => true,
-    // },
-    // paddingPerSide:{
-    //     type: ControlType.Boolean,
-    //     title: "perside",
-    //     defaultValue: props.paddingPerSide ?? false,
-    //   },
-    //   paddingTop:{
-    //     type: ControlType.Number,
-    //     title: "top",
-    //     min: 0,
-    //   },
-    //   paddingLeft:{
-    //     type: ControlType.Number,
-    //     title: "left",
-    //     min: 0,
-    //   },
     padding: {
       type: ControlType.Edge,
       title: "Padding",
       edges: {
         value: {
-          key: "padding",
+          prop: "padding",
           type: ControlType.Number,
           title: "value",
           min: 0,
-          hidden: (props) => true,
         },
         perSide: {
-          key: "paddingPerSide",
+          prop: "paddingPerSide",
           type: ControlType.Boolean,
           title: "perside",
           defaultValue: props.paddingPerSide ?? false,
         },
         top: {
-          key: "paddingTop",
+          prop: "paddingTop",
           type: ControlType.Number,
-          title: "top",
+          title: "T",
           min: 0,
         },
         left: {
-          key: "paddingLeft",
+          prop: "paddingLeft",
           type: ControlType.Number,
-          title: "left",
+          title: "L",
           min: 0,
         },
         right: {
-          key: "paddingRight",
+          prop: "paddingRight",
           type: ControlType.Number,
-          title: "right",
+          title: "R",
           min: 0,
         },
         bottom: {
-          key: "paddingBottom",
+          prop: "paddingBottom",
           type: ControlType.Number,
-          title: "bottom",
+          title: "B",
           min: 0,
         },
       },
@@ -904,7 +885,7 @@ const LayoutView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       header={{ title: "Layout" }}
       props={props}
       controls={controls}
-      onValueChange={(key, value) => {
+      onValueChange={(key, value, others) => {
         console.log("onvaluechanged:", { [key]: value });
         if (key == "__gridColumnCount") {
           key = "gridColumnCount";
@@ -914,7 +895,7 @@ const LayoutView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
             value = 3;
           }
         }
-        updateNode(nodeId, { [key]: value });
+        updateNode(nodeId, { ...others, [key]: value });
       }}
     >
       {/* <ControlSectionContent>
@@ -938,12 +919,430 @@ const LayoutView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
   );
 };
 
-const StylesView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => (
-  <SectionWrapper title="Styles">123</SectionWrapper>
-);
-const TransformsView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => (
-  <SectionWrapper title="Transforms">123</SectionWrapper>
-);
+const StylesView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
+  const props = useProjectStore((state) => {
+    var node = getNodeById(state, nodeId)!;
+    return {
+      opacity: node.opacity,
+      visible: node.visible,
+      boxShadows: node.boxShadows,
+
+      overflow: node.overflow, //"hidden" | "visible" | "auto";
+      overflowX: node.overflowX, //"hidden" | "auto";
+      overflowY: node.overflowY, //"hidden" | "auto";
+      pointerEvents: node.pointerEvents, // "none" | 'auto;
+      draggable: node.draggable,
+      hideScrollbars: node.hideScrollbars,
+      userSelect: node.userSelect, //"none" | "auto";
+      imageRendering: node.imageRendering, // "auto" | "pixelated";
+      zIndex: node.zIndex,
+
+      blur: node.blur,
+      backgroundBlur: node.backgroundBlur,
+      brightness: node.brightness,
+      contrast: node.contrast,
+      grayscale: node.grayscale,
+      hueRotate: node.hueRotate,
+      invert: node.invert,
+      saturate: node.saturate,
+      sepia: node.sepia,
+      overscrollBehavior: node.overscrollBehavior, //"contain";
+
+      // fill
+      fillEnabled: node.fillEnabled,
+      fillType: node.fillType,
+      //   | "color"
+      //   | "linear-gradient"
+      //   | "radial-gradient"
+      //   | "conic-gradient"
+      //   | "image";
+      fillColor: node.fillColor,
+      fillImage: node.fillImage,
+      //  {
+      //   type:"variableReference";
+      //   id:string;
+      //   providerId:string;
+      // };
+      fillImageResize: node.fillImageResize, // "fill";
+      blendingMode: node.blendingMode,
+      //   | "color"
+      //   | "color-burn"
+      //   | "color-dodge"
+      //   | "darken"
+      //   | "difference"
+      //   | "exclusion"
+      //   | "hard-light"
+      //   | "hue"
+      //   | "lighten"
+      //   | "luminosity"
+      //   | "multiply"
+      //   | "normal"
+      //   | "overlay"
+      //   | "saturation"
+      //   | "screen"
+      //   | "soft-light";
+      fillConicGradient: node.fillConicGradient,
+      fillLinearGradient: node.fillLinearGradient,
+      fillRadialGradient: node.fillRadialGradient,
+
+      // radius
+      radius: node.radius,
+      radiusPerCorner: node.radiusPerCorner,
+      radiusTopLeft: node.radiusTopLeft,
+      radiusTopRight: node.radiusTopRight,
+      radiusBottomRight: node.radiusBottomRight,
+      radiusBottomLeft: node.radiusBottomLeft,
+
+      // border
+      borderEnabled: node.borderEnabled,
+      borderColor: node.borderColor,
+      borderStyle: node.borderStyle, //"solid" | "dashed" | "dotted" | "double";
+      borderWidth: node.borderWidth,
+      borderPerSide: node.borderPerSide,
+      borderTop: node.borderTop,
+      borderRight: node.borderRight,
+      borderBottom: node.borderBottom,
+      borderLeft: node.borderLeft,
+    };
+  });
+
+  const updateNode = useProjectStore((state) => state.updateNode);
+
+  const controls: Record<string, ControlTypeProps> = {
+    opacity: {
+      type: ControlType.Number,
+      title: "Opacity",
+      min: 0,
+      max: 1,
+      step: 0.01,
+      displayStepper: true,
+    },
+    visible: {
+      type: ControlType.Boolean,
+      title: "Visible",
+      defaultValue: true,
+    },
+    // fill
+    radius: {
+      type: ControlType.Edge,
+      title: "Radius",
+      edges: {
+        value: {
+          prop: "radius",
+          type: ControlType.Number,
+          title: "value",
+          min: 0,
+        },
+        perSide: {
+          prop: "radiusPerCorner",
+          type: ControlType.Boolean,
+          title: "perside",
+          defaultValue: props.radiusPerCorner ?? false,
+        },
+        top: {
+          prop: "radiusTopLeft",
+          type: ControlType.Number,
+          title: "TL",
+          min: 0,
+        },
+        right: {
+          prop: "radiusTopRight",
+          type: ControlType.Number,
+          title: "TR",
+          min: 0,
+        },
+        bottom: {
+          prop: "radiusBottomRight",
+          type: ControlType.Number,
+          title: "BR",
+          min: 0,
+        },
+        left: {
+          prop: "radiusBottomLeft",
+          type: ControlType.Number,
+          title: "BL",
+          min: 0,
+        },
+      },
+    },
+    blendingMode: {
+      type: ControlType.Enum,
+      title: "Blending",
+      options: [
+        "color",
+        "color-burn",
+        "color-dodge",
+        "darken",
+        "difference",
+        "exclusion",
+        "hard-light",
+        "hue",
+        "lighten",
+        "luminosity",
+        "multiply",
+        "normal",
+        "overlay",
+        "saturation",
+        "screen",
+        "soft-light",
+      ],
+      optionTitles: [
+        "color",
+        "color-burn",
+        "color-dodge",
+        "darken",
+        "difference",
+        "exclusion",
+        "hard-light",
+        "hue",
+        "lighten",
+        "luminosity",
+        "multiply",
+        "normal",
+        "overlay",
+        "saturation",
+        "screen",
+        "soft-light",
+      ],
+    },
+    blur: {
+      type: ControlType.Number,
+      title: "Blur",
+      min: 0,
+      max: 100,
+      displayStepper: true,
+    },
+    backgroundBlur: {
+      type: ControlType.Number,
+      title: "BG Blur",
+      min: 0,
+      max: 100,
+      displayStepper: true,
+    },
+    brightness: {
+      type: ControlType.Number,
+      title: "Brightness",
+      min: 0,
+      max: 200,
+      unit: "%",
+      displayStepper: true,
+    },
+    contrast: {
+      type: ControlType.Number,
+      title: "Contrast",
+      min: 0,
+      max: 200,
+      unit: "%",
+      displayStepper: true,
+    },
+    grayscale: {
+      type: ControlType.Number,
+      title: "Grayscale",
+      min: 0,
+      max: 100,
+      unit: "%",
+      displayStepper: true,
+    },
+    hueRotate: {
+      type: ControlType.Number,
+      title: "Hue",
+      min: 0,
+      max: 360,
+      unit: "°",
+      displayStepper: true,
+    },
+    invert: {
+      type: ControlType.Number,
+      title: "Invert",
+      min: 0,
+      max: 100,
+      unit: "%",
+      displayStepper: true,
+    },
+    saturate: {
+      type: ControlType.Number,
+      title: "Saturate",
+      min: 0,
+      max: 200,
+      unit: "%",
+      displayStepper: true,
+    },
+    sepia: {
+      type: ControlType.Number,
+      title: "Sepia",
+      min: 0,
+      max: 100,
+      unit: "%",
+      displayStepper: true,
+    },
+    zIndex: {
+      type: ControlType.Number,
+      title: "Z Index",
+      min: -1,
+      max: 100,
+      defaultValue: 0,
+      displayStepper: true,
+    },
+    pointerEvents: {
+      type: ControlType.Enum,
+      title: "Pointer",
+      options: ["none", "auto"],
+      optionTitles: ["None", "Auto"],
+    },
+    imageRendering: {
+      type: ControlType.Enum,
+      title: "Image",
+      options: ["auto", "pixelated"],
+      optionTitles: ["Smooth", "Sharp"],
+      displaySegmentedControl: true,
+    },
+    userSelect: {
+      type: ControlType.Enum,
+      title: "Select",
+      options: ["none", "auto"],
+      optionTitles: ["None", "Auto"],
+    },
+    draggable: {
+      type: ControlType.Boolean,
+      title: "Draggable",
+    },
+    hideScrollbars: {
+      type: ControlType.Boolean,
+      title: "Scrollbars",
+      enabledTitle: "Hide",
+      disabledTitle: "Show",
+      disabledFirst: true,
+    },
+  };
+
+  return (
+    <ControlSection
+      header={{ title: "Styles" }}
+      props={props}
+      controls={controls}
+      onValueChange={(key, value, others) => {
+        console.log("onvaluechanged:", { [key]: value });
+        updateNode(nodeId, { ...others, [key]: value });
+      }}
+    ></ControlSection>
+  );
+};
+
+const TransformsView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
+  const props = useProjectStore((state) => {
+    var node = getNodeById(state, nodeId)!;
+    return {
+      scale: node.scale,
+      skewX: node.skewX,
+      skewY: node.skewY,
+      //   rotate3d: node.rotate3d,
+      //   rotation: node.rotation,
+      //   rotateX: node.rotateX,
+      //   rotateY: node.rotateY,
+      perspective: node.perspective,
+      translateZ: node.translateZ,
+      transformOriginX: node.transformOriginX,
+      transformOriginY: node.transformOriginY,
+      backfaceVisibility: node.backfaceVisibility,
+      transformStylePreserve3d: node.transformStylePreserve3d,
+    };
+  });
+
+  const updateNode = useProjectStore((state) => state.updateNode);
+
+  const controls: Record<string, ControlTypeProps> = {
+    scale: {
+      type: ControlType.Number,
+      title: "Scale",
+      step: 0.1,
+      defaultValue: 1,
+      displayStepper: true,
+    },
+    // rotate3d: {
+    //   type: ControlType.Boolean,
+    //   title: "Visible",
+    //   defaultValue: true,
+    // },
+    skewX: {
+      type: ControlType.Couple,
+      title: "Skew",
+      controls: {
+        skewX: {
+          type: ControlType.Number,
+          title: "X",
+          unit: "°",
+        },
+        skewY: {
+          type: ControlType.Number,
+          title: "Y",
+          unit: "°",
+        },
+      },
+    },
+    translateZ: {
+      type: ControlType.Number,
+      title: "Depth",
+      min: -500,
+      max: 500,
+      step: 1,
+      defaultValue: 0,
+      displayStepper: true,
+    },
+    perspective: {
+      type: ControlType.Number,
+      title: "Perspective",
+      min: 500,
+      max: 5000,
+      step: 1,
+      displayStepper: true,
+    },
+    transformOriginX: {
+      type: ControlType.Couple,
+      title: "Origin",
+      controls: {
+        transformOriginX: {
+          type: ControlType.Number,
+          title: "X",
+          min: 0,
+          max: 100,
+          unit: "%",
+        },
+        transformOriginY: {
+          type: ControlType.Number,
+          title: "Y",
+          min: 0,
+          max: 100,
+          unit: "%",
+        },
+      },
+    },
+
+    backfaceVisibility: {
+      type: ControlType.Boolean,
+      title: "Backface",
+      enabledTitle: "Visible",
+      disabledTitle: "Hidden",
+      defaultValue: true,
+    },
+    transformStylePreserve3d: {
+      type: ControlType.Boolean,
+      title: "Preserve",
+    },
+  };
+
+  return (
+    <ControlSection
+      header={{ title: "Transforms" }}
+      props={props}
+      controls={controls}
+      onValueChange={(key, value, others) => {
+        console.log("onvaluechanged:", { [key]: value });
+        updateNode(nodeId, { ...others, [key]: value });
+      }}
+    ></ControlSection>
+  );
+};
+
 const ComponentView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => (
   <SectionWrapper title="Component">123</SectionWrapper>
 );

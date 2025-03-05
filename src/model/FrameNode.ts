@@ -53,7 +53,9 @@ interface StyleProps {
   overflow?: "hidden" | "visible" | "auto";
   overflowX?: "hidden" | "auto";
   overflowY?: "hidden" | "auto";
-  pointerEvents?: "none";
+  pointerEvents?: "none" | "auto";
+  imageRendering?: "auto" | "pixelated";
+  draggable?: boolean;
   hideScrollbars?: boolean;
   userSelect?: "none" | "auto";
 
@@ -117,7 +119,7 @@ interface StyleProps {
   borderColor?: string;
   borderStyle?: "solid" | "dashed" | "dotted" | "double";
   borderWidth?: number;
-  borderPerSide?: false;
+  borderPerSide?: boolean;
   borderTop?: number;
   borderRight?: number;
   borderBottom?: number;

@@ -8,6 +8,7 @@ function TextField({
   type,
   value,
   onValueChange,
+  onBlur,
   ...props
 }: React.ComponentProps<typeof Input> & {
   type: "text" | "number";
@@ -27,6 +28,7 @@ function TextField({
       {...props}
       value={val}
       onBlur={(e) => {
+        onBlur?.(e);
         setCache(val == cache ? Math.random().toString() : val);
         onValueChange(val);
       }}
