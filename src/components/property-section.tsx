@@ -124,7 +124,7 @@ const ControlSection: React.FC<{
 
   return (
     <ControlContext.Provider value={contextValue}>
-      <div className="flex flex-col px-3 pb-1 select-none border-t border-t-gray-200">
+      <div className="flex flex-col px-3 pb-2 select-none not-first:border-t">
         {header && <ControlSectionHeader header={header} />}
         {controls && <ControlSectionContent controls={controls} />}
         {children}
