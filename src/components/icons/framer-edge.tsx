@@ -4,6 +4,12 @@ enum EdgeSide {
   Bottom = 4,
   Left = 8,
   All = Top | Right | Bottom | Left,
+
+  // TopLeft = 1,
+  // TopRight = 2,
+  // BottomLeft = 4,
+  // BottomRight = 8,
+  // AllCorner =
 }
 
 const IconEdgeAllSide: React.FC = () => (
@@ -47,4 +53,48 @@ const IconEdgePerSide: React.FC<{ side?: EdgeSide }> = ({ side }) => {
   );
 };
 
-export { EdgeSide, IconEdgeAllSide, IconEdgePerSide };
+const IconEdgePerCorner: React.FC<{ side?: EdgeSide }> = ({ side }) => {
+  side ??= EdgeSide.All;
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">
+      <path
+        d="M 0.75 3.5 L 0.75 2.75 C 0.75 1.645 1.645 0.75 2.75 0.75 L 3.5 0.75"
+        fill="transparent"
+        strokeWidth="1.5"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={side & EdgeSide.Top ? "1" : "0.2"}
+      ></path>
+      <path
+        d="M 9.25 3.5 L 9.25 2.75 C 9.25 1.645 8.355 0.75 7.25 0.75 L 6.5 0.75"
+        fill="transparent"
+        strokeWidth="1.5"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={side & EdgeSide.Right ? "1" : "0.2"}
+      ></path>
+      <path
+        d="M 9.25 6.5 L 9.25 7.25 C 9.25 8.355 8.355 9.25 7.25 9.25 L 6.5 9.25"
+        fill="transparent"
+        strokeWidth="1.5"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={side & EdgeSide.Bottom ? "1" : "0.2"}
+      ></path>
+      <path
+        d="M 0.75 6.5 L 0.75 7.25 C 0.75 8.355 1.645 9.25 2.75 9.25 L 3.5 9.25"
+        fill="transparent"
+        strokeWidth="1.5"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={side & EdgeSide.Left ? "1" : "0.2"}
+      ></path>
+    </svg>
+  );
+};
+
+export { EdgeSide, IconEdgeAllSide, IconEdgePerSide, IconEdgePerCorner };

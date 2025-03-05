@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import {
   EdgeSide,
   IconEdgeAllSide,
+  IconEdgePerCorner,
   IconEdgePerSide,
 } from "./icons/framer-edge";
 
@@ -86,6 +87,7 @@ export interface ControlTypeProps<
 
   // ControlType.Edge
   edges?: {
+    type: "side" | "corner";
     value: ControlTypePropsWithKey<ControlType.Number, number>;
     perSide: ControlTypePropsWithKey<ControlType.Boolean, boolean>;
     top: ControlTypePropsWithKey<ControlType.Number, number>;
@@ -510,7 +512,7 @@ const ControlEdge: React.FC<{
             // props={props}
             control={control.edges?.value}
             onValueChange={(prop, value) => {
-              console.log("edge", value);
+              //   console.log("edge", value);
               if (value != props[control.edges.value.prop]) {
                 onValueCommit?.(control.edges.value.prop, value, {
                   [control.edges.perSide.prop]: false,
@@ -525,7 +527,12 @@ const ControlEdge: React.FC<{
             // props={props}
             control={{
               ...control.edges?.perSide,
-              enabledTitle: <IconEdgePerSide side={side} />,
+              enabledTitle:
+                control.edges.type == "side" ? (
+                  <IconEdgePerSide side={side} />
+                ) : (
+                  <IconEdgePerCorner side={side} />
+                ),
               disabledTitle: <IconEdgeAllSide />,
               disabledFirst: true,
             }}

@@ -517,6 +517,7 @@ const LayoutView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       type: ControlType.Edge,
       title: "Padding",
       edges: {
+        type: "side",
         value: {
           prop: "padding",
           type: ControlType.Number,
@@ -704,6 +705,7 @@ const StylesView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       type: ControlType.Edge,
       title: "Radius",
       edges: {
+        type: "corner",
         value: {
           prop: "radius",
           type: ControlType.Number,
@@ -856,7 +858,6 @@ const StylesView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       type: ControlType.Number,
       title: "Z Index",
       min: -1,
-      max: 100,
       defaultValue: 0,
       displayStepper: true,
     },
