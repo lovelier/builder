@@ -1,7 +1,7 @@
 "user client";
 
 import useProjectStore from "@/store/project";
-import { getNodeById } from "../../../store/project";
+import { getNodeById } from "@/store/project";
 import {
   FunctionComponent,
   HTMLInputTypeAttribute,

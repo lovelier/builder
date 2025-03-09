@@ -1,6 +1,6 @@
 "use client";
 
-import { SelectionView } from "@/app/project/components/SelectionBox";
+// import { SelectionView } from "@/app/project/components/SelectionBox";
 // import usePageStore from "@/store/page-store";
 // import AppEditor from "../../editors/app-editor";
 import useProjectStore, {
@@ -22,6 +22,7 @@ import React, {
 
 import { CSSProperties, FunctionComponent } from "react";
 import { shallow } from "zustand/shallow";
+import { SelectionView } from "./SelectionBox";
 
 const getPositionStyle = (node: PositionProps): CSSProperties => {
   const style: CSSProperties = {};
