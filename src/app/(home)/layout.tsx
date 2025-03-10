@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "@/styles/globals.css";
+import Header from "./components/header";
+import Footer from "./components/footer";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -25,16 +27,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="w-full h-full block overscroll-x-none">
-      {/* <head>
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
-        />
-      </head> */}
       <body
-        className={`${inter.className} overscroll-x-none overflow-hidden h-full w-full bg-[#eee]`}
+        className={`${inter.className} overscroll-x-none h-full w-full bg-[#eee]`}
       >
+        <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );
