@@ -277,3 +277,13 @@ input::-webkit-inner-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
 }
+
+:root {
+  --spark-max-content-width: 1440px;
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --spark-max-content-width: 1680px;
+  }
+}
