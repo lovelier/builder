@@ -165,8 +165,8 @@ const NavMenu: React.FC = () => {
 
 export default function Header() {
   return (
-    <div className="block relative h-20">
-      <header className="fixed inset-0 w-full flex justify-center items-center h-20 shadow-2xs bg-background">
+    <div className="sticky top-0 z-10 h-20">
+      <header className="inset-0 w-full flex justify-center items-center h-20 shadow-2xs bg-background">
         <Container>
           <div className="flex flex-row justify-between">
             <div className="flex flex-row justify-center items-center gap-2">

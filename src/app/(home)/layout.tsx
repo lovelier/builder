@@ -26,9 +26,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="w-full h-full block overscroll-x-none">
+    <html lang="en" className="w-full block overscroll-x-none">
       <body
-        className={`${inter.className} overscroll-x-none h-full w-full bg-[#eee]`}
+        className={`${inter.className} overflow-x-hidden overscroll-x-none w-full bg-[#eee]`}
       >
         <Header />
         {children}
