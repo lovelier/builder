@@ -28,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="w-full block overscroll-x-none">
       <body
-        className={`${inter.className} overflow-x-hidden overscroll-x-none w-full bg-[#eee]`}
+        className={`${inter.className} overflow-x-hidden overscroll-x-none w-full bg-background`}
       >
         <Header />
         {children}

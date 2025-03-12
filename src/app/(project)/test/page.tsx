@@ -7,16 +7,38 @@ import { FunctionComponent } from "react";
 
 export default function EditorPage() {
   return (
-    <div className="absolute inset-0">
-      <ViewContainer>
-        <MouseEventWrapper value="parent">
-          <div className="flex flex-col items-center w-20 h-20 bg-red-100">
-            <MouseEventWrapper value="clild">
-              <div className="flex w-20 h-10 bg-green-100">123</div>
-            </MouseEventWrapper>
+    // <div className="absolute inset-0">
+    //   <ViewContainer>
+    //     <MouseEventWrapper value="parent">
+    //       <div className="flex flex-col items-center w-20 h-20 bg-red-100">
+    //         <MouseEventWrapper value="clild">
+    //           <div className="flex w-20 h-10 bg-green-100">123</div>
+    //         </MouseEventWrapper>
+    //       </div>
+    //     </MouseEventWrapper>
+    //   </ViewContainer>
+    // </div>
+    <div>
+      <header>header</header>
+      <main>
+        <div className="sticky top-0">sticky 1</div>
+        <div>
+          <div className="h-[100px]">content 1</div>
+          <div>
+            <div className="sticky top-0">sticky 2</div>
+            <div className="h-[1000px]">content 2</div>
           </div>
-        </MouseEventWrapper>
-      </ViewContainer>
+          <div>
+            <div className="sticky top-0">sticky 3</div>
+            <div className="h-[1000px]">content 2</div>
+          </div>
+          <div>
+            <div className="sticky top-0">sticky 4</div>
+            <div className="h-[1000px]">content 2</div>
+          </div>
+        </div>
+      </main>
+      <footer className="h-[1000px]">footer</footer>
     </div>
   );
 }

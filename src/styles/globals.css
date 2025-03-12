@@ -284,6 +284,6 @@ input[type="number"] {
 
 @media (min-width: 1920px) {
   :root {
-    --spark-max-content-width: 1680px;
+    --spark-max-content-width: 1440px;
   }
 }

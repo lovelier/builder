@@ -24,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="w-full h-full block overscroll-x-none">
+    <html lang="en" className="w-full block overscroll-x-none">
       {/* <head>
         <meta
           name="viewport"
@@ -32,7 +32,7 @@ export default function RootLayout({
         />
       </head> */}
       <body
-        className={`${inter.className} overscroll-x-none overflow-hidden h-full w-full bg-[#eee]`}
+        className={`${inter.className} overscroll-x-none overflow-x-hidden w-full bg-[#eee]`}
       >
         {children}
       </body>
