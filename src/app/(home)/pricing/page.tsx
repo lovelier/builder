@@ -1,6 +1,13 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Container from "../components/container";
 import { Button } from "@/components/ui/button";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+} from "@/components/ui/accordion";
+import { AccordionTrigger } from "@radix-ui/react-accordion";
+import { ChevronDownIcon } from "lucide-react";
 
 type PlanKey = "starter" | "pro" | "team" | "enterprise";
 
@@ -824,7 +831,7 @@ const SectionCompare: React.FC<{
   compares: Record<string, Feature[]>;
 }> = ({ plans, compares }) => {
   return (
-    <section className="pt-20">
+    <section className="pt-20 pb-5">
       <div>
         <h1 className="text-6xl mb-15">Compare all features</h1>
       </div>
@@ -880,7 +887,6 @@ const CompareGroup: React.FC<{ title: string; compares: Feature[] }> = ({
           </div>
         );
       })}
-      {/* <div className="h-10"></div> */}
     </div>
   );
 };
@@ -902,14 +908,136 @@ const CompareGroupItem: React.FC<{ feature: string | boolean }> = ({
 };
 
 const SectionFAQ: React.FC = () => {
-  return <section className="h-[1000px]"></section>;
+  const faqs = [
+    {
+      title: "What is a seat?",
+      content: `Seats give users access to Figma’s products, and are designed to support different user workflows. A user only needs one seat to access functionality across multiple products.
+The Full seat includes full access to all Figma products, including Figma Design, Dev Mode, Figma Slides, and FigJam.
+The Dev seat full access to Dev Mode, Figma Slides, and FigJam. It also gives users view and comment access in Figma Design files.
+The Collab seat includes full access to Figma Slides and FigJam. It also gives users view and comment access in Figma Design files. It does not include access to Dev Mode; basic inspection only.
+The View seat is a free seat that gives users view and comment access to Figma Design, Figma Slides, and FigJam. It does not include access to Dev Mode; basic inspection only.`,
+    },
+    {
+      title: "Where can I see a breakdown of seats and associated costs?",
+      content: "You can manage seats from the Admin Dashboard in product.",
+    },
+    {
+      title: "Can I buy Figma Design on its own?",
+      content:
+        "No, you cannot buy Figma Design on its own. Figma Design is included in the Full seat, alongside Dev Mode, FigJam and Figma Slides.",
+    },
+    {
+      title: "How does team-based pricing work?",
+      content:
+        "Your Figma plan is tied to a team or organization. If you create a Professional team, and add paid seats to it, those seats are tied to that Professional team’s subscription. If you want to edit design files or access Dev Mode on a another Professional team, then you’ll need a separate paid seat on that team’s subscription.",
+    },
+    {
+      title: "What is a seat?",
+      content: `Seats give users access to Figma’s products, and are designed to support different user workflows. A user only needs one seat to access functionality across multiple products.
+The Full seat includes full access to all Figma products, including Figma Design, Dev Mode, Figma Slides, and FigJam.
+The Dev seat full access to Dev Mode, Figma Slides, and FigJam. It also gives users view and comment access in Figma Design files.
+The Collab seat includes full access to Figma Slides and FigJam. It also gives users view and comment access in Figma Design files. It does not include access to Dev Mode; basic inspection only.
+The View seat is a free seat that gives users view and comment access to Figma Design, Figma Slides, and FigJam. It does not include access to Dev Mode; basic inspection only.`,
+    },
+    {
+      title: "Where can I see a breakdown of seats and associated costs?",
+      content: "You can manage seats from the Admin Dashboard in product.",
+    },
+    {
+      title: "Can I buy Figma Design on its own?",
+      content:
+        "No, you cannot buy Figma Design on its own. Figma Design is included in the Full seat, alongside Dev Mode, FigJam and Figma Slides.",
+    },
+    {
+      title: "How does team-based pricing work?",
+      content:
+        "Your Figma plan is tied to a team or organization. If you create a Professional team, and add paid seats to it, those seats are tied to that Professional team’s subscription. If you want to edit design files or access Dev Mode on a another Professional team, then you’ll need a separate paid seat on that team’s subscription.",
+    },
+    {
+      title: "What is a seat?",
+      content: `Seats give users access to Figma’s products, and are designed to support different user workflows. A user only needs one seat to access functionality across multiple products.
+The Full seat includes full access to all Figma products, including Figma Design, Dev Mode, Figma Slides, and FigJam.
+The Dev seat full access to Dev Mode, Figma Slides, and FigJam. It also gives users view and comment access in Figma Design files.
+The Collab seat includes full access to Figma Slides and FigJam. It also gives users view and comment access in Figma Design files. It does not include access to Dev Mode; basic inspection only.
+The View seat is a free seat that gives users view and comment access to Figma Design, Figma Slides, and FigJam. It does not include access to Dev Mode; basic inspection only.`,
+    },
+    {
+      title: "Where can I see a breakdown of seats and associated costs?",
+      content: "You can manage seats from the Admin Dashboard in product.",
+    },
+    {
+      title: "Can I buy Figma Design on its own?",
+      content:
+        "No, you cannot buy Figma Design on its own. Figma Design is included in the Full seat, alongside Dev Mode, FigJam and Figma Slides.",
+    },
+    {
+      title: "How does team-based pricing work?",
+      content:
+        "Your Figma plan is tied to a team or organization. If you create a Professional team, and add paid seats to it, those seats are tied to that Professional team’s subscription. If you want to edit design files or access Dev Mode on a another Professional team, then you’ll need a separate paid seat on that team’s subscription.",
+    },
+    {
+      title: "What is a seat?",
+      content: `Seats give users access to Figma’s products, and are designed to support different user workflows. A user only needs one seat to access functionality across multiple products.
+The Full seat includes full access to all Figma products, including Figma Design, Dev Mode, Figma Slides, and FigJam.
+The Dev seat full access to Dev Mode, Figma Slides, and FigJam. It also gives users view and comment access in Figma Design files.
+The Collab seat includes full access to Figma Slides and FigJam. It also gives users view and comment access in Figma Design files. It does not include access to Dev Mode; basic inspection only.
+The View seat is a free seat that gives users view and comment access to Figma Design, Figma Slides, and FigJam. It does not include access to Dev Mode; basic inspection only.`,
+    },
+    {
+      title: "Where can I see a breakdown of seats and associated costs?",
+      content: "You can manage seats from the Admin Dashboard in product.",
+    },
+    {
+      title: "Can I buy Figma Design on its own?",
+      content:
+        "No, you cannot buy Figma Design on its own. Figma Design is included in the Full seat, alongside Dev Mode, FigJam and Figma Slides.",
+    },
+    {
+      title: "How does team-based pricing work?",
+      content:
+        "Your Figma plan is tied to a team or organization. If you create a Professional team, and add paid seats to it, those seats are tied to that Professional team’s subscription. If you want to edit design files or access Dev Mode on a another Professional team, then you’ll need a separate paid seat on that team’s subscription.",
+    },
+  ];
+
+  return (
+    <section className="bg-accent py-20">
+      <Container>
+        <div className="grid grid-cols-3 gap-10 items-start">
+          <div className="text-5xl mt-8 sticky top-48 z-[100]">
+            Pricing FAQs
+          </div>
+          <div className="col-span-2">
+            <Accordion type="multiple" className="w-full">
+              {faqs.map((value, index) => {
+                return (
+                  <AccordionItem
+                    value={`item_${index}`}
+                    key={index}
+                    className="border-foreground"
+                  >
+                    <AccordionTrigger className="w-full text-left cursor-pointer py-8 text-3xl font-light flex flex-row justify-between items-center data-[state=open]:[&_svg]:rotate-x-180">
+                      <span>{value.title}</span>
+                      <ChevronDownIcon aria-hidden />
+                    </AccordionTrigger>
+                    <AccordionContent className="leading-7 text-lg font-light">
+                      {value.content}
+                    </AccordionContent>
+                  </AccordionItem>
+                );
+              })}
+            </Accordion>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
 };
 
 export default function PricingPage() {
   return (
     <main>
       <SectionPricing />
-      {/* <SectionFAQ /> */}
+      <SectionFAQ />
     </main>
   );
 }
