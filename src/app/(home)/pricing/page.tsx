@@ -5,8 +5,8 @@ import {
   Accordion,
   AccordionContent,
   AccordionItem,
+  AccordionTrigger,
 } from "@/components/ui/accordion";
-import { AccordionTrigger } from "@radix-ui/react-accordion";
 import { ChevronDownIcon } from "lucide-react";
 
 type PlanKey = "starter" | "pro" | "team" | "enterprise";
@@ -879,7 +879,9 @@ const CompareGroup: React.FC<{ title: string; compares: Feature[] }> = ({
             key={index}
             className="grid grid-cols-5 gap-3 border-b-border border-b py-3"
           >
-            <div className="font-light">{value.title}</div>
+            <div className="font-light flex flex-col justify-center">
+              {value.title}
+            </div>
             <CompareGroupItem feature={value.allows.starter} />
             <CompareGroupItem feature={value.allows.pro} />
             <CompareGroupItem feature={value.allows.team} />
@@ -901,7 +903,9 @@ const CompareGroupItem: React.FC<{ feature: string | boolean }> = ({
       ) : feature === false ? (
         <div className="bg-[url(/media/compare-disable.svg)] bg-center bg-no-repeat"></div>
       ) : (
-        <div className="text-center font-light">{feature}</div>
+        <div className="text-center font-light flex flex-col justify-center">
+          {feature}
+        </div>
       )}
     </>
   );
@@ -1015,9 +1019,8 @@ The View seat is a free seat that gives users view and comment access to Figma D
                     key={index}
                     className="border-foreground"
                   >
-                    <AccordionTrigger className="w-full text-left cursor-pointer py-8 text-3xl font-light flex flex-row justify-between items-center data-[state=open]:[&_svg]:rotate-x-180">
+                    <AccordionTrigger className="w-full text-left cursor-pointer py-8 text-3xl font-light flex flex-row justify-between items-center hover:no-underline">
                       <span>{value.title}</span>
-                      <ChevronDownIcon aria-hidden />
                     </AccordionTrigger>
                     <AccordionContent className="leading-7 text-lg font-light">
                       {value.content}
