@@ -1,3 +1,5 @@
+"use client";
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Container from "../components/container";
 import { Button } from "@/components/ui/button";
@@ -719,6 +721,27 @@ const PlanCard: React.FC<{ plan: Plan }> = ({ plan }) => {
         <Button
           variant={plan.buttonStyle == "outline" ? "outline" : "default"}
           className="h-10 cursor-pointer"
+          onClick={() => {
+            fetch("http://localhost:10001/payment/checkout-session", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                product_id: "price_1R8j2U2X4oPc8ayHorebvV8x",
+                cancel_url: window.location.href + "?s=cancel",
+                success_url: window.location.href + "?s=success",
+              }),
+            })
+              .then(async (response) => {
+                console.log("response:", response);
+                const { data } = await response.json();
+                window.location.href = data["checkout_url"];
+              })
+              .catch((e) => {
+                console.log("error:", e);
+              });
+          }}
         >
           {plan.buttonText}
         </Button>

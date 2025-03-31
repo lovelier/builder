@@ -14,6 +14,7 @@ import {
 import Link from "next/link";
 import React from "react";
 import Container from "./container";
+import AuthButton from "./auth-button";
 
 const NavMenu: React.FC = () => {
   return (
@@ -176,10 +177,13 @@ export default function Header() {
               </nav>
             </div>
             <div className="flex flex-row justify-center items-center gap-2">
-              <Button variant="outline" className="cursor-pointer">
+              <AuthButton variant="outline" className="cursor-pointer">
                 Log in
-              </Button>
-              <Button className="cursor-pointer">Get started for free</Button>
+              </AuthButton>
+
+              <AuthButton className="cursor-pointer">
+                Get started for free
+              </AuthButton>
             </div>
           </div>
         </Container>
