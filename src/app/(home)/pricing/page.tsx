@@ -722,13 +722,14 @@ const PlanCard: React.FC<{ plan: Plan }> = ({ plan }) => {
           variant={plan.buttonStyle == "outline" ? "outline" : "default"}
           className="h-10 cursor-pointer"
           onClick={() => {
-            fetch("http://localhost:10001/payment/checkout-session", {
+            fetch("http://localhost:10001/payment/stripe/checkout-session", {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
               },
               body: JSON.stringify({
-                product_id: "price_1R8j2U2X4oPc8ayHorebvV8x",
+                // product_id: "price_1R8j2U2X4oPc8ayHorebvV8x",
+                product_id: "price_1R8vTl2X4oPc8ayHBFrCkMtK",
                 cancel_url: window.location.href + "?s=cancel",
                 success_url: window.location.href + "?s=success",
               }),
