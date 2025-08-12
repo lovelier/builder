@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package api.builder.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "builder/api/builder/v1;v1";
+option java_multiple_files = true;
+option java_package = "api.builder.v1";
+
+service User {
+	rpc Login (LoginReq) returns (LoginResp) {
+		option (google.api.http) = {
+			post: "/v1/passport/login"
+			body: "*"
+		};
+	};
+	rpc Logout (LogoutReq) returns (LogoutResp) {
+		option (google.api.http) = {
+			post: "/v1/passport/logout"
+			body: "*"
+		};
+	};
+	// rpc GetUser (GetUserRequest) returns (GetUserResponse);
+	// rpc CreateUser (CreateUserRequest) returns (CreateUserResponse);
+	// rpc GetAnonymousUser (GetAnonymousUserRequest) returns (GetAnonymousUserResponse);
+}
+
+// message Auth {
+// 	string token = 1;
+// }
+
+message UserInfo {
+	int64 id = 1;
+	string device_id = 2;
+}
+
+message LoginReq {
+	string login_type = 1; // 登录类型: anonymous, google, apple, facebook, twitter, discord
+	string device_id = 2; // 设备ID
+	string device_type = 3; // 设备类型
+	string device_info = 4; // 设备信息
+	string token = 5; // 登录凭证
+}
+
+message LoginResp {
+	UserInfo user_info = 1; // 用户信息
+	bool is_new_user = 2; // 是否是新用户
+	bool is_new_device = 3; // 是否是新设备
+}
+
+message LogoutReq {
+	int64 user_id = 1; // 用户ID
+}
+
+message LogoutResp {}
+
+// message GetAnonymousUserRequest {
+// 	string device_id = 1;
+// }
+
+// message GetAnonymousUserResponse {
+// 	// Auth auth = 1;
+// 	UserInfo user_info = 2;
+// }
+
+// message GetUserRequest {
+// 	int64 user_id = 1;
+// }
+
+// message GetUserResponse {
+// 	// Auth auth = 1;
+// 	UserInfo user_info = 2;
+// }
+
+// message CreateUserRequest {
+// 	string device_id = 1;
+// }
+
+// message CreateUserResponse {
+// 	// Auth auth = 1;
+// 	UserInfo user_info = 2;
+// }

@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/button";
-import { auth, signInWithGoogle } from "@/lib/firebase/auth";
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-const provider = new GoogleAuthProvider();
+import useDeviceId from "@/hooks/useDeviceId";
+// import { auth, signInWithGoogle } from "@/lib/firebase/auth";
+import useAuthStore from "@/store/auth";
+// import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+// const provider = new GoogleAuthProvider();
 
 // function signInWithGoogle() {
 //   console.log("sign in with google");
@@ -30,6 +32,10 @@ const provider = new GoogleAuthProvider();
 // }
 
 export default function AuthView() {
+  const { loginWithGoogle } = useAuthStore();
+  const deviceId = useDeviceId();
+  console.log("Device ID:", deviceId);
+
   return (
     <div className="flex flex-col w-full">
       <div className="flex flex-col w-full justify-stretch items-center gap-4">
@@ -39,7 +45,7 @@ export default function AuthView() {
           size="lg"
           className="w-full"
           onClick={() => {
-            signInWithGoogle();
+            loginWithGoogle();
           }}
         >
           Continue with Google

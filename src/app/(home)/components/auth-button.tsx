@@ -11,13 +11,16 @@ import {
 import { useAuth } from "@/hooks/use-auth";
 import React, { useEffect } from "react";
 import AuthView from "./auth-view";
+import useAuthStore from "@/store/auth";
 
 function AuthDialog() {
   return <div></div>;
 }
 
 function AuthButton({ ...props }: React.ComponentProps<typeof Button>) {
-  const { isAuthenticated, user } = useAuth();
+  // const { isAuthenticated, user } = useAuth();
+
+  const { isAuthenticated, user } = useAuthStore();
 
   useEffect(() => {
     console.log(isAuthenticated, user);

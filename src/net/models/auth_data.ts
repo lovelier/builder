@@ -1,0 +1,22 @@
+export interface AuthReq {
+  login_type:
+    | "anonymous"
+    | "google"
+    | "apple"
+    | "facebook"
+    | "twitter"
+    | "discord";
+  device_id: string;
+  device_type: string;
+  device_info?: string;
+  redirect_uri?: string;
+}
+
+export interface AuthResp {
+  user_info: {
+    id: string;
+    device_id: string;
+  };
+  is_new_user: boolean;
+  is_new_device: boolean;
+}

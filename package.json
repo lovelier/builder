@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "api": "protoc --proto_path=./proto/api --proto_path=./proto/third_party --ts_out=src/net/models --ts_opt=no_namespace --ts_opt=no_grpc ./proto/api/builder/v1/*.proto"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.3",
@@ -30,10 +31,13 @@
     "@radix-ui/react-toggle-group": "^1.1.2",
     "@radix-ui/react-tooltip": "^1.1.8",
     "@use-gesture/react": "^10.3.1",
+    "axios": "^1.11.0",
+    "axios-retrofit": "^2.0.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "firebase": "^11.4.0",
+    "google-protobuf": "^3.21.4",
     "immer": "^10.1.1",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.476.0",
@@ -53,6 +57,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.14",
+    "@types/google-protobuf": "^3.15.12",
     "@types/node": "^22.13.10",
     "@types/react": "19.0.7",
     "@types/react-dom": "19.0.3",
