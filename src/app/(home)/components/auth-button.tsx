@@ -8,26 +8,32 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useAuth } from "@/hooks/use-auth";
 import React, { useEffect } from "react";
 import AuthView from "./auth-view";
 import useAuthStore from "@/store/auth";
 
-function AuthDialog() {
-  return <div></div>;
-}
-
 function AuthButton({ ...props }: React.ComponentProps<typeof Button>) {
-  // const { isAuthenticated, user } = useAuth();
-
+  const [open, setOpen] = React.useState(false);
   const { isAuthenticated, user } = useAuthStore();
 
+  console.log("AuthButton", isAuthenticated, user, "children:", props.children);
+
   useEffect(() => {
-    console.log(isAuthenticated, user);
+    console.log(
+      "auth state changed:",
+      isAuthenticated,
+      user,
+      "children:",
+      props.children
+    );
+    // setOpen(!isAuthenticated);
+    if (isAuthenticated) {
+      setOpen(false);
+    }
   }, [isAuthenticated]);
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button {...props}>{props.children}</Button>
       </DialogTrigger>
@@ -39,30 +45,9 @@ function AuthButton({ ...props }: React.ComponentProps<typeof Button>) {
           </DialogDescription>
         </DialogHeader>
         <AuthView />
-        {/* <div className="grid gap-4 py-4">
-      <div className="grid grid-cols-4 items-center gap-4">
-        <Label htmlFor="name" className="text-right">
-          Name
-        </Label>
-        <Input id="name" value="Pedro Duarte" className="col-span-3" />
-      </div>
-      <div className="grid grid-cols-4 items-center gap-4">
-        <Label htmlFor="username" className="text-right">
-          Username
-        </Label>
-        <Input id="username" value="@peduarte" className="col-span-3" />
-      </div>
-    </div> */}
-        {/* <DialogFooter>
-          <Button type="submit">Save changes</Button>
-        </DialogFooter> */}
       </DialogContent>
     </Dialog>
   );
 }
-
-// export function AuthButton({ label: string }) {
-//   return <Button variant="outline" className="cursor-pointer"></Button>;
-// }
 
 export default AuthButton;

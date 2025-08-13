@@ -1,6 +1,4 @@
 import { Button } from "@/components/ui/button";
-import useDeviceId from "@/hooks/useDeviceId";
-// import { auth, signInWithGoogle } from "@/lib/firebase/auth";
 import useAuthStore from "@/store/auth";
 // import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 // const provider = new GoogleAuthProvider();
@@ -33,8 +31,6 @@ import useAuthStore from "@/store/auth";
 
 export default function AuthView() {
   const { loginWithGoogle } = useAuthStore();
-  const deviceId = useDeviceId();
-  console.log("Device ID:", deviceId);
 
   return (
     <div className="flex flex-col w-full">

@@ -4,55 +4,34 @@ import { createWithEqualityFn as create } from "zustand/traditional";
 import { shallow } from "zustand/shallow";
 
 interface State {
-  //   hovered?: FrameNode;
-  //   selected?: FrameNode;
-  //   captured?: FrameNode;
-  //   moving: boolean;
-  //   scaling: boolean;
-  //   scale: number;
-  //   x: number;
-  //   y: number;
-  //   grabbingX: number;
-  //   grabbingY: number;
-  //   grabbing: boolean;
+  id: string;
+  deviceId: string;
+  createdAt: number;
+  updatedAt: number;
 }
 
 interface Actions {
-  //   setHovered: (node: FrameNode | undefined) => void;
-  //   setSelected: (node: FrameNode | undefined) => void;
-  //   setCaptured: (node: FrameNode | undefined) => void;
-  //   setToolState: (moving: boolean, scaling: boolean) => void;
-  //   setScale: (scale: number) => void;
-  //   setPosition: (x: number, y: number) => void;
-  //   setGrabbing: (grabbing: boolean) => void;
-  //   setGrabbingOffset: (x?: number, y?: number) => void;
+  updateUser: (user: Partial<State>) => void;
 }
+
+const initialState: State = {
+  id: "",
+  deviceId: "",
+  createdAt: Date.now(),
+  updatedAt: Date.now(),
+};
 
 const useUserStore = create<State & Actions>()(
   devtools(
     immer((set) => ({
-      //   ...initialState,
-      //   setHovered: (node) => set((state) => void (state.hovered = node)),
-      //   setSelected: (node) => set((state) => void (state.selected = node)),
-      //   setCaptured: (node) => set((state) => void (state.captured = node)),
-      //   setScale: (scale) => set((state) => void (state.scale = scale)),
-      //   setGrabbing: (grabbing) =>
-      //     set((state) => void (state.grabbing = grabbing)),
-      //   setToolState: (moving, scaling) =>
-      //     set((state) => {
-      //       state.moving = moving;
-      //       state.scaling = scaling;
-      //     }),
-      //   setPosition: (x, y) =>
-      //     set((state) => {
-      //       state.x = x;
-      //       state.y = y;
-      //     }),
-      //   setGrabbingOffset: (x, y) =>
-      //     set((state) => {
-      //       if (x != undefined) state.grabbingX = x;
-      //       if (y != undefined) state.grabbingY = y;
-      //     }),
+      ...initialState,
+      updateUser: (user) =>
+        set((state) => {
+          state.id = user.id ?? state.id;
+          state.deviceId = user.deviceId ?? state.deviceId;
+          state.createdAt = user.createdAt ?? state.createdAt;
+          state.updatedAt = user.updatedAt ?? state.updatedAt;
+        }),
     })),
     {
       name: "user-store",
@@ -60,3 +39,5 @@ const useUserStore = create<State & Actions>()(
   ),
   shallow
 );
+
+export default useUserStore;
