@@ -63,7 +63,7 @@ const useAuthStore = create<State & Actions>()(
 
         // This function simulates a device login, which is typically used for anonymous users.
         loginWithDevice: async () => {
-          var deviceId = useDeviceId();
+          var deviceId = getDeviceId();
           try {
             var resp = await apiService.login({
               login_type: "anonymous",
@@ -89,6 +89,7 @@ const useAuthStore = create<State & Actions>()(
               login_type: "google",
               device_id: deviceId,
               device_type: "web",
+              id_token: idToken,
             });
             updateAuthState(resp.data);
           } catch (e) {

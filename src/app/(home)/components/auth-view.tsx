@@ -30,7 +30,7 @@ import useAuthStore from "@/store/auth";
 // }
 
 export default function AuthView() {
-  const { loginWithGoogle } = useAuthStore();
+  const { loginWithGoogle, loginWithDevice } = useAuthStore();
 
   return (
     <div className="flex flex-col w-full">
@@ -45,6 +45,16 @@ export default function AuthView() {
           }}
         >
           Continue with Google
+        </Button>
+        <Button
+          variant="outline"
+          size="lg"
+          className="w-full"
+          onClick={() => {
+            loginWithDevice();
+          }}
+        >
+          Continue with Visitor
         </Button>
       </div>
     </div>

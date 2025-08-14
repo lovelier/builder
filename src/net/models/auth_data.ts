@@ -9,7 +9,7 @@ export interface AuthReq {
   device_id: string;
   device_type: string;
   device_info?: string;
-  redirect_uri?: string;
+  id_token?: string; // For Google, Apple, Facebook, Twitter, Discord
 }
 
 export interface AuthResp {
