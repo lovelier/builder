@@ -15,6 +15,7 @@ import Link from "next/link";
 import React from "react";
 import Container from "./container";
 import AuthButton from "./auth-button";
+import useAuthStore from "@/store/auth";
 
 const NavMenu: React.FC = () => {
   return (
@@ -165,6 +166,9 @@ const NavMenu: React.FC = () => {
 };
 
 export default function Header() {
+  const { isAuthenticated } = useAuthStore();
+  console.log("Header isAuthenticated:", isAuthenticated);
+
   return (
     <div className="h-20">
       <header className="fixed top-0 z-50 inset-0 w-full flex justify-center items-center h-20 shadow-2xs bg-background">
@@ -177,13 +181,21 @@ export default function Header() {
               </nav>
             </div>
             <div className="flex flex-row justify-center items-center gap-2">
-              <AuthButton variant="outline" className="cursor-pointer">
-                Log in
-              </AuthButton>
+              {isAuthenticated ? (
+                <Link href="/dashboard" legacyBehavior passHref>
+                  <Button>Goto Dashboard</Button>
+                </Link>
+              ) : (
+                <>
+                  <AuthButton variant="outline" className="cursor-pointer">
+                    Log in
+                  </AuthButton>
 
-              <AuthButton className="cursor-pointer">
-                Get started for free
-              </AuthButton>
+                  <AuthButton className="cursor-pointer">
+                    Get started for free
+                  </AuthButton>
+                </>
+              )}
             </div>
           </div>
         </Container>

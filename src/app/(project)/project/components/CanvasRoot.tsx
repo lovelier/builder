@@ -746,7 +746,7 @@ export const ViewContainer: FunctionComponent<{
       // {...wheelHandle()}
       // ref={wheelRef}
       {...bind()}
-      className="absolute inset-0 touch-none bg-red-50"
+      className="fixed inset-0 touch-none bg-red-50"
       // onClick={(e) => {
       //   console.log("click:", e);
       //   store.setSelected(undefined);
@@ -755,7 +755,7 @@ export const ViewContainer: FunctionComponent<{
       <div
         // {...pinchHandle()}
         ref={pinchRef}
-        className="absolute touch-none inset-0 bg-green-50"
+        className="fixed touch-none inset-0 bg-green-50"
       >
         <div
           ref={ref}

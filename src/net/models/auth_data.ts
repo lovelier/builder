@@ -14,9 +14,10 @@ export interface AuthReq {
 
 export interface AuthResp {
   user_info: {
-    id: string;
+    user_id: string;
     device_id: string;
   };
   is_new_user: boolean;
   is_new_device: boolean;
+  access_token: string;
 }

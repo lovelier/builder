@@ -8,6 +8,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import app from "@/lib/firebase/app";
 import useUserStore from "./user";
 import { AuthResp } from "@/net/models/auth_data";
+import Cookies from "js-cookie";
 
 interface State {
   isAuthenticated: boolean;
@@ -25,9 +26,12 @@ interface Actions {
   loginWithGoogle: () => Promise<void>;
 }
 
+var _accessToken = localStorage.getItem("sc_builder_access_token");
+var _isAuthenticated = _accessToken != null;
+
 const initialState: State = {
   user: undefined,
-  isAuthenticated: false,
+  isAuthenticated: _isAuthenticated,
   isAnonymousUser: true,
   isNewUser: false,
   isNewDevice: false,
@@ -41,9 +45,14 @@ const useAuthStore = create<State & Actions>()(
       // This function updates the authentication state based on the response from the API.
       const updateAuthState = (resp: AuthResp) => {
         console.log("login response:", resp);
+        localStorage.setItem("sc_builder_access_token", resp.access_token);
+        Cookies.set("access_token", resp.access_token, {
+          secure: true, // Use secure cookies in production
+          sameSite: "Strict", // Prevent CSRF attacks
+        });
 
         useUserStore.getState().updateUser({
-          id: resp.user_info.id,
+          id: resp.user_info.user_id,
           deviceId: resp.user_info.device_id,
         });
         set((state) => {
@@ -52,7 +61,7 @@ const useAuthStore = create<State & Actions>()(
           state.isNewUser = resp.is_new_user;
           state.isNewDevice = resp.is_new_device;
           state.user = {
-            id: resp.user_info.id,
+            id: resp.user_info.user_id,
             deviceId: resp.user_info.device_id,
           };
         });
