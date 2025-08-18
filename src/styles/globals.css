@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@import "./themes.css";
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -41,6 +42,9 @@
 
 /* shadcn/ui */
 @custom-variant dark (&:is(.dark *));
+
+@custom-variant fixed (&:is(.layout-fixed *));
+
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
