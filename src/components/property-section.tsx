@@ -395,7 +395,10 @@ const ControlTypeComponentContent: React.FC<{
         }
         onValueChange={(value) => onValueChange?.(prop, value)}
       >
-        <SelectTrigger className="text-xs text-nowrap overflow-hidden h-7 px-1.5">
+        <SelectTrigger
+          size="sm"
+          className="data-[size=sm]:h-7 text-xs text-nowrap overflow-hidden w-full px-1.5 py-1"
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectContent position="item-aligned">
