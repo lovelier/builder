@@ -24,18 +24,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="w-full h-full block overscroll-x-none">
-      {/* <head>
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
-        />
-      </head> */}
-      <body
-        className={`${inter.className} overscroll-x-none overflow-hidden h-full w-full bg-[#eee]`}
-      >
-        {children}
-      </body>
-    </html>
+    // <html lang="en" className="w-full h-full block overscroll-x-none">
+    //   {/* <head>
+    //     <meta
+    //       name="viewport"
+    //       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    //     />
+    //   </head> */}
+    //   <body
+    //     className={`${inter.className} overscroll-x-none overflow-hidden h-full w-full bg-[#eee]`}
+    //   >
+    <>{children}</>
+    //   </body>
+    // </html>
   );
 }

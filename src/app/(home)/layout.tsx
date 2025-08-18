@@ -20,20 +20,22 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({
+export default function SiteLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="w-full block overscroll-x-none">
-      <body
-        className={`${inter.className} overflow-x-hidden overscroll-x-none w-full bg-background`}
-      >
-        <Header />
-        {children}
-        <Footer />
-      </body>
-    </html>
+    // <html lang="en" className="w-full block overscroll-x-none">
+    //   <body
+    //     className={`${inter.className} overflow-x-hidden overscroll-x-none w-full bg-background`}
+    //   >
+    <>
+      <Header />
+      {children}
+      <Footer />
+    </>
+    //   </body>
+    // </html>
   );
 }
