@@ -56,14 +56,18 @@ const SectionSlogan: React.FC = () => {
   );
 };
 
-const Customers: React.FC = () => {
-  var scroll = keyframes`
+var scroll = keyframes`
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
   `;
-  const Wrapper = styled.div`
-    animation: ${scroll} 90s linear infinite;
-  `;
+const Wrapper = styled.div`
+  animation: ${scroll} 90s linear infinite;
+`;
+const Customers: React.FC = () => {
+  // var scroll = keyframes`
+  //     0% { transform: translateX(0); }
+  //     100% { transform: translateX(-100%); }
+  // `;
 
   return (
     <Wrapper className="flex flex-row gap-8 shrink-0">

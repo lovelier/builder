@@ -26,12 +26,13 @@ interface Actions {
   loginWithGoogle: () => Promise<void>;
 }
 
-var _accessToken = localStorage.getItem("sc_builder_access_token");
-var _isAuthenticated = _accessToken != null;
+// var _accessToken = localStorage.getItem("sc_builder_access_token");
+// var _accessToken = Cookies.get("access_token");
+// var _isAuthenticated = _accessToken != null;
 
 const initialState: State = {
   user: undefined,
-  isAuthenticated: _isAuthenticated,
+  isAuthenticated: false,
   isAnonymousUser: true,
   isNewUser: false,
   isNewDevice: false,
