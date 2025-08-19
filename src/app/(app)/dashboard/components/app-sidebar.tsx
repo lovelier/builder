@@ -3,8 +3,12 @@
 import * as React from "react";
 import Link from "next/link";
 import {
+  IconApps,
+  IconAppsFilled,
+  IconArchiveFilled,
   IconCamera,
   IconChartBar,
+  IconComponents,
   IconDashboard,
   IconDatabase,
   IconFileAi,
@@ -12,11 +16,15 @@ import {
   IconFileWord,
   IconFolder,
   IconHelp,
+  IconHome,
+  IconImageInPicture,
   IconInnerShadowTop,
   IconListDetails,
   IconReport,
   IconSearch,
   IconSettings,
+  IconTemplateFilled,
+  IconTrash,
   IconUsers,
 } from "@tabler/icons-react";
 
@@ -30,10 +38,11 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { SearchForm } from "./search-form";
-import { NavDocuments } from "./nav-documents";
+import { NavProjects } from "./nav-projects";
 import { NavSecondary } from "./nav-secondary";
 import { NavMain } from "./nav-main";
 import { NavUser } from "./nav-user";
+import { NavResources } from "./nav-resources";
 
 // import { NavDocuments } from "@/app/(app)/examples/dashboard/components/nav-documents"
 // import { NavMain } from "@/app/(app)/examples/dashboard/components/nav-main"
@@ -138,21 +147,33 @@ const data = {
       icon: IconSearch,
     },
   ],
-  documents: [
+  projects: [
     {
-      name: "Data Library",
+      name: "All",
+      url: "#",
+      icon: IconAppsFilled,
+    },
+    {
+      name: "Archive",
+      url: "#",
+      icon: IconArchiveFilled,
+    },
+  ],
+  resources: [
+    {
+      name: "Assets",
       url: "#",
       icon: IconDatabase,
     },
     {
-      name: "Reports",
+      name: "Components",
       url: "#",
-      icon: IconReport,
+      icon: IconComponents,
     },
     {
-      name: "Word Assistant",
+      name: "Templates",
       url: "#",
-      icon: IconFileWord,
+      icon: IconTemplateFilled,
     },
   ],
 };
@@ -174,13 +195,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <SearchForm />
+        {/* <SearchForm /> */}
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
-        <NavDocuments items={data.documents} />
-        <NavDocuments items={data.documents} />
-        <NavDocuments items={data.documents} />
+        <NavProjects items={data.projects} />
+        <NavResources items={data.resources} />
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
