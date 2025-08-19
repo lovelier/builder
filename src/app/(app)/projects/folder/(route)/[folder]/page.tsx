@@ -6,7 +6,7 @@ import useUserStore from "@/store/user";
 export default async function Page({
   params,
 }: {
-  params: Promise<{ folder: string }>;
+  params: Promise<{ folder: "archive" | "recent" | string }>;
 }) {
   // const user = useUserStore();
   const { folder } = await params;

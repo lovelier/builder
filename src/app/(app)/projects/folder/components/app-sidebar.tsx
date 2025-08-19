@@ -15,6 +15,7 @@ import {
   IconFileDescription,
   IconFileWord,
   IconFolder,
+  IconFolderFilled,
   IconHelp,
   IconHome,
   IconImageInPicture,
@@ -154,6 +155,11 @@ const data = {
       icon: IconAppsFilled,
     },
     {
+      name: "Custom Folder",
+      url: "/projects/folder/custom-folder",
+      icon: IconFolderFilled,
+    },
+    {
       name: "Archive",
       url: "/projects/folder/archive",
       icon: IconArchiveFilled,
@@ -200,7 +206,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarContent>
         <NavMain items={data.navMain} />
         <NavProjects items={data.projects} />
-        <NavResources items={data.resources} />
+        {/* <NavResources items={data.resources} /> */}
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>

@@ -16,7 +16,7 @@ export default function FolderLayout({
         } as React.CSSProperties
       }
     >
-      <AppSidebar variant="floating" />
+      <AppSidebar variant="sidebar" />
       <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>
   );
