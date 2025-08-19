@@ -22,11 +22,9 @@ const NavMenu: React.FC = () => {
     <NavigationMenu viewport={true}>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <Link href="/builder" legacyBehavior passHref>
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Products
-            </NavigationMenuLink>
-          </Link>
+          <NavigationMenuLink className={navigationMenuTriggerStyle()} asChild>
+            <Link href="/builder">Products</Link>
+          </NavigationMenuLink>
           {/* <NavigationMenuTrigger className="cursor-pointer">
             Products
           </NavigationMenuTrigger>
@@ -50,11 +48,9 @@ const NavMenu: React.FC = () => {
           </NavigationMenuContent> */}
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <Link href="/builder" legacyBehavior passHref>
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Solutions
-            </NavigationMenuLink>
-          </Link>
+          <NavigationMenuLink className={navigationMenuTriggerStyle()} asChild>
+            <Link href="/builder">Solutions</Link>
+          </NavigationMenuLink>
           {/* <NavigationMenuTrigger className="cursor-pointer">
             Solutions
           </NavigationMenuTrigger>
@@ -78,11 +74,9 @@ const NavMenu: React.FC = () => {
           </NavigationMenuContent> */}
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <Link href="/builder" legacyBehavior passHref>
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Community
-            </NavigationMenuLink>
-          </Link>
+          <NavigationMenuLink className={navigationMenuTriggerStyle()} asChild>
+            <Link href="/builder">Community</Link>
+          </NavigationMenuLink>
           {/* <NavigationMenuTrigger className="cursor-pointer">
             Community
           </NavigationMenuTrigger>
@@ -106,11 +100,9 @@ const NavMenu: React.FC = () => {
           </NavigationMenuContent> */}
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <Link href="/builder" legacyBehavior passHref>
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Resources
-            </NavigationMenuLink>
-          </Link>
+          <NavigationMenuLink className={navigationMenuTriggerStyle()} asChild>
+            <Link href="/builder">Resources</Link>
+          </NavigationMenuLink>
           {/* <NavigationMenuTrigger className="cursor-pointer">
             Resources
           </NavigationMenuTrigger>
@@ -134,11 +126,9 @@ const NavMenu: React.FC = () => {
           </NavigationMenuContent> */}
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <Link href="/pricing" legacyBehavior passHref>
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Pricing
-            </NavigationMenuLink>
-          </Link>
+          <NavigationMenuLink className={navigationMenuTriggerStyle()} asChild>
+            <Link href="/pricing">Pricing</Link>
+          </NavigationMenuLink>
           {/* <NavigationMenuTrigger>Pricing</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul>
@@ -182,7 +172,7 @@ export default function Header() {
             </div>
             <div className="flex flex-row justify-center items-center gap-2">
               {isAuthenticated ? (
-                <Link href="/dashboard" legacyBehavior passHref>
+                <Link href="/dashboard">
                   <Button>Goto Dashboard</Button>
                 </Link>
               ) : (
