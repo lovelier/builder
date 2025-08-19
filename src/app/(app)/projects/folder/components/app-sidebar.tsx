@@ -186,7 +186,7 @@ const data = {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
-    <Sidebar collapsible="none" className="h-auto border-r" {...props}>
+    <Sidebar collapsible="icon" className="h-auto border-r" {...props}>
       <SidebarHeader className="border-b">
         <SidebarMenu>
           <SidebarMenuItem>
