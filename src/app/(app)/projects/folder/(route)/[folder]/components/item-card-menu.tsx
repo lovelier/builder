@@ -22,22 +22,21 @@ export function ItemCardMenu() {
         <Button
           variant="outline"
           size="sm"
-          className="cursor-pointer invisible group-hover:visible data-[state=open]:visible"
-          //   className="cursor-pointer opacity-0 group-hover:opacity-100 data-[state=open]:opacity-100 transition-opacity duration-200 pointer-events-none group-hover:pointer-events-auto data-[state=open]:pointer-events-auto"
+          className="cursor-pointer invisible group-hover:visible data-[state=open]:visible h-7 text-xs"
         >
           <IconDots />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        // className="w-56"
+        // className="text-xs"
         align="end"
         sideOffset={4}
         avoidCollisions={true}
       >
-        <DropdownMenuItem>Rename</DropdownMenuItem>
-        <DropdownMenuItem>Duplicate</DropdownMenuItem>
+        <DropdownMenuItem className="text-xs">Rename</DropdownMenuItem>
+        <DropdownMenuItem className="text-xs">Duplicate</DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>Archive</DropdownMenuItem>
+        <DropdownMenuItem className="text-xs">Archive</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

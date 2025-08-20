@@ -75,14 +75,14 @@ const data = {
       title: "Project 1",
       description: "Description 1",
       folder: "recent",
-      isArchived: false,
+      isArchived: true,
     },
     {
       id: "222222",
       title: "Project 1",
       description: "Description 1",
       folder: "recent",
-      isArchived: false,
+      isArchived: true,
     },
   ],
 };

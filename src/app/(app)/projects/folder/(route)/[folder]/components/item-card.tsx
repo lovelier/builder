@@ -41,10 +41,17 @@ export default function ItemCard({
         </Link>
         {card.isArchived ? (
           <div className="hidden group-hover:flex flex-row gap-1 ml-auto">
-            <Button size="sm" className="animate-in zoom-in-50 duration-300">
+            <Button
+              size="sm"
+              className="animate-in zoom-in-70 duration-300 h-7 text-xs cursor-pointer"
+            >
               Unarchive
             </Button>
-            <Button size="sm" className="animate-in zoom-in-50 duration-300">
+            <Button
+              size="sm"
+              variant="destructive"
+              className="animate-in zoom-in-70 duration-300 h-7 text-xs cursor-pointer"
+            >
               Delete
             </Button>
           </div>
