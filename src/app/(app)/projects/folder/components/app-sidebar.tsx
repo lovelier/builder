@@ -156,7 +156,7 @@ const data = {
     },
     {
       name: "Custom Folder",
-      url: "/projects/folder/custom-folder",
+      url: "/projects/folder/aaaa",
       icon: IconFolderFilled,
     },
     {

@@ -282,6 +282,17 @@ input[type="number"] {
   --spark-max-content-width: 1440px;
 }
 
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @media (min-width: 1920px) {
   :root {
     --spark-max-content-width: 1440px;

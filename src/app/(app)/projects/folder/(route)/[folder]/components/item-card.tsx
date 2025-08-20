@@ -1,14 +1,26 @@
 import { Button } from "@/components/ui/button";
+
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
+import { ItemCardMenu } from "./item-card-menu";
 
-export default function ItemCard() {
+export default function ItemCard({
+  card,
+}: {
+  card: {
+    id: string;
+    title: string;
+    description: string;
+    folder: string;
+    isArchived: boolean;
+  };
+}) {
   return (
-    <Link href="/projects/1">
-      <div className="group flex flex-col gap-4">
+    <div className="group flex flex-col gap-4">
+      <Link href={`/projects/${card.id}`}>
         <div className="transform transition hover:-translate-y-3 duration-500 motion-reduce:transition-none motion-reduce:hover:transform-none">
           <div
-            className="bg-[#fafafa] dark:bg-[#333] aspect-[10/16] rounded-xs overflow-hidden"
+            className="bg-[#fafafa] dark:bg-[#333] aspect-[300/370] rounded-[6px] overflow-hidden"
             style={{
               boxShadow:
                 "#00000005 0 0 2px 1px, #00000002 0 .6021px 2.0474px, #00000006 0 2.2885px 7.781px, #0000001a 0 10px 34px",
@@ -17,21 +29,30 @@ export default function ItemCard() {
             {/* project 内容 */}
           </div>
         </div>
-        <div className="flex flex-row gap-2">
+      </Link>
+      <div className="flex flex-row gap-2">
+        <Link href={`/projects/${card.id}`} className="flex flex-grow">
           <div className="flex flex-col gap-1">
-            <div className="text-sm font-medium">Untitled</div>
+            <div className="text-sm font-medium">{card.title}</div>
             <div className="text-xs text-[#888] line-clamp-1">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
-              quos.
+              {card.description}
             </div>
           </div>
+        </Link>
+        {card.isArchived ? (
           <div className="hidden group-hover:flex flex-row gap-1 ml-auto">
-            <Button size="sm">Unarchive</Button>
-            <Button size="sm">Delete</Button>
+            <Button size="sm" className="animate-in zoom-in-50 duration-300">
+              Unarchive
+            </Button>
+            <Button size="sm" className="animate-in zoom-in-50 duration-300">
+              Delete
+            </Button>
           </div>
-        </div>
+        ) : (
+          <ItemCardMenu />
+        )}
       </div>
-    </Link>
+    </div>
   );
 }
 
