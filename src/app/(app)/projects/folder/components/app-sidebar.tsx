@@ -164,6 +164,11 @@ const data = {
       url: "/projects/folder/archive",
       icon: IconArchiveFilled,
     },
+    {
+      name: "Trash",
+      url: "/projects/folder/trash",
+      icon: IconTrash,
+    },
   ],
   resources: [
     {

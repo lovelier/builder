@@ -13,9 +13,10 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import apiService from "@/net/api-service";
 import { IconDots } from "@tabler/icons-react";
 
-export function ItemCardMenu() {
+export function ItemCardMenu({ projectId }: { projectId: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -33,10 +34,26 @@ export function ItemCardMenu() {
         sideOffset={4}
         avoidCollisions={true}
       >
-        <DropdownMenuItem className="text-xs">Rename</DropdownMenuItem>
-        <DropdownMenuItem className="text-xs">Duplicate</DropdownMenuItem>
+        <DropdownMenuItem className="text-xs cursor-pointer">
+          Rename
+        </DropdownMenuItem>
+        <DropdownMenuItem className="text-xs cursor-pointer">
+          Duplicate
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="text-xs">Archive</DropdownMenuItem>
+        <DropdownMenuItem
+          className="text-xs cursor-pointer"
+          onClick={async () => {
+            console.log("Archive");
+            try {
+              await apiService.archiveProject(projectId);
+            } catch (error) {
+              console.error(error);
+            }
+          }}
+        >
+          Archive
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

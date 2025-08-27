@@ -1,9 +1,12 @@
+"use client";
+
 import { IconCirclePlusFilled } from "@tabler/icons-react";
 
 import { Button } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
 import { ModeSwitcher } from "@/components/mode-switcher";
+import apiService from "@/net/api-service";
 
 export function SiteHeader() {
   return (
@@ -16,7 +19,21 @@ export function SiteHeader() {
         />
         <h1 className="text-base font-medium">Documents</h1>
         <div className="ml-auto flex items-center gap-2">
-          <Button size="sm" className="hidden h-7 sm:flex">
+          <Button
+            size="sm"
+            className="hidden h-7 sm:flex cursor-pointer"
+            onClick={async () => {
+              try {
+                await apiService.createProject({
+                  editor_type: "app",
+                  folder_id: "recent",
+                  team_id: "1",
+                });
+              } catch (error) {
+                console.error(error);
+              }
+            }}
+          >
             <IconCirclePlusFilled />
             <span>Quick Create</span>
           </Button>

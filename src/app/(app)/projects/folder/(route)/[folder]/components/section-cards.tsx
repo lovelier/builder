@@ -1,4 +1,9 @@
+"use client";
+
+import apiService from "@/net/api-service";
 import ItemCard, { ItemCardSkeleton } from "./item-card";
+import { Project } from "@/net/models/project_data";
+import { useEffect, useState, useCallback } from "react";
 
 const data = {
   recent: [
@@ -88,7 +93,29 @@ const data = {
 };
 
 export default function SectionCards({ folder }: { folder: string }) {
-  const cards = data[folder as keyof typeof data];
+  // const cards = data[folder as keyof typeof data];
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const fetchProjects = useCallback(async () => {
+    setLoading(true);
+    try {
+      const resp = await apiService.getProjects(folder);
+      setProjects(resp.data.projects);
+    } catch (error) {
+      console.error(error);
+      setError(error as string);
+    } finally {
+      setLoading(false);
+    }
+  }, [folder]);
+
+  useEffect(() => {
+    fetchProjects();
+  }, [fetchProjects]);
+
+  console.log("build selection cards");
+
   return (
     <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
       {/* <SectionCards /> */}
@@ -104,12 +131,26 @@ export default function SectionCards({ folder }: { folder: string }) {
         </div>
       </div>
       <div className="grid gap-10 px-10 grid-cols-1 @[640px]:grid-cols-2 @[900px]:grid-cols-3 @[1200px]:grid-cols-4 @[1500px]:grid-cols-5 @[1900px]:grid-cols-6">
-        {cards ? (
-          cards.map((card) => <ItemCard card={card} key={card.id} />)
+        {loading ? (
+          // 加载状态：显示骨架屏
+          Array.from({ length: 1 }).map((_, index) => (
+            <ItemCardSkeleton key={index} />
+          ))
+        ) : error ? (
+          // 错误状态：显示错误信息
+          <div className="col-span-full text-center text-red-500">
+            Error: {error}
+          </div>
+        ) : projects && projects.length > 0 ? (
+          // 成功状态：显示项目列表
+          projects.map((project) => (
+            <ItemCard project={project} key={project.id} />
+          ))
         ) : (
-          <>
-            <div>have no items</div>
-          </>
+          // 空状态：显示无数据信息
+          <div className="col-span-full text-center text-gray-500">
+            No projects found
+          </div>
         )}
       </div>
     </div>
