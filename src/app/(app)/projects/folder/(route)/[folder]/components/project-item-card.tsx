@@ -1,12 +1,16 @@
-import { Button } from "@/components/ui/button";
+"use client";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
-import { ItemCardMenu } from "./item-card-menu";
+import { ProjectItemMenu } from "./project-item-ops";
 import { Project } from "@/net/models/project_data";
 import apiService from "@/net/api-service";
+import { ProjectItemButton } from "./project-item-ops";
+import { useRouter } from "next/navigation";
 
-export default function ItemCard({ project }: { project: Project }) {
+export default function ProjectItemCard({ project }: { project: Project }) {
+  const router = useRouter();
+
   return (
     <div className="group flex flex-col gap-4">
       <Link href={`/projects/${project.id}`}>
@@ -35,7 +39,12 @@ export default function ItemCard({ project }: { project: Project }) {
           <div className="hidden group-hover:flex flex-row gap-1 ml-auto">
             {project.trashed_at > 0 ? (
               <>
-                <Button
+                <ProjectItemButton
+                  label="Restore"
+                  onClick={() => apiService.restoreProject(project.id)}
+                  onSuccess={() => router.refresh()}
+                />
+                {/* <Button
                   size="sm"
                   className="animate-in zoom-in-70 duration-300 h-7 text-xs cursor-pointer"
                   onClick={async () => {
@@ -47,8 +56,8 @@ export default function ItemCard({ project }: { project: Project }) {
                   }}
                 >
                   Restore
-                </Button>
-                <Button
+                </Button> */}
+                {/* <Button
                   size="sm"
                   variant="destructive"
                   className="animate-in zoom-in-70 duration-300 h-7 text-xs cursor-pointer"
@@ -61,11 +70,29 @@ export default function ItemCard({ project }: { project: Project }) {
                   }}
                 >
                   Delete
-                </Button>
+                </Button> */}
+                <ProjectItemButton
+                  label="Delete"
+                  variant="destructive"
+                  onClick={() => apiService.deleteProject(project.id)}
+                  onSuccess={() => router.refresh()}
+                  alertOptions={{
+                    title: "Delete Project",
+                    description:
+                      "Deleting a project will delete it for all collaborators and cannot be undone.",
+                    cancelText: "Cancel",
+                    actionText: "Delete Project",
+                  }}
+                />
               </>
             ) : (
               <>
-                <Button
+                <ProjectItemButton
+                  label="Unarchive"
+                  onClick={() => apiService.unarchiveProject(project.id)}
+                  onSuccess={() => router.refresh()}
+                />
+                {/* <Button
                   size="sm"
                   className="animate-in zoom-in-70 duration-300 h-7 text-xs cursor-pointer"
                   onClick={async () => {
@@ -77,8 +104,8 @@ export default function ItemCard({ project }: { project: Project }) {
                   }}
                 >
                   Unarchive
-                </Button>
-                <Button
+                </Button> */}
+                {/* <Button
                   size="sm"
                   variant="destructive"
                   className="animate-in zoom-in-70 duration-300 h-7 text-xs cursor-pointer"
@@ -91,12 +118,24 @@ export default function ItemCard({ project }: { project: Project }) {
                   }}
                 >
                   Trash
-                </Button>
+                </Button> */}
+                <ProjectItemButton
+                  label="Trash"
+                  variant="destructive"
+                  onClick={() => apiService.trashProject(project.id)}
+                  onSuccess={() => router.refresh()}
+                  alertOptions={{
+                    title: "Trash Project",
+                    description: "Are you sure you want to trash this project?",
+                    cancelText: "Cancel",
+                    actionText: "Trash Project",
+                  }}
+                />
               </>
             )}
           </div>
         ) : (
-          <ItemCardMenu projectId={project.id} />
+          <ProjectItemMenu projectId={project.id} />
         )}
       </div>
     </div>
