@@ -53,13 +53,13 @@ export function ProjectItemMenu({ projectId }: { projectId: string }) {
           label="Archive"
           onClick={() => apiService.archiveProject(projectId)}
           onSuccess={() => router.refresh()}
-          // alertOptions={{
-          //   title: "Archive Project",
-          //   description:
-          //     "This will move the project to the workspace archive for all My Workspace members and unpublish its sites.",
-          //   cancelText: "Cancel",
-          //   actionText: "Archive Project",
-          // }}
+          alertOptions={{
+            title: "Archive Project",
+            description:
+              "This will move the project to the workspace archive for all My Workspace members and unpublish its sites.",
+            cancelText: "Cancel",
+            actionText: "Archive Project",
+          }}
         />
         <ProjectItemMenuItem
           label="Trash"
@@ -116,6 +116,7 @@ function ProjectItemMenuItem({
       cancelText={alertOptions.cancelText}
       actionText={alertOptions.actionText}
       onAction={fetch}
+      variant="destructive"
     >
       {menuItem}
     </AlertView>
@@ -169,6 +170,7 @@ export function ProjectItemButton({
       cancelText={alertOptions.cancelText}
       actionText={alertOptions.actionText}
       onAction={fetch}
+      variant="destructive"
     >
       {button}
     </AlertView>

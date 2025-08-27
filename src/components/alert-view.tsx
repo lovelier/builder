@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import {
   AlertDialog,
   AlertDialogContent,
@@ -9,6 +10,7 @@ import {
   AlertDialogAction,
   AlertDialogHeader,
 } from "./ui/alert-dialog";
+import { Button, buttonVariants } from "./ui/button";
 
 export default function AlertView({
   children,
@@ -16,14 +18,20 @@ export default function AlertView({
   description,
   cancelText = "Cancel",
   actionText = "Confirm",
+  // cancelNode,
+  // actionNode,
+  variant = "default",
   onCancel,
   onAction,
 }: {
   children: React.ReactNode;
   title?: string;
   description: string;
-  cancelText: string;
-  actionText: string;
+  cancelText?: string;
+  actionText?: string;
+  // cancelNode?: React.ReactNode;
+  // actionNode?: React.ReactNode;
+  variant?: "default" | "destructive";
   onCancel?: () => void;
   onAction?: () => void;
 }) {
@@ -41,7 +49,10 @@ export default function AlertView({
           <AlertDialogCancel className="cursor-pointer" onClick={onCancel}>
             {cancelText}
           </AlertDialogCancel>
-          <AlertDialogAction className="cursor-pointer" onClick={onAction}>
+          <AlertDialogAction
+            className={cn(buttonVariants({ variant }), "cursor-pointer")}
+            onClick={onAction}
+          >
             {actionText}
           </AlertDialogAction>
         </AlertDialogFooter>

@@ -44,33 +44,6 @@ export default function ProjectItemCard({ project }: { project: Project }) {
                   onClick={() => apiService.restoreProject(project.id)}
                   onSuccess={() => router.refresh()}
                 />
-                {/* <Button
-                  size="sm"
-                  className="animate-in zoom-in-70 duration-300 h-7 text-xs cursor-pointer"
-                  onClick={async () => {
-                    try {
-                      await apiService.restoreProject(project.id);
-                    } catch (error) {
-                      console.error(error);
-                    }
-                  }}
-                >
-                  Restore
-                </Button> */}
-                {/* <Button
-                  size="sm"
-                  variant="destructive"
-                  className="animate-in zoom-in-70 duration-300 h-7 text-xs cursor-pointer"
-                  onClick={async () => {
-                    try {
-                      await apiService.deleteProject(project.id);
-                    } catch (error) {
-                      console.error(error);
-                    }
-                  }}
-                >
-                  Delete
-                </Button> */}
                 <ProjectItemButton
                   label="Delete"
                   variant="destructive"
@@ -92,33 +65,6 @@ export default function ProjectItemCard({ project }: { project: Project }) {
                   onClick={() => apiService.unarchiveProject(project.id)}
                   onSuccess={() => router.refresh()}
                 />
-                {/* <Button
-                  size="sm"
-                  className="animate-in zoom-in-70 duration-300 h-7 text-xs cursor-pointer"
-                  onClick={async () => {
-                    try {
-                      await apiService.unarchiveProject(project.id);
-                    } catch (error) {
-                      console.error(error);
-                    }
-                  }}
-                >
-                  Unarchive
-                </Button> */}
-                {/* <Button
-                  size="sm"
-                  variant="destructive"
-                  className="animate-in zoom-in-70 duration-300 h-7 text-xs cursor-pointer"
-                  onClick={async () => {
-                    try {
-                      await apiService.trashProject(project.id);
-                    } catch (error) {
-                      console.error(error);
-                    }
-                  }}
-                >
-                  Trash
-                </Button> */}
                 <ProjectItemButton
                   label="Trash"
                   variant="destructive"
