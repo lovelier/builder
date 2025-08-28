@@ -23,7 +23,7 @@ export default function EditorPage() {
         {/* </div> */}
       </ViewContainer>
       {/* <HudView /> */}
-      <NodePropsWrapper />
+      {/* <NodePropsWrapper /> */}
     </div>
   );
 }
