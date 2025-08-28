@@ -20,7 +20,7 @@ export default function ProjectLayout({
       >
         <NavHeader />
         <MainSidebar />
-        <div className="absolute inset-0 top-(--editor-header-height)">
+        <div className="absolute inset-0 top-(--editor-header-height) bg-[#eeeeee] dark:bg-[#1d1d1d]">
           {children}
         </div>
         <PropsSidebar />

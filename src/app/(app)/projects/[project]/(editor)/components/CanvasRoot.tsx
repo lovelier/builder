@@ -45,14 +45,14 @@ const getLayoutStyle = (node: LayoutProps): CSSProperties => {
         node.stackAlignment == "start"
           ? "flex-start"
           : node.stackAlignment == "end"
-          ? "flex-end"
-          : "center";
+            ? "flex-end"
+            : "center";
       style.justifyContent =
         node.stackDistribution == "start"
           ? "flex-start"
           : node.stackDistribution == "end"
-          ? "flex-end"
-          : node.stackDistribution ?? "flex-start";
+            ? "flex-end"
+            : (node.stackDistribution ?? "flex-start");
     } else if (node.layout == "grid") {
       style.display = "grid";
       style.gridTemplateColumns = `repeat(${node.gridColumnCount}, ${
@@ -64,8 +64,8 @@ const getLayoutStyle = (node: LayoutProps): CSSProperties => {
         node.gridRowHeightType == "fixed"
           ? `${node.gridRowHeight}px`
           : node.gridRowHeightType == "auto"
-          ? "minmax(0px, 1fr)"
-          : "min-content";
+            ? "minmax(0px, 1fr)"
+            : "min-content";
       if (node.gridColumnCount != "auto-fill") {
         style.gridTemplateRows = `repeat(${node.gridRowCount}, ${style.gridAutoRows})`;
       }
@@ -502,19 +502,58 @@ const NodeView: FunctionComponent<{ nodeId: string; parent?: LayoutProps }> = ({
 export const BreakpointView: FunctionComponent<{ nodeId: string }> = ({
   nodeId,
 }) => {
+  const ref = React.useRef<HTMLDivElement>(null);
   return (
-    <div className="relative">
-      <header
-        className="absolute w-full flex items-center min-h-8 rounded-xl p-3 text-[#0099ff] bg-[#0099ff19] will-change-transform font-semibold"
-        style={{
-          transform: "translateX(0px) translateY(-100%) translateY(-12px)",
-        }}
-      >
-        <div className="">header</div>
-      </header>
+    <div className="relative" ref={ref}>
+      <BreakpointHeader nodeId={nodeId} ref={ref} />
       <NodeView nodeId={nodeId} />
       {/* <FrameView nodeId={nodeId!} /> */}
     </div>
+  );
+};
+
+const BreakpointHeader: FunctionComponent<{
+  nodeId: string;
+  ref: React.RefObject<HTMLDivElement | null>;
+}> = ({ nodeId, ref }) => {
+  const store = useStudioStore((state) => ({
+    scale: 1 / (state.scale || 1),
+    hidden: state.moving || state.scaling || state.grabbing,
+  }));
+
+  if (store.hidden || ref.current == null) return null;
+
+  const mini = store.scale > 1.25;
+  const rect = ref.current.getBoundingClientRect();
+  const height = mini ? 16 : 38;
+  const gap = mini ? 3 : 10;
+  const radius = mini ? 5 : 10;
+  // console.log(rect);
+
+  return (
+    <header
+      className="absolute flex items-center text-[#999999] bg-[rgba(153,153,153,.1)] hover:text-[#0099ff] hover:bg-[rgba(0,153,255,.1)] will-change-transform cursor-pointer"
+      style={{
+        left: `0px`,
+        top: `${(-height - gap) * store.scale}px`, // 向上偏移，避免遮挡内容
+        width: `${rect.width}px`,
+        padding: `${gap}px`,
+        fontSize: `${height - gap * 2}px`,
+        borderRadius: `${radius}px`,
+        // 使用反向缩放抵消父容器的 scale 影响
+        transform: `scale(${store.scale})`,
+        transformOrigin: "left top",
+      }}
+    >
+      <div
+        className=""
+        style={{
+          lineHeight: `${height - gap * 2}px`,
+        }}
+      >
+        header
+      </div>
+    </header>
   );
 };
 
@@ -746,7 +785,7 @@ export const ViewContainer: FunctionComponent<{
       // {...wheelHandle()}
       // ref={wheelRef}
       {...bind()}
-      className="fixed inset-0 touch-none bg-red-50"
+      className="absolute inset-0 touch-none"
       // onClick={(e) => {
       //   console.log("click:", e);
       //   store.setSelected(undefined);
@@ -755,7 +794,7 @@ export const ViewContainer: FunctionComponent<{
       <div
         // {...pinchHandle()}
         ref={pinchRef}
-        className="fixed touch-none inset-0 bg-green-50"
+        className="absolute touch-none inset-0"
       >
         <div
           ref={ref}

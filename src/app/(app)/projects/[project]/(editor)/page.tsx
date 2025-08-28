@@ -15,16 +15,16 @@ export default function EditorPage() {
   const nodeId = page?.children?.[0];
 
   return (
-    <div className="absolute inset-0">
-      <ViewContainer>
-        {/* <div className="flex flex-row gap-60"> */}
-        <BreakpointView nodeId={nodeId!} />
-        {/* <BreakpointView nodeId={nodeId!} /> */}
-        {/* </div> */}
-      </ViewContainer>
-      {/* <HudView /> */}
-      {/* <NodePropsWrapper /> */}
-    </div>
+    // <div className="absolute inset-0">
+    <ViewContainer>
+      {/* <div className="flex flex-row gap-60"> */}
+      <BreakpointView nodeId={nodeId!} />
+      {/* <BreakpointView nodeId={nodeId!} /> */}
+      {/* </div> */}
+    </ViewContainer>
+    // {/* <HudView /> */}
+    // {/* <NodePropsWrapper /> */}
+    // </div>
   );
 }
 
