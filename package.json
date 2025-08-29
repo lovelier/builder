@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build": "rm -rf .next && next build",
     "start": "next start",
     "lint": "next lint",
     "api": "protoc --proto_path=./proto/api --proto_path=./proto/third_party --ts_out=src/net/models --ts_opt=no_namespace --ts_opt=no_grpc ./proto/api/builder/v1/*.proto"

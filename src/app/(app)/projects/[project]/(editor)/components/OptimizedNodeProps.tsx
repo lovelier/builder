@@ -118,6 +118,7 @@ const PositionControls = memo<{ nodeId: string }>(({ nodeId }) => {
     </LazyLoad>
   );
 });
+PositionControls.displayName = "PositionControls";
 
 // 懒加载的尺寸控制组件
 const SizeControls = memo<{ nodeId: string }>(({ nodeId }) => {
@@ -127,6 +128,7 @@ const SizeControls = memo<{ nodeId: string }>(({ nodeId }) => {
     </LazyLoad>
   );
 });
+SizeControls.displayName = "SizeControls";
 
 // 懒加载的布局控制组件
 const LayoutControls = memo<{ nodeId: string }>(({ nodeId }) => {
@@ -136,6 +138,7 @@ const LayoutControls = memo<{ nodeId: string }>(({ nodeId }) => {
     </LazyLoad>
   );
 });
+LayoutControls.displayName = "LayoutControls";
 
 // 懒加载的样式控制组件
 const StylesControls = memo<{ nodeId: string }>(({ nodeId }) => {
@@ -145,6 +148,7 @@ const StylesControls = memo<{ nodeId: string }>(({ nodeId }) => {
     </LazyLoad>
   );
 });
+StylesControls.displayName = "StylesControls";
 
 // 懒加载的变换控制组件
 const TransformsControls = memo<{ nodeId: string }>(({ nodeId }) => {
@@ -154,6 +158,7 @@ const TransformsControls = memo<{ nodeId: string }>(({ nodeId }) => {
     </LazyLoad>
   );
 });
+TransformsControls.displayName = "TransformsControls";
 
 // 优化的位置视图组件
 const PositionView = memo<{ nodeId: string }>(({ nodeId }) => {
@@ -202,6 +207,7 @@ const PositionView = memo<{ nodeId: string }>(({ nodeId }) => {
     />
   );
 });
+PositionView.displayName = "PositionView";
 
 // 优化的尺寸视图组件
 const SizeView = memo<{ nodeId: string }>(({ nodeId }) => {
@@ -306,6 +312,7 @@ const SizeView = memo<{ nodeId: string }>(({ nodeId }) => {
     />
   );
 });
+SizeView.displayName = "SizeView";
 
 // 优化的布局视图组件
 const LayoutView = memo<{ nodeId: string }>(({ nodeId }) => {
@@ -364,6 +371,7 @@ const LayoutView = memo<{ nodeId: string }>(({ nodeId }) => {
     />
   );
 });
+LayoutView.displayName = "LayoutView";
 
 // 优化的样式视图组件
 const StylesView = memo<{ nodeId: string }>(({ nodeId }) => {
@@ -422,6 +430,7 @@ const StylesView = memo<{ nodeId: string }>(({ nodeId }) => {
     />
   );
 });
+StylesView.displayName = "StylesView";
 
 // 优化的变换视图组件
 const TransformsView = memo<{ nodeId: string }>(({ nodeId }) => {
@@ -475,5 +484,6 @@ const TransformsView = memo<{ nodeId: string }>(({ nodeId }) => {
     />
   );
 });
+TransformsView.displayName = "TransformsView";
 
 export default OptimizedNodeProps;

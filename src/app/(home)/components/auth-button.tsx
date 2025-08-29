@@ -21,13 +21,6 @@ function AuthButton({ ...props }: React.ComponentProps<typeof Button>) {
   console.log("AuthButton", isAuthenticated, user, "children:", props.children);
 
   useEffect(() => {
-    console.log(
-      "auth state changed:",
-      isAuthenticated,
-      user,
-      "children:",
-      props.children
-    );
     // setOpen(!isAuthenticated);
     if (isAuthenticated) {
       setOpen(false);
@@ -43,7 +36,7 @@ function AuthButton({ ...props }: React.ComponentProps<typeof Button>) {
         <DialogHeader hidden>
           <DialogTitle>Edit profile</DialogTitle>
           <DialogDescription>
-            Make changes to your profile here. Click save when you're done.
+            {`Make changes to your profile here. Click save when you're done.`}
           </DialogDescription>
         </DialogHeader>
         <AuthView />
