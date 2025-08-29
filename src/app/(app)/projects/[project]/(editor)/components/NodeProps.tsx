@@ -44,7 +44,7 @@ import {
 } from "@/components/icons/framer-align";
 
 export default function NodeProps(props: { nodeId: string }) {
-  const node = useProjectStore((state) => getNodeById(state, props.nodeId));
+  // const node = useProjectStore((state) => getNodeById(state, props.nodeId));
 
   return (
     <div className="flex flex-col h-full select-none">

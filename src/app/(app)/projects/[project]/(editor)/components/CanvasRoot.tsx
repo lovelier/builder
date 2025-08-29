@@ -523,35 +523,35 @@ const BreakpointHeader: FunctionComponent<{
 
   if (store.hidden || ref.current == null) return null;
 
-  const mini = store.scale > 1.25;
+  const mini = store.scale > 1 / 0.25;
   const rect = ref.current.getBoundingClientRect();
-  const height = mini ? 16 : 38;
+  const height = mini ? 18 : 38;
   const gap = mini ? 3 : 10;
   const radius = mini ? 5 : 10;
   // console.log(rect);
-
+  // bg-[rgba(153,153,153,.1)]
   return (
-    <header
-      className="absolute flex items-center text-[#999999] bg-[rgba(153,153,153,.1)] hover:text-[#0099ff] hover:bg-[rgba(0,153,255,.1)] will-change-transform cursor-pointer"
-      style={{
-        left: `0px`,
-        top: `${(-height - gap) * store.scale}px`, // 向上偏移，避免遮挡内容
-        width: `${rect.width}px`,
-        padding: `${gap}px`,
-        fontSize: `${height - gap * 2}px`,
-        borderRadius: `${radius}px`,
-        // 使用反向缩放抵消父容器的 scale 影响
-        transform: `scale(${store.scale})`,
-        transformOrigin: "left top",
-      }}
-    >
+    <header className="absolute animate-in fade-in duration-200 ease-out">
       <div
-        className=""
+        className="absolute flex items-center text-[#999999] bg-[rgba(153,153,153,.1)] hover:text-[#0099ff] hover:bg-[rgba(0,153,255,.1)] will-change-transform cursor-pointer "
         style={{
-          lineHeight: `${height - gap * 2}px`,
+          width: `${rect.width}px`,
+          padding: `${gap}px`,
+          fontSize: `${height - gap * 2 - 3}px`,
+          borderRadius: `${radius}px`,
+          // 使用反向缩放抵消父容器的 scale 影响
+          transform: `translateX(0px) translateY(-100%) translateY(-${gap * store.scale}px) scale(${store.scale})`,
+          transformOrigin: "left bottom",
         }}
       >
-        header
+        <div
+          className="text-nowrap whitespace-nowrap overflow-hidden text-ellipsis"
+          style={{
+            lineHeight: `${height - gap * 2}px`,
+          }}
+        >
+          Desktop 1200
+        </div>
       </div>
     </header>
   );
