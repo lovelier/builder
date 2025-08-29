@@ -15,6 +15,7 @@ export default function ProjectLayout({
           {
             // "--sidebar-width": "calc(var(--spacing) * 64)",
             "--editor-header-height": "calc(var(--spacing) * 12 + 1px)",
+            // "--sidebar-width-icon": "calc(var(--spacing) * 64)",
           } as React.CSSProperties
         }
       >
