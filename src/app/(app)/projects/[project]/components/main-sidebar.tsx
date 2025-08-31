@@ -22,23 +22,26 @@ import {
   IconTree,
 } from "@tabler/icons-react";
 import MainSidebarPages from "./main-sidebar-pages";
+import { Separator } from "@/components/ui/separator";
+import MainSidebarLayers from "./main-sidebar-layers";
+import MainSidebarComponents from "./main-sidebar-components";
 
 const data = {
   navMain: [
     {
-      title: "Figma",
+      title: "Pages",
       icon: IconFiles,
-      page: <MainSidebarPages cmdType="Figma" />,
+      page: <MainSidebarPages cmdType="pages" />,
     },
     {
-      title: "Figma2",
+      title: "Layers",
       icon: IconBrandFigma,
-      page: <MainSidebarPages cmdType="Figma2" />,
+      page: <MainSidebarLayers cmdType="layers" />,
     },
     {
-      title: "Figma3",
+      title: "Components",
       icon: IconListTree,
-      page: <MainSidebarPages cmdType="Figma3" />,
+      page: <MainSidebarComponents cmdType="components" />,
     },
   ],
   navMain2: [
@@ -130,9 +133,7 @@ export default function MainSidebar() {
                 ))}
               </SidebarMenu>
             </SidebarGroupContent>
-          </SidebarGroup>
-          <SidebarSeparator />
-          <SidebarGroup className="p-1">
+            <Separator className="px-1 my-2" />
             <SidebarGroupContent className="">
               <SidebarMenu className="gap-2">
                 {data.navMain2.map((item) => (
@@ -167,8 +168,12 @@ export default function MainSidebar() {
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>
-            </SidebarGroupContent>
+            </SidebarGroupContent>{" "}
           </SidebarGroup>
+          {/* <SidebarSeparator className="mx-2" /> */}
+          {/* <SidebarGroup className="p-1">
+
+          </SidebarGroup> */}
         </SidebarContent>
       </Sidebar>
 
