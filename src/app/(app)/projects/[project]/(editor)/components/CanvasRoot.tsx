@@ -537,7 +537,7 @@ const BreakpointHeader: FunctionComponent<{
         style={{
           width: `${rect.width}px`,
           padding: `${gap}px`,
-          fontSize: `${height - gap * 2 - 3}px`,
+          fontSize: `${height - gap * 2 - 6}px`,
           borderRadius: `${radius}px`,
           // 使用反向缩放抵消父容器的 scale 影响
           transform: `translateX(0px) translateY(-100%) translateY(-${gap * store.scale}px) scale(${store.scale})`,
