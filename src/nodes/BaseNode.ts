@@ -1,0 +1,288 @@
+/**
+ * 基础节点接口 - 结合Figma和Framer的优势
+ * 采用Figma的简洁结构 + Framer的丰富功能
+ */
+
+// 前向声明，避免循环依赖
+// 实际的AnyNode类型在index.ts中定义
+type AnyNode = any;
+
+// 基础位置属性
+export interface PositionProps {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  constraints?: {
+    horizontal: "LEFT" | "CENTER" | "RIGHT" | "LEFT_RIGHT" | "SCALE";
+    vertical: "TOP" | "CENTER" | "BOTTOM" | "TOP_BOTTOM" | "SCALE";
+  };
+}
+
+// 基础样式属性
+export interface StyleProps {
+  visible?: boolean;
+  locked?: boolean;
+  opacity?: number;
+  blendMode?:
+    | "NORMAL"
+    | "MULTIPLY"
+    | "SCREEN"
+    | "OVERLAY"
+    | "SOFT_LIGHT"
+    | "HARD_LIGHT"
+    | "COLOR_DODGE"
+    | "COLOR_BURN"
+    | "DARKEN"
+    | "LIGHTEN"
+    | "DIFFERENCE"
+    | "EXCLUSION"
+    | "HUE"
+    | "SATURATION"
+    | "COLOR"
+    | "LUMINOSITY";
+  fills?: Fill[];
+  strokes?: Stroke[];
+  strokeWeight?: number;
+  strokeAlign?: "INSIDE" | "OUTSIDE" | "CENTER";
+  strokeDashes?: number[];
+  cornerRadius?: number;
+  cornerSmoothing?: number;
+  effects?: Effect[];
+}
+
+// 布局属性
+export interface LayoutProps {
+  layoutMode?: "NONE" | "HORIZONTAL" | "VERTICAL";
+  primaryAxisSizingMode?: "FIXED" | "AUTO";
+  counterAxisSizingMode?: "FIXED" | "AUTO";
+  primaryAxisAlignItems?: "MIN" | "CENTER" | "MAX" | "SPACE_BETWEEN";
+  counterAxisAlignItems?: "MIN" | "CENTER" | "MAX";
+  paddingLeft?: number;
+  paddingRight?: number;
+  paddingTop?: number;
+  paddingBottom?: number;
+  itemSpacing?: number;
+  layoutGrids?: LayoutGrid[];
+}
+
+// 变换属性
+export interface TransformProps {
+  rotation?: number;
+  scale?: number;
+  skewX?: number;
+  skewY?: number;
+  transformOrigin?: {
+    x: number;
+    y: number;
+  };
+}
+
+// 动画属性 (来自Framer)
+export interface AnimationProps {
+  // 进入动画
+  enterEffectEnabled?: boolean;
+  enterEffectOpacity?: number;
+  enterEffectX?: number;
+  enterEffectY?: number;
+  enterEffectScale?: number;
+  enterEffectRotate?: number;
+  enterEffectTransition?: EffectTransition;
+
+  // 退出动画
+  exitEffectEnabled?: boolean;
+  exitEffectOpacity?: number;
+  exitEffectX?: number;
+  exitEffectY?: number;
+  exitEffectScale?: number;
+  exitEffectRotate?: number;
+  exitEffectTransition?: EffectTransition;
+
+  // 悬停效果
+  whileHoverEnabled?: boolean;
+  whileHoverOpacity?: number;
+  whileHoverScale?: number;
+  whileHoverRotate?: number;
+  whileHoverTransition?: EffectTransition;
+
+  // 循环动画
+  loopEffectEnabled?: boolean;
+  loopEffectOpacity?: number;
+  loopEffectScale?: number;
+  loopEffectRotate?: number;
+  loopEffectTransition?: EffectTransition;
+}
+
+// 交互属性 (来自Framer)
+export interface InteractionProps {
+  // 点击事件
+  onClick?: EventHandler;
+  onDoubleClick?: EventHandler;
+
+  // 鼠标事件
+  onMouseEnter?: EventHandler;
+  onMouseLeave?: EventHandler;
+  onMouseDown?: EventHandler;
+  onMouseUp?: EventHandler;
+
+  // 触摸事件
+  onTouchStart?: EventHandler;
+  onTouchEnd?: EventHandler;
+
+  // 键盘事件
+  onKeyDown?: EventHandler;
+  onKeyUp?: EventHandler;
+
+  // 焦点事件
+  onFocus?: EventHandler;
+  onBlur?: EventHandler;
+}
+
+// 响应式属性 (来自Framer)
+export interface ResponsiveProps {
+  // 断点设置
+  breakpoints?: {
+    mobile?: ResponsiveValue;
+    tablet?: ResponsiveValue;
+    desktop?: ResponsiveValue;
+  };
+
+  // 变体属性
+  variantProperties?: Record<string, string>;
+
+  // 响应式约束
+  responsiveConstraints?: {
+    horizontal: "LEFT" | "CENTER" | "RIGHT" | "LEFT_RIGHT" | "SCALE";
+    vertical: "TOP" | "CENTER" | "BOTTOM" | "TOP_BOTTOM" | "SCALE";
+  };
+}
+
+// 基础节点接口
+export interface BaseNode {
+  id: string;
+  name: string;
+  type: string;
+  parentId?: string | null;
+  children?: AnyNode[];
+
+  // 基础属性
+  position: PositionProps;
+  style: StyleProps;
+  layout?: LayoutProps;
+  transform?: TransformProps;
+
+  // Framer增强属性
+  animation?: AnimationProps;
+  interaction?: InteractionProps;
+  responsive?: ResponsiveProps;
+
+  // 元数据
+  metadata?: {
+    created?: number;
+    updated?: number;
+    version?: number;
+    tags?: string[];
+    description?: string;
+  };
+}
+
+// 填充类型
+export interface Fill {
+  type:
+    | "SOLID"
+    | "GRADIENT_LINEAR"
+    | "GRADIENT_RADIAL"
+    | "GRADIENT_ANGULAR"
+    | "GRADIENT_DIAMOND"
+    | "IMAGE"
+    | "VIDEO"
+    | "AUDIO";
+  color?: Color;
+  gradientStops?: GradientStop[];
+  gradientTransform?: number[][];
+  imageRef?: string;
+  opacity?: number;
+}
+
+// 描边类型
+export interface Stroke {
+  type:
+    | "SOLID"
+    | "GRADIENT_LINEAR"
+    | "GRADIENT_RADIAL"
+    | "GRADIENT_ANGULAR"
+    | "GRADIENT_DIAMOND";
+  color?: Color;
+  gradientStops?: GradientStop[];
+  gradientTransform?: number[][];
+  opacity?: number;
+}
+
+// 颜色类型
+export interface Color {
+  r: number;
+  g: number;
+  b: number;
+  a: number;
+}
+
+// 渐变停止点
+export interface GradientStop {
+  color: Color;
+  position: number;
+}
+
+// 效果类型
+export interface Effect {
+  type: "DROP_SHADOW" | "INNER_SHADOW" | "LAYER_BLUR" | "BACKGROUND_BLUR";
+  visible?: boolean;
+  color?: Color;
+  offset?: {
+    x: number;
+    y: number;
+  };
+  radius?: number;
+  spread?: number;
+  showShadowBehindNode?: boolean;
+}
+
+// 布局网格
+export interface LayoutGrid {
+  pattern: "COLUMNS" | "ROWS" | "GRID";
+  sectionSize?: number;
+  visible?: boolean;
+  color?: Color;
+  alignment?: "MIN" | "CENTER" | "MAX" | "STRETCH";
+  gutterSize?: number;
+  offset?: number;
+  count?: number;
+}
+
+// 效果过渡
+export interface EffectTransition {
+  type: "SPRING" | "TWEEN" | "EASE";
+  duration?: number;
+  delay?: number;
+  ease?: number[];
+  stiffness?: number;
+  damping?: number;
+  mass?: number;
+}
+
+// 事件处理器
+export interface EventHandler {
+  type: "VARIABLE_REFERENCE" | "FUNCTION_CALL" | "ANIMATION";
+  id?: string;
+  providerId?: string;
+  parameters?: Record<string, any>;
+}
+
+// 响应式值
+export interface ResponsiveValue {
+  width?: number;
+  height?: number;
+  x?: number;
+  y?: number;
+  visible?: boolean;
+  opacity?: number;
+}
