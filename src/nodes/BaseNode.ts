@@ -9,14 +9,72 @@ type AnyNode = any;
 
 // 基础位置属性
 export interface PositionProps {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  constraints?: {
-    horizontal: "LEFT" | "CENTER" | "RIGHT" | "LEFT_RIGHT" | "SCALE";
-    vertical: "TOP" | "CENTER" | "BOTTOM" | "TOP_BOTTOM" | "SCALE";
+  position?: "absolute" | "relative" | "fixed" | "sticky";
+
+  top?: number | null;
+  left?: number | null;
+  right?: number | null;
+  bottom?: number | null;
+
+  centerAnchorX?: number;
+  centerAnchorY?: number;
+  constraintsLocked?: boolean;
+  positionStickyTop?: number;
+
+  zIndex?: number;
+
+  // x: number;
+  // y: number;
+  // width: number;
+  // height: number;
+  // constraints?: {
+  //   horizontal: "LEFT" | "CENTER" | "RIGHT" | "LEFT_RIGHT" | "SCALE";
+  //   vertical: "TOP" | "CENTER" | "BOTTOM" | "TOP_BOTTOM" | "SCALE";
+  // };
+}
+
+export interface SizeProps {
+  aspectRatio?: number;
+
+  width?: number;
+  height?: number;
+  widthType?: "fixed" | "relative" | "fit-content" | "fill"; // 0-fixed, 1-relative, 2-fit-content, 3-fill
+  heightType?: "fixed" | "relative" | "fit-content" | "fill" | "viewport"; // 0-fixed, 1-relative, 2-fit-content, 3-fill, 4-viewport
+
+  minWidth?: string;
+  maxWidth?: string;
+  minHeight?: string;
+  maxHeight?: string;
+
+  intrinsicWidth?: number;
+  intrinsicHeight?: number;
+
+  gridItemColumnSpan?: number | "all";
+  gridItemRowSpan?: number | "all";
+
+  gridItemFillCellWidth?: boolean;
+  gridItemFillCellHeight?: boolean;
+  gridItemHorizontalAlignment?: "start" | "center" | "end";
+  gridItemVerticalAlignment?: "start" | "center" | "end";
+}
+
+export interface Fill {
+  fillType?:
+    | "color"
+    | "linear-gradient"
+    | "radial-gradient"
+    | "conic-gradient"
+    | "image";
+  fillColor?: string;
+  fillImage?: {
+    type?: "variableReference";
+    id?: string;
+    providerId?: string;
   };
+  fillImageResize?: "fill";
+  fillConicGradient?: ConicGradient;
+  fillLinearGradient?: LinearGradient;
+  fillRadialGradient?: RadialGradient;
 }
 
 // 基础样式属性
@@ -68,141 +126,150 @@ export interface LayoutProps {
 
 // 变换属性
 export interface TransformProps {
-  rotation?: number;
   scale?: number;
   skewX?: number;
   skewY?: number;
-  transformOrigin?: {
-    x: number;
-    y: number;
-  };
+  // rotate3d?: boolean;
+  rotation?: number;
+  rotateX?: number;
+  rotateY?: number;
+  perspective?: number;
+  translateZ?: number;
+  transformOriginX?: number;
+  transformOriginY?: number;
+  backfaceVisibility?: boolean;
+  transformStylePreserve3d?: boolean;
 }
 
-// 动画属性 (来自Framer)
-export interface AnimationProps {
-  // 进入动画
-  enterEffectEnabled?: boolean;
-  enterEffectOpacity?: number;
-  enterEffectX?: number;
-  enterEffectY?: number;
-  enterEffectScale?: number;
-  enterEffectRotate?: number;
-  enterEffectTransition?: EffectTransition;
+// // 动画属性 (来自Framer)
+// export interface AnimationProps {
+//   // 进入动画
+//   enterEffectEnabled?: boolean;
+//   enterEffectOpacity?: number;
+//   enterEffectX?: number;
+//   enterEffectY?: number;
+//   enterEffectScale?: number;
+//   enterEffectRotate?: number;
+//   enterEffectTransition?: EffectTransition;
 
-  // 退出动画
-  exitEffectEnabled?: boolean;
-  exitEffectOpacity?: number;
-  exitEffectX?: number;
-  exitEffectY?: number;
-  exitEffectScale?: number;
-  exitEffectRotate?: number;
-  exitEffectTransition?: EffectTransition;
+//   // 退出动画
+//   exitEffectEnabled?: boolean;
+//   exitEffectOpacity?: number;
+//   exitEffectX?: number;
+//   exitEffectY?: number;
+//   exitEffectScale?: number;
+//   exitEffectRotate?: number;
+//   exitEffectTransition?: EffectTransition;
 
-  // 悬停效果
-  whileHoverEnabled?: boolean;
-  whileHoverOpacity?: number;
-  whileHoverScale?: number;
-  whileHoverRotate?: number;
-  whileHoverTransition?: EffectTransition;
+//   // 悬停效果
+//   whileHoverEnabled?: boolean;
+//   whileHoverOpacity?: number;
+//   whileHoverScale?: number;
+//   whileHoverRotate?: number;
+//   whileHoverTransition?: EffectTransition;
 
-  // 循环动画
-  loopEffectEnabled?: boolean;
-  loopEffectOpacity?: number;
-  loopEffectScale?: number;
-  loopEffectRotate?: number;
-  loopEffectTransition?: EffectTransition;
-}
+//   // 循环动画
+//   loopEffectEnabled?: boolean;
+//   loopEffectOpacity?: number;
+//   loopEffectScale?: number;
+//   loopEffectRotate?: number;
+//   loopEffectTransition?: EffectTransition;
+// }
 
-// 交互属性 (来自Framer)
-export interface InteractionProps {
-  // 点击事件
-  onClick?: EventHandler;
-  onDoubleClick?: EventHandler;
+// // 交互属性 (来自Framer)
+// export interface InteractionProps {
+//   // 点击事件
+//   onClick?: EventHandler;
+//   onDoubleClick?: EventHandler;
 
-  // 鼠标事件
-  onMouseEnter?: EventHandler;
-  onMouseLeave?: EventHandler;
-  onMouseDown?: EventHandler;
-  onMouseUp?: EventHandler;
+//   // 鼠标事件
+//   onMouseEnter?: EventHandler;
+//   onMouseLeave?: EventHandler;
+//   onMouseDown?: EventHandler;
+//   onMouseUp?: EventHandler;
 
-  // 触摸事件
-  onTouchStart?: EventHandler;
-  onTouchEnd?: EventHandler;
+//   // 触摸事件
+//   onTouchStart?: EventHandler;
+//   onTouchEnd?: EventHandler;
 
-  // 键盘事件
-  onKeyDown?: EventHandler;
-  onKeyUp?: EventHandler;
+//   // 键盘事件
+//   onKeyDown?: EventHandler;
+//   onKeyUp?: EventHandler;
 
-  // 焦点事件
-  onFocus?: EventHandler;
-  onBlur?: EventHandler;
-}
+//   // 焦点事件
+//   onFocus?: EventHandler;
+//   onBlur?: EventHandler;
+// }
 
-// 响应式属性 (来自Framer)
-export interface ResponsiveProps {
-  // 断点设置
-  breakpoints?: {
-    mobile?: ResponsiveValue;
-    tablet?: ResponsiveValue;
-    desktop?: ResponsiveValue;
-  };
+// // 响应式属性 (来自Framer)
+// export interface ResponsiveProps {
+//   // 断点设置
+//   breakpoints?: {
+//     mobile?: ResponsiveValue;
+//     tablet?: ResponsiveValue;
+//     desktop?: ResponsiveValue;
+//   };
 
-  // 变体属性
-  variantProperties?: Record<string, string>;
+//   // 变体属性
+//   variantProperties?: Record<string, string>;
 
-  // 响应式约束
-  responsiveConstraints?: {
-    horizontal: "LEFT" | "CENTER" | "RIGHT" | "LEFT_RIGHT" | "SCALE";
-    vertical: "TOP" | "CENTER" | "BOTTOM" | "TOP_BOTTOM" | "SCALE";
-  };
-}
+//   // 响应式约束
+//   responsiveConstraints?: {
+//     horizontal: "LEFT" | "CENTER" | "RIGHT" | "LEFT_RIGHT" | "SCALE";
+//     vertical: "TOP" | "CENTER" | "BOTTOM" | "TOP_BOTTOM" | "SCALE";
+//   };
+// }
 
 // 基础节点接口
-export interface BaseNode {
+export interface BaseNode
+  extends PositionProps,
+    StyleProps,
+    LayoutProps,
+    TransformProps {
   id: string;
   name: string;
   type: string;
   parentId?: string | null;
   children?: AnyNode[];
 
-  // 基础属性
-  position: PositionProps;
-  style: StyleProps;
-  layout?: LayoutProps;
-  transform?: TransformProps;
+  // // 基础属性
+  // position: PositionProps;
+  // style: StyleProps;
+  // layout?: LayoutProps;
+  // transform?: TransformProps;
 
-  // Framer增强属性
-  animation?: AnimationProps;
-  interaction?: InteractionProps;
-  responsive?: ResponsiveProps;
+  // // Framer增强属性
+  // animation?: AnimationProps;
+  // interaction?: InteractionProps;
+  // responsive?: ResponsiveProps;
 
-  // 元数据
-  metadata?: {
-    created?: number;
-    updated?: number;
-    version?: number;
-    tags?: string[];
-    description?: string;
-  };
+  // // 元数据
+  // metadata?: {
+  //   created?: number;
+  //   updated?: number;
+  //   version?: number;
+  //   tags?: string[];
+  //   description?: string;
+  // };
 }
 
-// 填充类型
-export interface Fill {
-  type:
-    | "SOLID"
-    | "GRADIENT_LINEAR"
-    | "GRADIENT_RADIAL"
-    | "GRADIENT_ANGULAR"
-    | "GRADIENT_DIAMOND"
-    | "IMAGE"
-    | "VIDEO"
-    | "AUDIO";
-  color?: Color;
-  gradientStops?: GradientStop[];
-  gradientTransform?: number[][];
-  imageRef?: string;
-  opacity?: number;
-}
+// // 填充类型
+// export interface Fill {
+//   type:
+//     | "SOLID"
+//     | "GRADIENT_LINEAR"
+//     | "GRADIENT_RADIAL"
+//     | "GRADIENT_ANGULAR"
+//     | "GRADIENT_DIAMOND"
+//     | "IMAGE"
+//     | "VIDEO"
+//     | "AUDIO";
+//   color?: Color;
+//   gradientStops?: GradientStop[];
+//   gradientTransform?: number[][];
+//   imageRef?: string;
+//   opacity?: number;
+// }
 
 // 描边类型
 export interface Stroke {
@@ -269,20 +336,20 @@ export interface EffectTransition {
   mass?: number;
 }
 
-// 事件处理器
-export interface EventHandler {
-  type: "VARIABLE_REFERENCE" | "FUNCTION_CALL" | "ANIMATION";
-  id?: string;
-  providerId?: string;
-  parameters?: Record<string, any>;
-}
+// // 事件处理器
+// export interface EventHandler {
+//   type: "VARIABLE_REFERENCE" | "FUNCTION_CALL" | "ANIMATION";
+//   id?: string;
+//   providerId?: string;
+//   parameters?: Record<string, any>;
+// }
 
-// 响应式值
-export interface ResponsiveValue {
-  width?: number;
-  height?: number;
-  x?: number;
-  y?: number;
-  visible?: boolean;
-  opacity?: number;
-}
+// // 响应式值
+// export interface ResponsiveValue {
+//   width?: number;
+//   height?: number;
+//   x?: number;
+//   y?: number;
+//   visible?: boolean;
+//   opacity?: number;
+// }
