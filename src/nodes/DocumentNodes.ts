@@ -1,9 +1,8 @@
 import { BaseNode } from "./BaseNode";
-import {
-  ComponentSetDefinition,
-  FlowStartingPoint,
-  StyleDefinition,
-} from "./ContainerNodes";
+// import {} from // ComponentSetDefinition,
+// // FlowStartingPoint,
+// // StyleDefinition,
+// "./ContainerNodes";
 
 export interface DocumentNode extends BaseNode {
   type: "DOCUMENT";
@@ -50,9 +49,9 @@ export interface RootNode extends BaseNode {
     defaultLanguage?: string;
   };
 
-  // 样式系统
-  styles: Record<string, StyleDefinition>;
-  componentSets: Record<string, ComponentSetDefinition>;
+  // // 样式系统
+  // styles: Record<string, StyleDefinition>;
+  // componentSets: Record<string, ComponentSetDefinition>;
 }
 
 // 页面节点 (来自Framer)
@@ -65,30 +64,29 @@ export interface PageNode extends BaseNode {
   pagePath?: string;
   baseVariantId?: string;
 
-  // 页面设置
-  pageSettings: {
-    backgroundColor: {
-      r: number;
-      g: number;
-      b: number;
-      a: number;
-    };
-    prototypeStartNodeId?: string;
-    flowStartingPoints?: FlowStartingPoint[];
-    prototypeDevice?: {
-      type: "NONE" | "PRESET" | "CUSTOM";
-      presetId?: string;
-      customSize?: {
-        width: number;
-        height: number;
-      };
-    };
-  };
+  // // 页面设置
+  // pageSettings: {
+  //   backgroundColor: {
+  //     r: number;
+  //     g: number;
+  //     b: number;
+  //     a: number;
+  //   };
+  //   prototypeStartNodeId?: string;
+  //   prototypeDevice?: {
+  //     type: "NONE" | "PRESET" | "CUSTOM";
+  //     presetId?: string;
+  //     customSize?: {
+  //       width: number;
+  //       height: number;
+  //     };
+  //   };
+  // };
 
-  // 页面元数据
-  pageMetadata: {
-    tags?: string[];
-    description?: string;
-    thumbnail?: string;
-  };
+  // // 页面元数据
+  // pageMetadata: {
+  //   tags?: string[];
+  //   description?: string;
+  //   thumbnail?: string;
+  // };
 }

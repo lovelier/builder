@@ -11,8 +11,8 @@ export * from "./ContainerNodes";
 // 内容类节点
 export * from "./ContentNodes";
 
-// 交互类节点
-export * from "./InteractiveNodes";
+// // 交互类节点
+// export * from "./InteractiveNodes";
 
 // 数据类节点
 export * from "./DataNodes";
@@ -57,37 +57,37 @@ export type NodeType =
 // 导入所有节点类型
 import type {
   FrameNode,
-  GroupNode,
-  ComponentNode,
-  InstanceNode,
+  // GroupNode,
+  // ComponentNode,
+  // InstanceNode,
 } from "./ContainerNodes";
 import type {
   TextNode,
   ImageNode,
-  VideoNode,
-  AudioNode,
-  ShapeNode,
-  IconNode,
-  PathNode,
-  CodeComponentNode,
+  // VideoNode,
+  // AudioNode,
+  // ShapeNode,
+  // IconNode,
+  // PathNode,
+  // CodeComponentNode,
 } from "./ContentNodes";
 import type {
-  InputNode,
+  // InputNode,
   ButtonNode,
-  SliderNode,
-  SwitchNode,
-  SelectNode,
-  CheckboxNode,
-  RadioNode,
+  // SliderNode,
+  // SwitchNode,
+  // SelectNode,
+  // CheckboxNode,
+  // RadioNode,
 } from "./InteractiveNodes";
-import type {
-  TableNode,
-  ChartNode,
-  CalendarNode,
-  MapNode,
-  FormNode,
-  CodeBlockNode,
-} from "./DataNodes";
+// import type {
+//   TableNode,
+//   ChartNode,
+//   CalendarNode,
+//   MapNode,
+//   FormNode,
+//   CodeBlockNode,
+// } from "./DataNodes";
 import { DocumentNode, PageNode, RootNode } from "./DocumentNodes";
 
 // 所有节点类型的联合类型
@@ -96,73 +96,67 @@ export type AnyNode =
   | PageNode
   | DocumentNode
   | FrameNode
-  | GroupNode
-  | ComponentNode
-  | InstanceNode
+  // | GroupNode
+  // | ComponentNode
+  // | InstanceNode
   | TextNode
   | ImageNode
-  | VideoNode
-  | AudioNode
-  | ShapeNode
-  | IconNode
-  | PathNode
-  | CodeComponentNode
-  | InputNode
-  | ButtonNode
-  | SliderNode
-  | SwitchNode
-  | SelectNode
-  | CheckboxNode
-  | RadioNode
-  | TableNode
-  | ChartNode
-  | CalendarNode
-  | MapNode
-  | FormNode
-  | CodeBlockNode;
+  // | VideoNode
+  // | AudioNode
+  // | ShapeNode
+  // | IconNode
+  // | PathNode
+  // | CodeComponentNode
+  // | InputNode
+  | ButtonNode;
+// | SliderNode
+// | SwitchNode
+// | SelectNode
+// | CheckboxNode
+// | RadioNode;
+// | TableNode
+// | ChartNode
+// | CalendarNode
+// | MapNode
+// | FormNode
+// | CodeBlockNode;
 
 // AnyNode类型定义在上面
 
 // 容器节点类型
-export type ContainerNode =
-  | RootNode
-  | PageNode
-  | DocumentNode
-  | FrameNode
-  | GroupNode
-  | ComponentNode
-  | InstanceNode
-  | FormNode;
+export type ContainerNode = RootNode | PageNode | DocumentNode | FrameNode;
+// | GroupNode
+// | ComponentNode
+// | InstanceNode
+// | FormNode;
 
 // 内容节点类型
-export type ContentNode =
-  | TextNode
-  | ImageNode
-  | VideoNode
-  | AudioNode
-  | ShapeNode
-  | IconNode
-  | PathNode
-  | CodeComponentNode;
+export type ContentNode = TextNode | ImageNode;
+// | VideoNode
+// | AudioNode
+// | ShapeNode
+// | IconNode
+// | PathNode
+// | CodeComponentNode;
 
 // 交互节点类型
 export type InteractiveNode =
-  | InputNode
-  | ButtonNode
-  | SliderNode
-  | SwitchNode
-  | SelectNode
-  | CheckboxNode
-  | RadioNode;
+  // | InputNode
+  ButtonNode;
+// | SliderNode
+// | SwitchNode
+// | SelectNode
+// | CheckboxNode
+// | RadioNode;
 
-// 数据节点类型
-export type DataNode =
-  | TableNode
-  | ChartNode
-  | CalendarNode
-  | MapNode
-  | FormNode
-  | CodeBlockNode;
+// // 数据节点类型
+// export type DataNode =
+//   | TableNode
+//   | ChartNode
+//   | CalendarNode
+//   | MapNode
+//   | FormNode
+//   | CodeBlockNode;
 
 // 节点类型守卫
 export function isContainerNode(node: AnyNode): node is ContainerNode {
@@ -202,11 +196,11 @@ export function isInteractiveNode(node: AnyNode): node is InteractiveNode {
   ].includes(node.type);
 }
 
-export function isDataNode(node: AnyNode): node is DataNode {
-  return ["TABLE", "CHART", "CALENDAR", "MAP", "FORM", "CODE_BLOCK"].includes(
-    node.type
-  );
-}
+// export function isDataNode(node: AnyNode): node is DataNode {
+//   return ["TABLE", "CHART", "CALENDAR", "MAP", "FORM", "CODE_BLOCK"].includes(
+//     node.type
+//   );
+// }
 
 // 节点工厂函数
 export function createNode(
@@ -392,46 +386,46 @@ export function createNode(
   }
 }
 
-// 节点验证函数
-export function validateNode(node: AnyNode): {
-  isValid: boolean;
-  errors: string[];
-} {
-  const errors: string[] = [];
+// // 节点验证函数
+// export function validateNode(node: AnyNode): {
+//   isValid: boolean;
+//   errors: string[];
+// } {
+//   const errors: string[] = [];
 
-  // 基础验证
-  if (!node.id) errors.push("Node ID is required");
-  if (!node.name) errors.push("Node name is required");
-  if (!node.type) errors.push("Node type is required");
+//   // 基础验证
+//   if (!node.id) errors.push("Node ID is required");
+//   if (!node.name) errors.push("Node name is required");
+//   if (!node.type) errors.push("Node type is required");
 
-  // 位置验证
-  if (node.position.width <= 0) errors.push("Width must be greater than 0");
-  if (node.position.height <= 0) errors.push("Height must be greater than 0");
+//   // 位置验证
+//   if (node.position.width <= 0) errors.push("Width must be greater than 0");
+//   if (node.position.height <= 0) errors.push("Height must be greater than 0");
 
-  // 样式验证
-  if (
-    node.style.opacity !== undefined &&
-    (node.style.opacity < 0 || node.style.opacity > 1)
-  ) {
-    errors.push("Opacity must be between 0 and 1");
-  }
+//   // 样式验证
+//   if (
+//     node.style.opacity !== undefined &&
+//     (node.style.opacity < 0 || node.style.opacity > 1)
+//   ) {
+//     errors.push("Opacity must be between 0 and 1");
+//   }
 
-  return {
-    isValid: errors.length === 0,
-    errors,
-  };
-}
+//   return {
+//     isValid: errors.length === 0,
+//     errors,
+//   };
+// }
 
-// 节点转换函数
-export function convertNode(node: AnyNode, targetType: NodeType): any {
-  const baseNode = {
-    id: node.id,
-    name: node.name,
-    parentId: node.parentId,
-    position: node.position,
-    style: node.style,
-    metadata: node.metadata,
-  };
+// // 节点转换函数
+// export function convertNode(node: AnyNode, targetType: NodeType): any {
+//   const baseNode = {
+//     id: node.id,
+//     name: node.name,
+//     parentId: node.parentId,
+//     position: node.position,
+//     style: node.style,
+//     metadata: node.metadata,
+//   };
 
-  return createNode(targetType, node.id, node.name, node.parentId);
-}
+//   return createNode(targetType, node.id, node.name, node.parentId);
+// }

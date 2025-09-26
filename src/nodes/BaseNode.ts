@@ -33,6 +33,7 @@ export interface PositionProps {
   // };
 }
 
+// 基础尺寸属性
 export interface SizeProps {
   aspectRatio?: number;
 
@@ -58,6 +59,7 @@ export interface SizeProps {
   gridItemVerticalAlignment?: "start" | "center" | "end";
 }
 
+// 基础填充属性
 export interface Fill {
   fillType?:
     | "color"
@@ -82,64 +84,119 @@ export interface StyleProps {
   visible?: boolean;
   locked?: boolean;
   opacity?: number;
-  blendMode?:
-    | "NORMAL"
-    | "MULTIPLY"
-    | "SCREEN"
-    | "OVERLAY"
-    | "SOFT_LIGHT"
-    | "HARD_LIGHT"
-    | "COLOR_DODGE"
-    | "COLOR_BURN"
-    | "DARKEN"
-    | "LIGHTEN"
-    | "DIFFERENCE"
-    | "EXCLUSION"
-    | "HUE"
-    | "SATURATION"
-    | "COLOR"
-    | "LUMINOSITY";
+
+  // blendingMode
+  blendingMode?:
+    | "color"
+    | "color-burn"
+    | "color-dodge"
+    | "darken"
+    | "difference"
+    | "exclusion"
+    | "hard-light"
+    | "hue"
+    | "lighten"
+    | "luminosity"
+    | "multiply"
+    | "normal"
+    | "overlay"
+    | "saturation"
+    | "screen"
+    | "soft-light";
+
+  // fill
+  fillEnabled?: boolean;
   fills?: Fill[];
-  strokes?: Stroke[];
-  strokeWeight?: number;
-  strokeAlign?: "INSIDE" | "OUTSIDE" | "CENTER";
-  strokeDashes?: number[];
-  cornerRadius?: number;
-  cornerSmoothing?: number;
-  effects?: Effect[];
+
+  // effect
+  blur?: number;
+  backgroundBlur?: number;
+  brightness?: number;
+  contrast?: number;
+  grayscale?: number;
+  hueRotate?: number;
+  invert?: number;
+  saturate?: number;
+  sepia?: number;
+  overscrollBehavior?: "contain";
+
+  // radius
+  radius?: number;
+  radiusPerCorner?: boolean;
+  radiusTopLeft?: number;
+  radiusTopRight?: number;
+  radiusBottomRight?: number;
+  radiusBottomLeft?: number;
+
+  // border
+  borderEnabled?: boolean;
+  borderColor?: string;
+  borderStyle?: "solid" | "dashed" | "dotted" | "double";
+  borderWidth?: number;
+  borderPerSide?: boolean;
+  borderTop?: number;
+  borderRight?: number;
+  borderBottom?: number;
+  borderLeft?: number;
+
+  // // stroke
+  // effects?: Effect[];
 }
 
 // 布局属性
 export interface LayoutProps {
-  layoutMode?: "NONE" | "HORIZONTAL" | "VERTICAL";
-  primaryAxisSizingMode?: "FIXED" | "AUTO";
-  counterAxisSizingMode?: "FIXED" | "AUTO";
-  primaryAxisAlignItems?: "MIN" | "CENTER" | "MAX" | "SPACE_BETWEEN";
-  counterAxisAlignItems?: "MIN" | "CENTER" | "MAX";
-  paddingLeft?: number;
-  paddingRight?: number;
+  // layout
+  layout?: "stack" | "grid";
+  gap?: number;
+
+  // stack
+  stackAlignment?: "start" | "center" | "end";
+  stackDirection?: "horizontal" | "vertical";
+  stackDistribution?:
+    | "start"
+    | "center"
+    | "end"
+    | "space-between"
+    | "space-around"
+    | "space-evenly";
+  stackWrapEnabled?: boolean;
+
+  // grid
+  gridRowCount?: number;
+  gridColumnCount?: number | "auto-fill";
+  // gridColumnCount?:
+  gridAlignment?: "start" | "center" | "end";
+  gridColumnWidthType?: "minmax" | "fixed";
+  gridColumnWidth?: number; // fixed
+  gridColumnMinWidth?: number; // minmax
+  gridRowHeightType?: "fixed" | "auto" | "fit";
+  gridRowHeight?: number; // fixed
+
+  // padding
+  padding?: number;
+  paddingPerSide?: boolean;
   paddingTop?: number;
+  paddingRight?: number;
   paddingBottom?: number;
-  itemSpacing?: number;
-  layoutGrids?: LayoutGrid[];
+  paddingLeft?: number;
 }
 
-// 变换属性
-export interface TransformProps {
-  scale?: number;
-  skewX?: number;
-  skewY?: number;
-  // rotate3d?: boolean;
-  rotation?: number;
-  rotateX?: number;
-  rotateY?: number;
-  perspective?: number;
-  translateZ?: number;
-  transformOriginX?: number;
-  transformOriginY?: number;
-  backfaceVisibility?: boolean;
-  transformStylePreserve3d?: boolean;
-}
+// // 变换属性
+// export interface TransformProps {
+//   scale?: number;
+//   skewX?: number;
+//   skewY?: number;
+//   // rotate3d?: boolean;
+//   rotation?: number;
+//   rotateX?: number;
+//   rotateY?: number;
+//   perspective?: number;
+//   translateZ?: number;
+//   transformOriginX?: number;
+//   transformOriginY?: number;
+//   backfaceVisibility?: boolean;
+//   transformStylePreserve3d?: boolean;
+// }
 
 // // 动画属性 (来自Framer)
 // export interface AnimationProps {
@@ -221,11 +278,7 @@ export interface TransformProps {
 // }
 
 // 基础节点接口
-export interface BaseNode
-  extends PositionProps,
-    StyleProps,
-    LayoutProps,
-    TransformProps {
+export interface BaseNode extends PositionProps, StyleProps {
   id: string;
   name: string;
   type: string;
@@ -253,88 +306,70 @@ export interface BaseNode
   // };
 }
 
-// // 填充类型
-// export interface Fill {
+// // 描边类型
+// export interface Stroke {
 //   type:
 //     | "SOLID"
 //     | "GRADIENT_LINEAR"
 //     | "GRADIENT_RADIAL"
 //     | "GRADIENT_ANGULAR"
-//     | "GRADIENT_DIAMOND"
-//     | "IMAGE"
-//     | "VIDEO"
-//     | "AUDIO";
+//     | "GRADIENT_DIAMOND";
 //   color?: Color;
 //   gradientStops?: GradientStop[];
 //   gradientTransform?: number[][];
-//   imageRef?: string;
 //   opacity?: number;
 // }
 
-// 描边类型
-export interface Stroke {
-  type:
-    | "SOLID"
-    | "GRADIENT_LINEAR"
-    | "GRADIENT_RADIAL"
-    | "GRADIENT_ANGULAR"
-    | "GRADIENT_DIAMOND";
-  color?: Color;
-  gradientStops?: GradientStop[];
-  gradientTransform?: number[][];
-  opacity?: number;
-}
+// // 颜色类型
+// export interface Color {
+//   r: number;
+//   g: number;
+//   b: number;
+//   a: number;
+// }
 
-// 颜色类型
-export interface Color {
-  r: number;
-  g: number;
-  b: number;
-  a: number;
-}
+// // 渐变停止点
+// export interface GradientStop {
+//   color: Color;
+//   position: number;
+// }
 
-// 渐变停止点
-export interface GradientStop {
-  color: Color;
-  position: number;
-}
+// // 效果类型
+// export interface Effect {
+//   type: "DROP_SHADOW" | "INNER_SHADOW" | "LAYER_BLUR" | "BACKGROUND_BLUR";
+//   visible?: boolean;
+//   color?: Color;
+//   offset?: {
+//     x: number;
+//     y: number;
+//   };
+//   radius?: number;
+//   spread?: number;
+//   showShadowBehindNode?: boolean;
+// }
 
-// 效果类型
-export interface Effect {
-  type: "DROP_SHADOW" | "INNER_SHADOW" | "LAYER_BLUR" | "BACKGROUND_BLUR";
-  visible?: boolean;
-  color?: Color;
-  offset?: {
-    x: number;
-    y: number;
-  };
-  radius?: number;
-  spread?: number;
-  showShadowBehindNode?: boolean;
-}
+// // 布局网格
+// export interface LayoutGrid {
+//   pattern: "COLUMNS" | "ROWS" | "GRID";
+//   sectionSize?: number;
+//   visible?: boolean;
+//   color?: Color;
+//   alignment?: "MIN" | "CENTER" | "MAX" | "STRETCH";
+//   gutterSize?: number;
+//   offset?: number;
+//   count?: number;
+// }
 
-// 布局网格
-export interface LayoutGrid {
-  pattern: "COLUMNS" | "ROWS" | "GRID";
-  sectionSize?: number;
-  visible?: boolean;
-  color?: Color;
-  alignment?: "MIN" | "CENTER" | "MAX" | "STRETCH";
-  gutterSize?: number;
-  offset?: number;
-  count?: number;
-}
-
-// 效果过渡
-export interface EffectTransition {
-  type: "SPRING" | "TWEEN" | "EASE";
-  duration?: number;
-  delay?: number;
-  ease?: number[];
-  stiffness?: number;
-  damping?: number;
-  mass?: number;
-}
+// // 效果过渡
+// export interface EffectTransition {
+//   type: "SPRING" | "TWEEN" | "EASE";
+//   duration?: number;
+//   delay?: number;
+//   ease?: number[];
+//   stiffness?: number;
+//   damping?: number;
+//   mass?: number;
+// }
 
 // // 事件处理器
 // export interface EventHandler {
@@ -353,3 +388,31 @@ export interface EffectTransition {
 //   visible?: boolean;
 //   opacity?: number;
 // }
+
+export interface LinearGradient {
+  alpha?: number;
+  angle?: number;
+  stops?: GradientColorStop[];
+}
+
+export interface RadialGradient {
+  alpha?: number;
+  widthFactor?: number;
+  heightFactor?: number;
+  centerAnchorX?: number;
+  centerAnchorY?: number;
+  stops?: GradientColorStop[];
+}
+
+export interface ConicGradient {
+  alpha?: number;
+  angle?: number;
+  centerAnchorX?: number;
+  centerAnchorY?: number;
+  stops?: GradientColorStop[];
+}
+
+export interface GradientColorStop {
+  value?: string;
+  position?: number;
+}
