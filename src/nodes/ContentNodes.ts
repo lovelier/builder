@@ -12,99 +12,84 @@ import {
 // 文本节点 (来自Framer)
 export interface TextNode extends BaseNode {
   type: "TEXT";
-  name: string;
-  parentId: string;
+  html?: string;
 
-  // 文本内容
-  textContent: {
-    characters: string;
-    html?: string;
-    markdown?: string;
-  };
+  // // 文本内容
+  // textContent: {
+  //   characters: string;
+  //   html?: string;
+  //   markdown?: string;
+  // };
 
-  // 文本样式
-  textStyle: {
-    fontFamily: string;
-    fontWeight: number;
-    fontSize: number;
-    lineHeightPx: number;
-    letterSpacing: number;
-    textAlignHorizontal: "LEFT" | "CENTER" | "RIGHT" | "JUSTIFIED";
-    textAlignVertical: "TOP" | "CENTER" | "BOTTOM";
-    textCase: "ORIGINAL" | "UPPER" | "LOWER" | "TITLE";
-    textDecoration: "NONE" | "UNDERLINE" | "STRIKETHROUGH";
-    textAutoResize: "WIDTH_AND_HEIGHT" | "HEIGHT" | "NONE";
-  };
+  // // 文本样式
+  // textStyle: {
+  //   fontFamily: string;
+  //   fontWeight: number;
+  //   fontSize: number;
+  //   lineHeightPx: number;
+  //   letterSpacing: number;
+  //   textAlignHorizontal: "LEFT" | "CENTER" | "RIGHT" | "JUSTIFIED";
+  //   textAlignVertical: "TOP" | "CENTER" | "BOTTOM";
+  //   textCase: "ORIGINAL" | "UPPER" | "LOWER" | "TITLE";
+  //   textDecoration: "NONE" | "UNDERLINE" | "STRIKETHROUGH";
+  //   textAutoResize: "WIDTH_AND_HEIGHT" | "HEIGHT" | "NONE";
+  // };
 
-  // 文本特定属性
-  textProperties: {
-    paragraphSpacing: number;
-    paragraphIndent: number;
-    listSpacing: number;
-    hangingPunctuation: boolean;
-    hangingList: boolean;
-    linkTextColor?: string;
-    linkTextDecoration?: "NONE" | "UNDERLINE";
-  };
+  // // 文本特定属性
+  // textProperties: {
+  //   paragraphSpacing: number;
+  //   paragraphIndent: number;
+  //   listSpacing: number;
+  //   hangingPunctuation: boolean;
+  //   hangingList: boolean;
+  //   linkTextColor?: string;
+  //   linkTextDecoration?: "NONE" | "UNDERLINE";
+  // };
 
-  // 文本样式引用
-  textStyleId?: string;
+  // // 文本样式引用
+  // textStyleId?: string;
 
-  // 字符样式覆盖
-  characterStyleOverrides: number[];
-  styleOverrideTable: Record<string, any>;
+  // // 字符样式覆盖
+  // characterStyleOverrides: number[];
+  // styleOverrideTable: Record<string, any>;
 
-  // 线段类型
-  lineTypes: ("NONE" | "ORDERED" | "UNORDERED")[];
-  lineIndentations: number[];
-
-  // 约束
-  constraints: {
-    horizontal: "LEFT" | "CENTER" | "RIGHT" | "LEFT_RIGHT" | "SCALE";
-    vertical: "TOP" | "CENTER" | "BOTTOM" | "TOP_BOTTOM" | "SCALE";
-  };
-
-  // 布局尺寸
-  layoutSizing: {
-    horizontal: "FIXED" | "HUG" | "FILL";
-    vertical: "FIXED" | "HUG" | "FILL";
-  };
+  // // 线段类型
+  // lineTypes: ("NONE" | "ORDERED" | "UNORDERED")[];
+  // lineIndentations: number[];
 }
 
 // 图片节点 (来自Framer)
 export interface ImageNode extends BaseNode {
   type: "IMAGE";
-  name: string;
-  parentId: string;
 
-  // 图片内容
-  imageContent: {
-    fillType: "IMAGE" | "VIDEO" | "AUDIO";
-    imageRef?: string;
-    videoRef?: string;
-    audioRef?: string;
-    imageResize: "FILL" | "FIT" | "COVER" | "CONTAIN";
-    intrinsicWidth?: number;
-    intrinsicHeight?: number;
-    aspectRatio?: number;
-  };
+  // // 图片内容
+  // imageContent: {
+  //   fillType: "IMAGE" | "VIDEO" | "AUDIO";
+  //   imageRef?: string;
+  //   videoRef?: string;
+  //   audioRef?: string;
+  //   imageResize: "FILL" | "FIT" | "COVER" | "CONTAIN";
+  //   intrinsicWidth?: number;
+  //   intrinsicHeight?: number;
+  //   aspectRatio?: number;
+  // };
 
-  // 图片属性
-  imageProperties: {
-    imageRendering: "AUTO" | "PIXELATED";
-    imageFilters?: Array<{
-      type:
-        | "BLUR"
-        | "BRIGHTNESS"
-        | "CONTRAST"
-        | "GRAYSCALE"
-        | "HUE_ROTATE"
-        | "INVERT"
-        | "SATURATE"
-        | "SEPIA";
-      value: number;
-    }>;
-  };
+  // // 图片属性
+  // imageProperties: {
+  //   imageRendering: "AUTO" | "PIXELATED";
+  //   imageFilters?: Array<{
+  //     type:
+  //       | "BLUR"
+  //       | "BRIGHTNESS"
+  //       | "CONTRAST"
+  //       | "GRAYSCALE"
+  //       | "HUE_ROTATE"
+  //       | "INVERT"
+  //       | "SATURATE"
+  //       | "SEPIA";
+  //     value: number;
+  //   }>;
+  // };
 
   // // 约束
   // constraints: {

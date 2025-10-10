@@ -1,0 +1,574 @@
+/**
+ * Document Store - 管理DocumentNode状态
+ * 专注于文档数据、节点操作、历史记录等业务逻辑
+ */
+
+import { devtools } from "zustand/middleware";
+import { immer } from "zustand/middleware/immer";
+import { shallow } from "zustand/shallow";
+import { createWithEqualityFn as create } from "zustand/traditional";
+import { AnyNode, DocumentNode, PageNode } from "@/nodes";
+
+// 文档状态接口
+interface DocumentState {
+  // 当前文档
+  document: DocumentNode | null;
+
+  // 当前活动页面ID
+  currentPageId: string | null;
+
+  // 历史记录
+  history: DocumentNode[];
+  historyIndex: number;
+
+  // 加载状态
+  isLoading: boolean;
+  error: string | null;
+}
+
+// 文档操作接口
+interface DocumentActions {
+  // 文档管理
+  loadDocument: (document: DocumentNode) => void;
+  // saveDocument: () => void;
+
+  // 页面管理
+  setCurrentPage: (pageId: string) => void;
+  addPage: (name: string, parentId?: string) => string;
+  removePage: (pageId: string) => void;
+  updatePage: (pageId: string, updates: Partial<PageNode>) => void;
+  duplicatePage: (pageId: string) => string;
+
+  // 节点管理
+  addNode: (pageId: string, node: AnyNode, parentId?: string) => void;
+  removeNode: (pageId: string, nodeId: string) => void;
+  updateNode: (
+    pageId: string,
+    nodeId: string,
+    updates: Partial<AnyNode>
+  ) => void;
+  moveNode: (
+    pageId: string,
+    nodeId: string,
+    newParentId: string,
+    index?: number
+  ) => void;
+  duplicateNode: (pageId: string, nodeId: string) => string;
+
+  //   // 批量操作（基于选中节点）
+  //   deleteSelectedNodes: (selectedNodeIds: string[]) => void;
+  //   duplicateSelectedNodes: (selectedNodeIds: string[]) => string[];
+  //   groupSelectedNodes: (selectedNodeIds: string[], groupName: string) => string;
+  //   alignSelectedNodes: (
+  //     selectedNodeIds: string[],
+  //     alignment: "left" | "center" | "right" | "top" | "middle" | "bottom"
+  //   ) => void;
+  //   distributeSelectedNodes: (
+  //     selectedNodeIds: string[],
+  //     direction: "horizontal" | "vertical"
+  //   ) => void;
+
+  // 历史管理
+  undo: () => void;
+  redo: () => void;
+  pushHistory: () => void;
+
+  // 工具函数
+  getNode: (pageId: string, nodeId: string) => AnyNode | null;
+  getNodePath: (pageId: string, nodeId: string) => string[];
+  getNodeChildren: (pageId: string, nodeId: string) => AnyNode[];
+  getNodeParent: (pageId: string, nodeId: string) => AnyNode | null;
+  //   findNodesByType: (pageId: string, type: string) => AnyNode[];
+  //   findNodesByName: (pageId: string, name: string) => AnyNode[];
+
+  // 状态管理
+  setLoading: (loading: boolean) => void;
+  setError: (error: string | null) => void;
+  reset: () => void;
+}
+
+const newNodeId = () => Math.random().toString(36).substring(2, 15);
+
+// 初始状态
+const initialState: DocumentState = {
+  document: null,
+  currentPageId: null,
+  history: [],
+  historyIndex: -1,
+  isLoading: false,
+  error: null,
+};
+
+// 创建文档Store
+const useDocumentStore = create<DocumentState & DocumentActions>()(
+  devtools(
+    immer((set, get) => ({
+      ...initialState,
+
+      // 文档管理
+      loadDocument: (document) =>
+        set((state) => {
+          state.document = document;
+          state.currentPageId = document.root.homePageId;
+          state.history = [document];
+          state.historyIndex = 0;
+          state.error = null;
+        }),
+
+      // saveDocument: () => {
+      //   const { document } = get();
+      //   if (!document) return;
+
+      //   set((state) => {
+      //     state.isLoading = true;
+      //     state.error = null;
+      //   });
+
+      //   // 这里可以添加实际的保存逻辑
+      //   setTimeout(() => {
+      //     set((state) => {
+      //       state.isLoading = false;
+      //     });
+      //   }, 1000);
+      // },
+
+      // 页面管理
+      setCurrentPage: (pageId) =>
+        set((state) => {
+          if (state.document?.root.pages[pageId]) {
+            state.currentPageId = pageId;
+          }
+        }),
+
+      addPage: (name, parentId) => {
+        const pageId = newNodeId();
+        const newPage: PageNode = {
+          id: pageId,
+          name,
+          parentId: parentId || get().document?.root.id || "",
+          children: [],
+          nodes: {},
+        };
+
+        set((state) => {
+          if (state.document) {
+            state.document.root.pages[pageId] = newPage;
+          }
+        });
+
+        return pageId;
+      },
+
+      removePage: (pageId) =>
+        set((state) => {
+          if (state.document && state.document.root.pages[pageId]) {
+            delete state.document.root.pages[pageId];
+
+            if (state.currentPageId === pageId) {
+              state.currentPageId = state.document.root.homePageId;
+            }
+          }
+        }),
+
+      updatePage: (pageId, updates) =>
+        set((state) => {
+          if (state.document?.root.pages[pageId]) {
+            Object.assign(state.document.root.pages[pageId], updates);
+          }
+        }),
+
+      duplicatePage: (pageId) => {
+        const { document } = get();
+        if (!document?.root.pages[pageId]) return "";
+
+        const originalPage = document.root.pages[pageId];
+        const newPageId = get().addPage(
+          `${originalPage.name} Copy`,
+          originalPage.parentId
+        );
+
+        set((state) => {
+          if (state.document) {
+            const newPage = state.document.root.pages[newPageId];
+            newPage.nodes = { ...originalPage.nodes };
+            newPage.children = [...(originalPage.children || [])];
+          }
+        });
+
+        return newPageId;
+      },
+
+      // 节点管理
+      addNode: (pageId, node, parentId) =>
+        set((state) => {
+          if (state.document?.root.pages[pageId]) {
+            const page = state.document.root.pages[pageId];
+            page.nodes[node.id] = node;
+
+            if (parentId && page.nodes[parentId]) {
+              const parent = page.nodes[parentId];
+              if (!parent.children) parent.children = [];
+              parent.children.push(node.id);
+            } else {
+              if (!page.children) page.children = [];
+              page.children.push(node.id);
+            }
+          }
+        }),
+
+      removeNode: (pageId, nodeId) =>
+        set((state) => {
+          if (state.document?.root.pages[pageId]) {
+            const page = state.document.root.pages[pageId];
+            const node = page.nodes[nodeId];
+
+            if (node) {
+              // 从父节点中移除
+              if (node.parentId && page.nodes[node.parentId]) {
+                const parent = page.nodes[node.parentId];
+                if (parent.children) {
+                  const index = parent.children.indexOf(nodeId);
+                  if (index > -1) parent.children.splice(index, 1);
+                }
+              } else {
+                if (page.children) {
+                  const index = page.children.indexOf(nodeId);
+                  if (index > -1) page.children.splice(index, 1);
+                }
+              }
+
+              // 递归删除子节点
+              const deleteChildren = (id: string) => {
+                const childNode = page.nodes[id];
+                if (childNode?.children) {
+                  childNode.children.forEach((childId: string) =>
+                    deleteChildren(childId)
+                  );
+                }
+                delete page.nodes[id];
+              };
+
+              if (node.children) {
+                node.children.forEach((childId: string) =>
+                  deleteChildren(childId)
+                );
+              }
+
+              delete page.nodes[nodeId];
+            }
+          }
+        }),
+
+      updateNode: (pageId, nodeId, updates) =>
+        set((state) => {
+          if (state.document?.root.pages[pageId]?.nodes[nodeId]) {
+            Object.assign(
+              state.document.root.pages[pageId].nodes[nodeId],
+              updates
+            );
+          }
+        }),
+
+      moveNode: (pageId, nodeId, newParentId, index) =>
+        set((state) => {
+          if (state.document?.root.pages[pageId]) {
+            const page = state.document.root.pages[pageId];
+            const node = page.nodes[nodeId];
+
+            if (node) {
+              // 从原父节点中移除
+              if (node.parentId && page.nodes[node.parentId]) {
+                const oldParent = page.nodes[node.parentId];
+                if (oldParent.children) {
+                  const oldIndex = oldParent.children.indexOf(nodeId);
+                  if (oldIndex > -1) oldParent.children.splice(oldIndex, 1);
+                }
+              } else {
+                if (page.children) {
+                  const oldIndex = page.children.indexOf(nodeId);
+                  if (oldIndex > -1) page.children.splice(oldIndex, 1);
+                }
+              }
+
+              // 添加到新父节点
+              node.parentId = newParentId;
+              if (newParentId && page.nodes[newParentId]) {
+                const newParent = page.nodes[newParentId];
+                if (!newParent.children) newParent.children = [];
+                if (index !== undefined) {
+                  newParent.children.splice(index, 0, nodeId);
+                } else {
+                  newParent.children.push(nodeId);
+                }
+              } else {
+                if (!page.children) page.children = [];
+                if (index !== undefined) {
+                  page.children.splice(index, 0, nodeId);
+                } else {
+                  page.children.push(nodeId);
+                }
+              }
+            }
+          }
+        }),
+
+      duplicateNode: (pageId, nodeId) => {
+        const { document } = get();
+        if (!document?.root.pages[pageId]?.nodes[nodeId]) return "";
+
+        const originalNode = document.root.pages[pageId].nodes[nodeId];
+        const newNodeId = `${nodeId}_copy_${Date.now()}`;
+        const newNode = {
+          ...originalNode,
+          id: newNodeId,
+          name: `${originalNode.name} Copy`,
+        };
+
+        get().addNode(pageId, newNode, originalNode.parentId);
+        return newNodeId;
+      },
+
+      //   // 批量操作
+      //   deleteSelectedNodes: (selectedNodeIds) => {
+      //     const { currentPageId } = get();
+      //     if (!currentPageId) return;
+
+      //     selectedNodeIds.forEach((nodeId) => {
+      //       get().removeNode(currentPageId, nodeId);
+      //     });
+      //   },
+
+      //   duplicateSelectedNodes: (selectedNodeIds) => {
+      //     const { currentPageId } = get();
+      //     if (!currentPageId) return [];
+
+      //     return selectedNodeIds
+      //       .map((nodeId) => get().duplicateNode(currentPageId, nodeId))
+      //       .filter(Boolean);
+      //   },
+
+      //   groupSelectedNodes: (selectedNodeIds, groupName) => {
+      //     const { currentPageId } = get();
+      //     if (!currentPageId || selectedNodeIds.length < 2) return "";
+
+      //     // 创建组节点
+      //     const groupId = `group_${Date.now()}`;
+      //     const groupNode: AnyNode = {
+      //       id: groupId,
+      //       name: groupName,
+      //       type: "GROUP",
+      //       parentId: null,
+      //       children: selectedNodeIds,
+      //     };
+
+      //     get().addNode(currentPageId, groupNode);
+      //     return groupId;
+      //   },
+
+      //   alignSelectedNodes: (selectedNodeIds, alignment) => {
+      //     const { currentPageId, getNode } = get();
+      //     if (!currentPageId || selectedNodeIds.length < 2) return;
+
+      //     const nodes = selectedNodeIds
+      //       .map((id) => getNode(currentPageId, id))
+      //       .filter(Boolean);
+      //     if (nodes.length < 2) return;
+
+      //     // 计算对齐位置
+      //     let targetValue: number;
+      //     switch (alignment) {
+      //       case "left":
+      //         targetValue = Math.min(...nodes.map((n) => n.x || 0));
+      //         nodes.forEach((node) =>
+      //           get().updateNode(currentPageId, node.id, { x: targetValue })
+      //         );
+      //         break;
+      //       case "center":
+      //         targetValue =
+      //           nodes.reduce(
+      //             (sum, n) => sum + (n.x || 0) + (n.width || 0) / 2,
+      //             0
+      //           ) / nodes.length;
+      //         nodes.forEach((node) =>
+      //           get().updateNode(currentPageId, node.id, {
+      //             x: targetValue - (node.width || 0) / 2,
+      //           })
+      //         );
+      //         break;
+      //       case "right":
+      //         targetValue = Math.max(
+      //           ...nodes.map((n) => (n.x || 0) + (n.width || 0))
+      //         );
+      //         nodes.forEach((node) =>
+      //           get().updateNode(currentPageId, node.id, {
+      //             x: targetValue - (node.width || 0),
+      //           })
+      //         );
+      //         break;
+      //       // 垂直对齐类似实现
+      //     }
+      //   },
+
+      //   distributeSelectedNodes: (selectedNodeIds, direction) => {
+      //     const { currentPageId, getNode } = get();
+      //     if (!currentPageId || selectedNodeIds.length < 3) return;
+
+      //     const nodes = selectedNodeIds
+      //       .map((id) => getNode(currentPageId, id))
+      //       .filter(Boolean);
+      //     if (nodes.length < 3) return;
+
+      //     // 按位置排序
+      //     nodes.sort((a, b) => (a.x || 0) - (b.x || 0));
+
+      //     if (direction === "horizontal") {
+      //       const totalWidth =
+      //         (nodes[nodes.length - 1].x || 0) - (nodes[0].x || 0);
+      //       const spacing = totalWidth / (nodes.length - 1);
+
+      //       nodes.forEach((node, index) => {
+      //         if (index > 0 && index < nodes.length - 1) {
+      //           get().updateNode(currentPageId, node.id, {
+      //             x: (nodes[0].x || 0) + spacing * index,
+      //           });
+      //         }
+      //       });
+      //     }
+      //   },
+
+      // 历史管理
+      undo: () =>
+        set((state) => {
+          if (state.historyIndex > 0) {
+            state.historyIndex--;
+            state.document = state.history[state.historyIndex];
+          }
+        }),
+
+      redo: () =>
+        set((state) => {
+          if (state.historyIndex < state.history.length - 1) {
+            state.historyIndex++;
+            state.document = state.history[state.historyIndex];
+          }
+        }),
+
+      pushHistory: () =>
+        set((state) => {
+          if (state.document) {
+            state.history = state.history.slice(0, state.historyIndex + 1);
+            state.history.push(JSON.parse(JSON.stringify(state.document)));
+            state.historyIndex = state.history.length - 1;
+
+            if (state.history.length > 50) {
+              state.history.shift();
+              state.historyIndex--;
+            }
+          }
+        }),
+
+      // 工具函数
+      getNode: (pageId, nodeId) => {
+        const { document } = get();
+        return document?.root.pages[pageId]?.nodes[nodeId] || null;
+      },
+
+      getNodePath: (pageId, nodeId) => {
+        const { document } = get();
+        if (!document?.root.pages[pageId]) return [];
+
+        const path: string[] = [];
+        let currentNode = document.root.pages[pageId].nodes[nodeId];
+
+        while (currentNode) {
+          path.unshift(currentNode.id);
+          if (currentNode.parentId) {
+            currentNode =
+              document.root.pages[pageId].nodes[currentNode.parentId];
+          } else {
+            break;
+          }
+        }
+
+        return path;
+      },
+
+      getNodeChildren: (pageId, nodeId) => {
+        const { document } = get();
+        if (!document?.root.pages[pageId]) return [];
+
+        const node = document.root.pages[pageId].nodes[nodeId];
+        if (!node?.children) return [];
+
+        return node.children
+          .map((id: string) => document.root.pages[pageId].nodes[id])
+          .filter(Boolean);
+      },
+
+      getNodeParent: (pageId, nodeId) => {
+        const { document } = get();
+        if (!document?.root.pages[pageId]) return null;
+
+        const node = document.root.pages[pageId].nodes[nodeId];
+        if (!node?.parentId) return null;
+
+        return document.root.pages[pageId].nodes[node.parentId] || null;
+      },
+
+      //   findNodesByType: (pageId, type) => {
+      //     const { document } = get();
+      //     if (!document?.root.pages[pageId]) return [];
+
+      //     return Object.values(document.root.pages[pageId].nodes).filter(
+      //       (node) => node.type === type
+      //     );
+      //   },
+
+      //   findNodesByName: (pageId, name) => {
+      //     const { document } = get();
+      //     if (!document?.root.pages[pageId]) return [];
+
+      //     return Object.values(document.root.pages[pageId].nodes).filter((node) =>
+      //       node.name?.includes(name)
+      //     );
+      //   },
+
+      // 状态管理
+      setLoading: (loading) =>
+        set((state) => {
+          state.isLoading = loading;
+        }),
+
+      setError: (error) =>
+        set((state) => {
+          state.error = error;
+        }),
+
+      reset: () =>
+        set((state) => {
+          Object.assign(state, initialState);
+        }),
+    })),
+    {
+      name: "document-store",
+    }
+  ),
+  shallow
+);
+
+// // 转换为Framer格式的辅助函数
+// function convertToFramerFormat(document: DocumentNode): DocumentNode {
+//   return document;
+// }
+
+// 导出工具函数
+export const getCurrentPage = (state: DocumentState) => {
+  if (!state.document || !state.currentPageId) return null;
+  return state.document.root.pages[state.currentPageId];
+};
+
+export const canUndo = (state: DocumentState) => state.historyIndex > 0;
+export const canRedo = (state: DocumentState) =>
+  state.historyIndex < state.history.length - 1;
+
+export default useDocumentStore;

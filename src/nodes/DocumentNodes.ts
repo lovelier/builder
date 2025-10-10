@@ -4,89 +4,58 @@ import { BaseNode } from "./BaseNode";
 // // StyleDefinition,
 // "./ContainerNodes";
 
-export interface DocumentNode extends BaseNode {
-  type: "DOCUMENT";
+// 前向声明，避免循环依赖
+// 实际的AnyNode类型在index.ts中定义
+type AnyNode = any;
+
+export interface DocumentNode {
+  v: number;
+  name: string;
+  header: number[];
+  version: number;
+  hash: number;
+  root: RootNode;
+}
+
+// 根节点 (来自Framer)
+export interface RootNode {
+  id: string;
+
+  homePageId: string;
+  thumbnailNodeId: string;
+
+  routes: RouteNode[];
+  pages: Record<string, PageNode>;
+}
+
+export interface RouteNode {
+  id: string;
   name: string;
   parentId: string;
-  documentIdentifier: string;
+  segment: string;
+  pageId: string;
+  isFolder: boolean;
+  // children?: RouteNode[];
+}
+
+// 页面节点 (来自Framer)
+export interface PageNode {
+  id: string;
+  name: string;
+  parentId: string; // RootNode ID
+
+  // // 页面属性
+  // pagePath?: string;
+  // baseVariantId?: string;
+
+  children?: string[];
+  nodes: Record<string, AnyNode>;
 }
 
 export interface BreakpointNode extends BaseNode {
   type: "BREAKPOINT";
-  name: string;
-  parentId: string;
-  breakpointId: string;
   breakpoint: {
     width: number;
     height: number;
   };
-}
-
-// 根节点 (来自Framer)
-export interface RootNode extends BaseNode {
-  type: "ROOT";
-  name: "Document";
-  parentId: null;
-
-  // 项目元数据
-  projectMetadata: {
-    title: string;
-    description?: string;
-    language?: string;
-    version: string;
-    created: number;
-    updated: number;
-  };
-
-  // 页面管理
-  homePageId: string;
-  thumbnailNodeId: string;
-
-  // 全局设置
-  globalSettings: {
-    disableBackdropFilters?: boolean;
-    defaultTheme?: string;
-    defaultLanguage?: string;
-  };
-
-  // // 样式系统
-  // styles: Record<string, StyleDefinition>;
-  // componentSets: Record<string, ComponentSetDefinition>;
-}
-
-// 页面节点 (来自Framer)
-export interface PageNode extends BaseNode {
-  type: "PAGE";
-  name: string;
-  parentId: string; // RootNode ID
-
-  // 页面属性
-  pagePath?: string;
-  baseVariantId?: string;
-
-  // // 页面设置
-  // pageSettings: {
-  //   backgroundColor: {
-  //     r: number;
-  //     g: number;
-  //     b: number;
-  //     a: number;
-  //   };
-  //   prototypeStartNodeId?: string;
-  //   prototypeDevice?: {
-  //     type: "NONE" | "PRESET" | "CUSTOM";
-  //     presetId?: string;
-  //     customSize?: {
-  //       width: number;
-  //       height: number;
-  //     };
-  //   };
-  // };
-
-  // // 页面元数据
-  // pageMetadata: {
-  //   tags?: string[];
-  //   description?: string;
-  //   thumbnail?: string;
-  // };
 }

@@ -7,11 +7,12 @@
     "build": "rm -rf .next && next build",
     "start": "next start",
     "lint": "next lint",
-    "api": "protoc --proto_path=./proto/api --proto_path=./proto/third_party --ts_out=src/net/models --ts_opt=no_namespace --ts_opt=no_grpc ./proto/api/builder/v1/*.proto"
+    "api": "protoc --proto_path=./proto/api --proto_path=./proto/third_party --ts_out=src/net/models --ts_opt=no_namespace --ts_opt=no_grpc ./proto/api/builder/v1/*.proto",
+    "convert": "npx tsx scripts/convert-document.ts"
   },
   "dependencies": {
-    "@headless-tree/core": "^1.4.0",
-    "@headless-tree/react": "^1.4.0",
+    "@headless-tree/core": "^1.5.0",
+    "@headless-tree/react": "^1.5.0",
     "@hookform/resolvers": "^5.2.1",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",

@@ -4,7 +4,7 @@
 
 import {
   BaseNode,
-  LayoutProps,
+  // LayoutProps,
   // AnimationProps,
   // InteractionProps,
   // ResponsiveProps,
@@ -13,16 +13,11 @@ import {
 // 框架节点 (来自Figma + Framer增强)
 export interface FrameNode extends BaseNode {
   type: "FRAME";
-  name: string;
-  parentId: string;
 
-  // 布局属性
-  layout: LayoutProps;
+  // // 布局属性
+  // layout: LayoutProps;
   // // 变体属性 (来自Framer)
   // variantProperties?: Record<string, string>;
-
-  // 子节点
-  children: string[];
 }
 
 // // 组节点 (来自Figma)

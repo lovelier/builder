@@ -3,10 +3,6 @@
  * 采用Figma的简洁结构 + Framer的丰富功能
  */
 
-// 前向声明，避免循环依赖
-// 实际的AnyNode类型在index.ts中定义
-type AnyNode = any;
-
 // 基础位置属性
 export interface PositionProps {
   position?: "absolute" | "relative" | "fixed" | "sticky";
@@ -278,12 +274,16 @@ export interface LayoutProps {
 // }
 
 // 基础节点接口
-export interface BaseNode extends PositionProps, StyleProps {
+export interface BaseNode
+  extends PositionProps,
+    StyleProps,
+    LayoutProps,
+    SizeProps {
   id: string;
   name: string;
   type: string;
   parentId?: string | null;
-  children?: AnyNode[];
+  children?: string[];
 
   // // 基础属性
   // position: PositionProps;

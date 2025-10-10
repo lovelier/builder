@@ -1,12 +1,30 @@
+"use client";
+
+import { useEffect } from "react";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import NavHeader from "./components/nav-header";
 import MainSidebar from "./components/main-sidebar";
 import PropsSidebar from "./components/props-sidebar";
+import useDocumentStore from "@/store/document";
+
+import data from "../../../../../public/data/34375-converted.json";
+import { DocumentNode } from "@/nodes";
+
 export default function ProjectLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const loadDocument = useDocumentStore((state) => state.loadDocument);
+
+  useEffect(() => {
+    var doc = data as unknown as DocumentNode;
+    console.log(doc);
+    if (doc) {
+      loadDocument(doc);
+    }
+  }, []);
+
   return (
     <SidebarProvider>
       <div
