@@ -7,6 +7,9 @@ interface State {
   hovered?: FrameNode;
   selected?: FrameNode;
   captured?: FrameNode;
+  hoveredNodeId: string;
+  selectedNodeId: string;
+  capturedNodeId: string;
   moving: boolean;
   scaling: boolean;
   scale: number;
@@ -21,6 +24,9 @@ interface Actions {
   setHovered: (node: FrameNode | undefined) => void;
   setSelected: (node: FrameNode | undefined) => void;
   setCaptured: (node: FrameNode | undefined) => void;
+  setHoveredNodeId: (nodeId: string) => void;
+  setSelectedNodeId: (nodeId: string) => void;
+  setCapturedNodeId: (nodeId: string) => void;
   setToolState: (moving: boolean, scaling: boolean) => void;
   setScale: (scale: number) => void;
   setPosition: (x: number, y: number) => void;
@@ -32,6 +38,9 @@ const initialState: State = {
   hovered: undefined,
   selected: undefined,
   captured: undefined,
+  hoveredNodeId: "",
+  capturedNodeId: "",
+  selectedNodeId: "",
   moving: false,
   scaling: false,
   scale: 0.5,
@@ -46,9 +55,27 @@ const useStudioStore = create<State & Actions>()(
   devtools(
     immer((set) => ({
       ...initialState,
-      setHovered: (node) => set((state) => void (state.hovered = node)),
-      setSelected: (node) => set((state) => void (state.selected = node)),
-      setCaptured: (node) => set((state) => void (state.captured = node)),
+      setHovered: (node) =>
+        set((state) => {
+          state.hovered = node;
+          state.hoveredNodeId = node?.id ?? "";
+        }),
+      setSelected: (node) =>
+        set((state) => {
+          state.selected = node;
+          state.selectedNodeId = node?.id ?? "";
+        }),
+      setCaptured: (node) =>
+        set((state) => {
+          state.captured = node;
+          state.capturedNodeId = node?.id ?? "";
+        }),
+      setHoveredNodeId: (nodeId) =>
+        set((state) => void (state.hoveredNodeId = nodeId)),
+      setSelectedNodeId: (nodeId) =>
+        set((state) => void (state.selectedNodeId = nodeId)),
+      setCapturedNodeId: (nodeId) =>
+        set((state) => void (state.capturedNodeId = nodeId)),
       setScale: (scale) => set((state) => void (state.scale = scale)),
       setGrabbing: (grabbing) =>
         set((state) => void (state.grabbing = grabbing)),

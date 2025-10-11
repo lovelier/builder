@@ -54,6 +54,7 @@ interface DocumentActions {
 
   // 页面管理
   setCurrentPage: (pageId: string) => void;
+  getCurrentPage: () => PageNode | null;
   addPage: (name: string, parentId?: string) => string;
   removePage: (pageId: string) => void;
   updatePage: (pageId: string, updates: Partial<PageNode>) => void;
@@ -88,11 +89,6 @@ interface DocumentActions {
   //     direction: "horizontal" | "vertical"
   //   ) => void;
 
-  // 历史管理
-  undo: () => void;
-  redo: () => void;
-  pushHistory: () => void;
-
   // 工具函数
   getNode: (pageId: string, nodeId: string) => AnyNode | null;
   getNodePath: (pageId: string, nodeId: string) => string[];
@@ -101,10 +97,30 @@ interface DocumentActions {
   //   findNodesByType: (pageId: string, type: string) => AnyNode[];
   //   findNodesByName: (pageId: string, name: string) => AnyNode[];
 
+  // 基于当前页面的便捷方法（不需要传递pageId）
+  addNodeToCurrentPage: (node: AnyNode, parentId?: string) => void;
+  removeNodeFromCurrentPage: (nodeId: string) => void;
+  updateNodeInCurrentPage: (nodeId: string, updates: Partial<AnyNode>) => void;
+  moveNodeInCurrentPage: (
+    nodeId: string,
+    newParentId: string,
+    index?: number
+  ) => void;
+  duplicateNodeInCurrentPage: (nodeId: string) => string;
+  getNodeFromCurrentPage: (nodeId: string) => AnyNode | null;
+  getNodePathFromCurrentPage: (nodeId: string) => string[];
+  getNodeChildrenFromCurrentPage: (nodeId: string) => AnyNode[];
+  getNodeParentFromCurrentPage: (nodeId: string) => AnyNode | null;
+
   // 状态管理
   setLoading: (loading: boolean) => void;
   setError: (error: string | null) => void;
   reset: () => void;
+
+  // 历史管理
+  undo: () => void;
+  redo: () => void;
+  pushHistory: () => void;
 }
 
 const newNodeId = () => Math.random().toString(36).substring(2, 15);
@@ -159,6 +175,11 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
             state.currentPageId = pageId;
           }
         }),
+
+      getCurrentPage: () => {
+        const { document, currentPageId } = get();
+        return document?.root.pages[currentPageId || ""] || null;
+      },
 
       setRoutes: (routes) =>
         set((state) => {
@@ -733,6 +754,88 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
         if (!node?.parentId) return null;
 
         return document.root.pages[pageId].nodes[node.parentId] || null;
+      },
+
+      // 基于当前页面的便捷方法
+      addNodeToCurrentPage: (node, parentId) => {
+        const { currentPageId, addNode } = get();
+        if (!currentPageId) {
+          console.warn("No current page selected");
+          return;
+        }
+        addNode(currentPageId, node, parentId);
+      },
+
+      removeNodeFromCurrentPage: (nodeId) => {
+        const { currentPageId, removeNode } = get();
+        if (!currentPageId) {
+          console.warn("No current page selected");
+          return;
+        }
+        removeNode(currentPageId, nodeId);
+      },
+
+      updateNodeInCurrentPage: (nodeId, updates) => {
+        const { currentPageId, updateNode } = get();
+        if (!currentPageId) {
+          console.warn("No current page selected");
+          return;
+        }
+        updateNode(currentPageId, nodeId, updates);
+      },
+
+      moveNodeInCurrentPage: (nodeId, newParentId, index) => {
+        const { currentPageId, moveNode } = get();
+        if (!currentPageId) {
+          console.warn("No current page selected");
+          return;
+        }
+        moveNode(currentPageId, nodeId, newParentId, index);
+      },
+
+      duplicateNodeInCurrentPage: (nodeId) => {
+        const { currentPageId, duplicateNode } = get();
+        if (!currentPageId) {
+          console.warn("No current page selected");
+          return "";
+        }
+        return duplicateNode(currentPageId, nodeId);
+      },
+
+      getNodeFromCurrentPage: (nodeId) => {
+        const { currentPageId, getNode } = get();
+        if (!currentPageId) {
+          console.warn("No current page selected");
+          return null;
+        }
+        return getNode(currentPageId, nodeId);
+      },
+
+      getNodePathFromCurrentPage: (nodeId) => {
+        const { currentPageId, getNodePath } = get();
+        if (!currentPageId) {
+          console.warn("No current page selected");
+          return [];
+        }
+        return getNodePath(currentPageId, nodeId);
+      },
+
+      getNodeChildrenFromCurrentPage: (nodeId) => {
+        const { currentPageId, getNodeChildren } = get();
+        if (!currentPageId) {
+          console.warn("No current page selected");
+          return [];
+        }
+        return getNodeChildren(currentPageId, nodeId);
+      },
+
+      getNodeParentFromCurrentPage: (nodeId) => {
+        const { currentPageId, getNodeParent } = get();
+        if (!currentPageId) {
+          console.warn("No current page selected");
+          return null;
+        }
+        return getNodeParent(currentPageId, nodeId);
       },
 
       //   findNodesByType: (pageId, type) => {

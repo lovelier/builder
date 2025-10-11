@@ -23,6 +23,7 @@ import React, {
 import { CSSProperties, FunctionComponent } from "react";
 import { shallow } from "zustand/shallow";
 import { SelectionView } from "./SelectionBox";
+import useDocumentStore from "@/store/document";
 
 const getPositionStyle = (node: PositionProps): CSSProperties => {
   const style: CSSProperties = {};
@@ -467,6 +468,10 @@ const NodeView: FunctionComponent<{ nodeId: string; parent?: LayoutProps }> = ({
   nodeId,
   parent,
 }) => {
+  //   const node1 = useDocumentStore((state) =>
+  //     state.getNode(state.currentPageId, nodeId)
+  //   );
+
   const node = useProjectStore((state) => getNodeById(state, nodeId))!;
   // console.log(node);
 
@@ -499,9 +504,7 @@ const NodeView: FunctionComponent<{ nodeId: string; parent?: LayoutProps }> = ({
   return <RealNodeView node={node} />;
 };
 
-export const BreakpointView: FunctionComponent<{ nodeId: string }> = ({
-  nodeId,
-}) => {
+export const BreakpointView = React.memo(({ nodeId }: { nodeId: string }) => {
   const ref = React.useRef<HTMLDivElement>(null);
   return (
     <div className="relative" ref={ref}>
@@ -510,7 +513,7 @@ export const BreakpointView: FunctionComponent<{ nodeId: string }> = ({
       {/* <FrameView nodeId={nodeId!} /> */}
     </div>
   );
-};
+});
 
 const BreakpointHeader: FunctionComponent<{
   nodeId: string;

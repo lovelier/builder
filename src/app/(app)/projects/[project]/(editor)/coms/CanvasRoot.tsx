@@ -3,11 +3,13 @@
 // import { SelectionView } from "@/app/project/components/SelectionBox";
 // import usePageStore from "@/store/page-store";
 // import AppEditor from "../../editors/app-editor";
-import useProjectStore, {
-  getNodeById,
-  getNodeRotation,
-  getNodeScale,
-} from "@/store/project";
+
+// import useProjectStore, {
+//   getNodeById,
+//   getNodeRotation,
+//   getNodeScale,
+// } from "@/store/project";
+import useDocumentStore from "@/store/document";
 import useStudioStore from "@/store/studio";
 import { Slot } from "@radix-ui/react-slot";
 import { useDrag, useGesture, usePinch, useWheel } from "@use-gesture/react";
@@ -23,6 +25,7 @@ import React, {
 import { CSSProperties, FunctionComponent } from "react";
 import { shallow } from "zustand/shallow";
 import { SelectionView } from "./SelectionBox";
+import { AnyNode } from "@/nodes";
 
 const getPositionStyle = (node: PositionProps): CSSProperties => {
   const style: CSSProperties = {};
@@ -45,14 +48,14 @@ const getLayoutStyle = (node: LayoutProps): CSSProperties => {
         node.stackAlignment == "start"
           ? "flex-start"
           : node.stackAlignment == "end"
-          ? "flex-end"
-          : "center";
+            ? "flex-end"
+            : "center";
       style.justifyContent =
         node.stackDistribution == "start"
           ? "flex-start"
           : node.stackDistribution == "end"
-          ? "flex-end"
-          : node.stackDistribution ?? "flex-start";
+            ? "flex-end"
+            : (node.stackDistribution ?? "flex-start");
     } else if (node.layout == "grid") {
       style.display = "grid";
       style.gridTemplateColumns = `repeat(${node.gridColumnCount}, ${
@@ -64,8 +67,8 @@ const getLayoutStyle = (node: LayoutProps): CSSProperties => {
         node.gridRowHeightType == "fixed"
           ? `${node.gridRowHeight}px`
           : node.gridRowHeightType == "auto"
-          ? "minmax(0px, 1fr)"
-          : "min-content";
+            ? "minmax(0px, 1fr)"
+            : "min-content";
       if (node.gridColumnCount != "auto-fill") {
         style.gridTemplateRows = `repeat(${node.gridRowCount}, ${style.gridAutoRows})`;
       }
@@ -335,10 +338,7 @@ const getRichTextStyle = (
   return style;
 };
 
-const getFrameStyle = (
-  node: FrameNode,
-  parent?: LayoutProps
-): CSSProperties => {
+const getFrameStyle = (node: AnyNode, parent?: LayoutProps): CSSProperties => {
   const style: CSSProperties = {
     ...getPositionStyle(node),
     ...getLayoutStyle(node),
@@ -377,13 +377,16 @@ const HTML_BACKGROUND_IMAGE_WRAPPER =
 // const BACKGROUND_IMAGE_WRAPPER_HTML = '<div data-framer-background-image-wrapper="true" style="position: absolute; border-radius: inherit; inset: 0px; background-size: 16px 16px; background-image: repeating-linear-gradient(45deg, rgba(180, 180, 180, 0.8) 0px, rgba(180, 180, 180, 0.8) 1px, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 50%); border: 1px solid rgb(196, 196, 196);"></div>';
 
 const FrameView: FunctionComponent<{
-  node: FrameNode;
+  node: AnyNode;
   parent?: LayoutProps;
   id?: string;
   overrideStyle?: React.CSSProperties;
 }> = ({ node, overrideStyle, id }) => {
   // const parent = undefined;
-  const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
+  // const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
+  const parent = useDocumentStore((state) =>
+    state.getNodeParentFromCurrentPage(node.id)
+  );
   // console.log(node);
 
   const style = getFrameStyle(node, parent);
@@ -452,12 +455,12 @@ const RichTextView: FunctionComponent<{
 
 export const RealNodeView: FunctionComponent<{
   id?: string;
-  node: FrameNode;
+  node: AnyNode;
   // overrideAttrs?: React.HTMLAttributes<HTMLElement>;
   overrideStyle?: React.CSSProperties;
 }> = ({ node, overrideStyle, id }) => {
   // console.log("grab:node:id:", id ?? node.id);
-  if (node.__class == "RichTextNode") {
+  if (node.type == "TEXT") {
     return <RichTextView node={node} overrideStyle={overrideStyle} id={id} />;
   }
   return <FrameView node={node} overrideStyle={overrideStyle} id={id} />;
@@ -467,11 +470,17 @@ const NodeView: FunctionComponent<{ nodeId: string; parent?: LayoutProps }> = ({
   nodeId,
   parent,
 }) => {
-  const node = useProjectStore((state) => getNodeById(state, nodeId))!;
+  const node = useDocumentStore((state) =>
+    state.getNodeFromCurrentPage(nodeId)
+  );
+
+  if (node == null) return null;
+
+  // const node = useProjectStore((state) => getNodeById(state, nodeId))!;
   // console.log(node);
 
   const isGrabbing = useStudioStore(
-    (state) => state.captured == node && state.grabbing
+    (state) => state.capturedNodeId == nodeId && state.grabbing
   );
 
   if (isGrabbing) {
@@ -487,7 +496,7 @@ const NodeView: FunctionComponent<{ nodeId: string; parent?: LayoutProps }> = ({
     // getSizeStyle
     return (
       <div
-        id={node.id}
+        id={nodeId}
         className="flex relative bg-[rgb(230,245,255)] w-full h-full"
         style={style}
       >
@@ -499,22 +508,59 @@ const NodeView: FunctionComponent<{ nodeId: string; parent?: LayoutProps }> = ({
   return <RealNodeView node={node} />;
 };
 
-export const BreakpointView: FunctionComponent<{ nodeId: string }> = ({
-  nodeId,
-}) => {
+export const BreakpointView = React.memo(({ nodeId }: { nodeId: string }) => {
+  const ref = React.useRef<HTMLDivElement>(null);
   return (
-    <div className="relative">
-      <header
-        className="absolute w-full flex items-center min-h-8 rounded-xl p-3 text-[#0099ff] bg-[#0099ff19] will-change-transform font-semibold"
-        style={{
-          transform: "translateX(0px) translateY(-100%) translateY(-12px)",
-        }}
-      >
-        <div className="">header</div>
-      </header>
+    <div className="relative" ref={ref}>
+      <BreakpointHeader nodeId={nodeId} ref={ref} />
       <NodeView nodeId={nodeId} />
       {/* <FrameView nodeId={nodeId!} /> */}
     </div>
+  );
+});
+
+const BreakpointHeader: FunctionComponent<{
+  nodeId: string;
+  ref: React.RefObject<HTMLDivElement | null>;
+}> = ({ nodeId, ref }) => {
+  const store = useStudioStore((state) => ({
+    scale: 1 / (state.scale || 1),
+    hidden: state.moving || state.scaling || state.grabbing,
+  }));
+
+  if (store.hidden || ref.current == null) return null;
+
+  const mini = store.scale > 1 / 0.25;
+  const rect = ref.current.getBoundingClientRect();
+  const height = mini ? 18 : 38;
+  const gap = mini ? 3 : 10;
+  const radius = mini ? 5 : 10;
+  // console.log(rect);
+  // bg-[rgba(153,153,153,.1)]
+  return (
+    <header className="absolute animate-in fade-in duration-200 ease-out">
+      <div
+        className="absolute flex items-center text-[#999999] bg-[rgba(153,153,153,.1)] hover:text-[#0099ff] hover:bg-[rgba(0,153,255,.1)] will-change-transform cursor-pointer "
+        style={{
+          width: `${rect.width}px`,
+          padding: `${gap}px`,
+          fontSize: `${height - gap * 2 - 6}px`,
+          borderRadius: `${radius}px`,
+          // 使用反向缩放抵消父容器的 scale 影响
+          transform: `translateX(0px) translateY(-100%) translateY(-${gap * store.scale}px) scale(${store.scale})`,
+          transformOrigin: "left bottom",
+        }}
+      >
+        <div
+          className="text-nowrap whitespace-nowrap overflow-hidden text-ellipsis"
+          style={{
+            lineHeight: `${height - gap * 2}px`,
+          }}
+        >
+          Desktop 1200
+        </div>
+      </div>
+    </header>
   );
 };
 
@@ -746,7 +792,7 @@ export const ViewContainer: FunctionComponent<{
       // {...wheelHandle()}
       // ref={wheelRef}
       {...bind()}
-      className="fixed inset-0 touch-none bg-red-50"
+      className="absolute inset-0 touch-none"
       // onClick={(e) => {
       //   console.log("click:", e);
       //   store.setSelected(undefined);
@@ -755,7 +801,7 @@ export const ViewContainer: FunctionComponent<{
       <div
         // {...pinchHandle()}
         ref={pinchRef}
-        className="fixed touch-none inset-0 bg-green-50"
+        className="absolute touch-none inset-0"
       >
         <div
           ref={ref}
@@ -852,12 +898,12 @@ const HudView: FunctionComponent = () => {
 };
 
 const MouseEventWrapper: FunctionComponent<{
-  node: FrameNode;
+  node: AnyNode;
   children: React.ReactNode;
 }> = ({ node, children }) => {
-  const [setHovered, setSelected] = useStudioStore((state) => [
-    state.setHovered,
-    state.setSelected,
+  const [setHoveredNodeId, setSelectedNodeId] = useStudioStore((state) => [
+    state.setHoveredNodeId,
+    state.setSelectedNodeId,
   ]);
 
   var bind = useGesture(
@@ -865,16 +911,16 @@ const MouseEventWrapper: FunctionComponent<{
       // onDrag: () => {},
       onPointerOut: ({ event }) => {
         event.stopPropagation();
-        setHovered(undefined);
+        setHoveredNodeId("");
       },
       onPointerOver: ({ event }) => {
         event.stopPropagation();
-        setHovered(node);
+        setHoveredNodeId(node.id);
       },
       onClick: ({ event }) => {
         event.stopPropagation();
         // console.log(event);
-        setSelected(node);
+        setSelectedNodeId(node.id);
       },
     },
     {
