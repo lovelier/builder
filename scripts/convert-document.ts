@@ -241,6 +241,18 @@ export function convertDocumentNode(_docNode: any): DocumentNode {
       }
     }
 
+    const homePageNode = pages[_docNode.root.homePageNodeId];
+    if (homePageNode) {
+      routes.push({
+        id: "home",
+        name: "Home",
+        parentId: "routeSegmentRoot",
+        segment: "",
+        pageId: homePageNode.id,
+        isFolder: false,
+      });
+    }
+
     // routes
     for (const child of _docNode.root.children) {
       if (child.__class === "RouteSegmentRootNode") {

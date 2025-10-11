@@ -15,15 +15,28 @@ export default function ProjectLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const loadDocument = useDocumentStore((state) => state.loadDocument);
+  const [loadDocument, currentPageId, setCurrentPage] = useDocumentStore(
+    (state) => [state.loadDocument, state.currentPageId, state.setCurrentPage]
+  );
 
   useEffect(() => {
     var doc = data as unknown as DocumentNode;
-    console.log(doc);
     if (doc) {
-      loadDocument(doc);
+      const url = new URL(window.location.href);
+      // 添加或更新参数
+      const currentPageId = url.searchParams.get("page");
+      loadDocument(doc, currentPageId);
     }
   }, []);
+
+  useEffect(() => {
+    if (currentPageId) {
+      const url = new URL(window.location.href);
+      // 添加或更新参数
+      url.searchParams.set("page", currentPageId);
+      window.history.replaceState({}, "", url.toString());
+    }
+  }, [currentPageId]);
 
   return (
     <SidebarProvider>
@@ -44,6 +57,12 @@ export default function ProjectLayout({
         </div>
         <PropsSidebar />
       </div>
+      {/* 禁用浏览器手势返回 */}
+      <style>
+        {`html,body {
+            overscroll-behavior: none;
+          }`}
+      </style>
     </SidebarProvider>
   );
 }

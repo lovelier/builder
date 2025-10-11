@@ -26,6 +26,14 @@
     "thumbnailNodeId": "wc1ysiOtG",
     "routes": [
       {
+        "id": "home",
+        "name": "Home",
+        "parentId": "routeSegmentRoot",
+        "segment": "",
+        "pageId": "yStK3noVF",
+        "isFolder": false
+      },
+      {
         "id": "kt8WzRiiX",
         "name": "Page",
         "parentId": "routeSegmentRoot",

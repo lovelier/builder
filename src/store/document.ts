@@ -7,7 +7,7 @@ import { devtools } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 import { shallow } from "zustand/shallow";
 import { createWithEqualityFn as create } from "zustand/traditional";
-import { AnyNode, DocumentNode, PageNode } from "@/nodes";
+import { AnyNode, DocumentNode, PageNode, RouteNode } from "@/nodes";
 
 // 文档状态接口
 interface DocumentState {
@@ -29,8 +29,28 @@ interface DocumentState {
 // 文档操作接口
 interface DocumentActions {
   // 文档管理
-  loadDocument: (document: DocumentNode) => void;
+  loadDocument: (document: DocumentNode, currentPageId: string | null) => void;
   // saveDocument: () => void;
+
+  // 路由管理
+  setRoutes: (routes: RouteNode[]) => void;
+  addRoute: (route: RouteNode) => void;
+  removeRoute: (routeId: string) => void;
+  updateRoute: (routeId: string, updates: Partial<RouteNode>) => void;
+  moveRoute: (routeId: string, newParentId: string, index?: number) => void; // index 是目标父级下的子路由索引
+  duplicateRoute: (routeId: string) => string;
+  getRoute: (routeId: string) => RouteNode | null;
+  getRouteByPageId: (pageId: string) => RouteNode | null;
+  getRouteChildren: (parentId: string) => RouteNode[];
+  getRoutePath: (routeId: string) => RouteNode[];
+  createRoute: (
+    name: string,
+    segment: string,
+    pageId: string,
+    parentId?: string,
+    isFolder?: boolean
+  ) => string;
+  createRouteFolder: (name: string, parentId?: string) => string;
 
   // 页面管理
   setCurrentPage: (pageId: string) => void;
@@ -106,10 +126,10 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
       ...initialState,
 
       // 文档管理
-      loadDocument: (document) =>
+      loadDocument: (document, currentPageId) =>
         set((state) => {
           state.document = document;
-          state.currentPageId = document.root.homePageId;
+          state.currentPageId = currentPageId || document.root.homePageId;
           state.history = [document];
           state.historyIndex = 0;
           state.error = null;
@@ -139,6 +159,206 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
             state.currentPageId = pageId;
           }
         }),
+
+      setRoutes: (routes) =>
+        set((state) => {
+          if (state.document) {
+            state.document.root.routes = routes;
+          }
+        }),
+
+      addRoute: (route) =>
+        set((state) => {
+          if (state.document) {
+            if (!state.document.root.routes) {
+              state.document.root.routes = [];
+            }
+            state.document.root.routes.push(route);
+          }
+        }),
+
+      removeRoute: (routeId) =>
+        set((state) => {
+          if (state.document?.root.routes) {
+            const routes = state.document.root.routes;
+            const index = routes.findIndex((route) => route.id === routeId);
+            if (index > -1) {
+              routes.splice(index, 1);
+            }
+          }
+        }),
+
+      updateRoute: (routeId, updates) =>
+        set((state) => {
+          if (state.document?.root.routes) {
+            const route = state.document.root.routes.find(
+              (route) => route.id === routeId
+            );
+            if (route) {
+              Object.assign(route, updates);
+            }
+          }
+        }),
+
+      moveRoute: (routeId, newParentId, childIndex) =>
+        set((state) => {
+          if (state.document?.root.routes) {
+            const routes = state.document.root.routes;
+            const routeIndex = routes.findIndex(
+              (route) => route.id === routeId
+            );
+
+            if (routeIndex > -1) {
+              const route = routes[routeIndex];
+              route.parentId = newParentId;
+
+              // 如果指定了索引，需要重新排列同父级下的路由顺序
+              if (childIndex !== undefined) {
+                // 获取目标父级下的所有子路由（包括当前路由）
+                const siblings = routes.filter(
+                  (r) => r.parentId === newParentId
+                );
+
+                // 从 siblings 中移除当前路由
+                const siblingsWithoutCurrent = siblings.filter(
+                  (r) => r.id !== routeId
+                );
+
+                // 将当前路由插入到指定位置
+                siblingsWithoutCurrent.splice(childIndex, 0, route);
+
+                // 更新路由数组中的顺序
+                // 首先移除所有目标父级的子路由
+                const routesWithoutSiblings = routes.filter(
+                  (r) => r.parentId !== newParentId
+                );
+
+                // 然后按新顺序添加回来
+                const newRoutes = [
+                  ...routesWithoutSiblings,
+                  ...siblingsWithoutCurrent,
+                ];
+
+                state.document.root.routes = newRoutes;
+              }
+            }
+          }
+        }),
+
+      duplicateRoute: (routeId) => {
+        const { document } = get();
+        if (!document?.root.routes) return "";
+
+        const originalRoute = document.root.routes.find(
+          (route) => route.id === routeId
+        );
+        if (!originalRoute) return "";
+
+        const newRouteId = newNodeId();
+        const newRoute: RouteNode = {
+          ...originalRoute,
+          id: newRouteId,
+          name: `${originalRoute.name} Copy`,
+          segment: `${originalRoute.segment}-copy`,
+        };
+
+        set((state) => {
+          if (state.document?.root.routes) {
+            state.document.root.routes.push(newRoute);
+          }
+        });
+
+        return newRouteId;
+      },
+
+      getRoute: (routeId) => {
+        const { document } = get();
+        return (
+          document?.root.routes?.find((route) => route.id === routeId) || null
+        );
+      },
+
+      getRouteByPageId: (pageId) => {
+        const { document } = get();
+        return (
+          document?.root.routes?.find((route) => route.pageId === pageId) ||
+          null
+        );
+      },
+
+      getRouteChildren: (parentId) => {
+        const { document } = get();
+        return (
+          document?.root.routes?.filter(
+            (route) => route.parentId === parentId
+          ) || []
+        );
+      },
+
+      getRoutePath: (routeId) => {
+        const { document } = get();
+        if (!document?.root.routes) return [];
+
+        const path: RouteNode[] = [];
+        let currentRoute = document.root.routes.find(
+          (route) => route.id === routeId
+        );
+
+        while (currentRoute) {
+          path.unshift(currentRoute);
+          currentRoute = document.root.routes.find(
+            (route) => route.id === currentRoute?.parentId
+          );
+        }
+
+        return path;
+      },
+
+      createRoute: (name, segment, pageId, parentId, isFolder = false) => {
+        const routeId = newNodeId();
+        const newRoute: RouteNode = {
+          id: routeId,
+          name,
+          segment,
+          pageId,
+          parentId: parentId || "routeSegmentRoot",
+          isFolder,
+        };
+
+        set((state) => {
+          if (state.document) {
+            if (!state.document.root.routes) {
+              state.document.root.routes = [];
+            }
+            state.document.root.routes.push(newRoute);
+          }
+        });
+
+        return routeId;
+      },
+
+      createRouteFolder: (name, parentId) => {
+        const folderId = newNodeId();
+        const folderRoute: RouteNode = {
+          id: folderId,
+          name,
+          segment: name.toLowerCase().replace(/\s+/g, "-"),
+          pageId: "", // 文件夹没有关联的页面
+          parentId: parentId || "routeSegmentRoot",
+          isFolder: true,
+        };
+
+        set((state) => {
+          if (state.document) {
+            if (!state.document.root.routes) {
+              state.document.root.routes = [];
+            }
+            state.document.root.routes.push(folderRoute);
+          }
+        });
+
+        return folderId;
+      },
 
       addPage: (name, parentId) => {
         const pageId = newNodeId();
