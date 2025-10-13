@@ -2,11 +2,11 @@
 
 // import { RealNodeView } from "@/app/project/components/CanvasRoot";
 import { cn } from "@/lib/utils";
-import useProjectStore, {
-  getNodeById,
-  getNodeRotation,
-  getNodeScale,
-} from "@/store/project";
+// import useProjectStore, {
+//   getNodeById,
+//   getNodeRotation,
+//   getNodeScale,
+// } from "@/store/project";
 import useStudioStore from "@/store/studio";
 import { useDrag, useGesture } from "@use-gesture/react";
 import { ReactDOMAttributes } from "@use-gesture/react/dist/declarations/src/types";
@@ -22,6 +22,8 @@ import React, {
 
 import { CSSProperties, FunctionComponent, PropsWithChildren } from "react";
 import { RealNodeView } from "./CanvasRoot";
+import { AnyNode } from "@/nodes";
+import useDocumentStore from "@/store/document";
 
 const resizeCursor =
   "<svg width='24' height='24' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'><defs><filter x='-17%' y='-30.1%' width='133.9%' height='160.3%' filterUnits='objectBoundingBox' id='a'><feOffset in='SourceAlpha' result='shadowOffsetOuter1'/><feGaussianBlur stdDeviation='.5' in='shadowOffsetOuter1' result='shadowBlurOuter1'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0' in='shadowBlurOuter1' result='shadowMatrixOuter1'/></filter><filter x='-17%' y='-30.1%' width='133.9%' height='160.3%' filterUnits='objectBoundingBox' id='c'><feMorphology radius='.25' operator='dilate' in='SourceAlpha' result='shadowSpreadOuter2'/><feOffset in='shadowSpreadOuter2' result='shadowOffsetOuter2'/><feGaussianBlur stdDeviation='.75' in='shadowOffsetOuter2' result='shadowBlurOuter2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0' in='shadowBlurOuter2' result='shadowMatrixOuter2'/></filter><path d='M9 13.98v2.72a.25.25 0 0 1-.415.187l-5.37-4.699a.25.25 0 0 1 0-.376l5.37-4.7A.25.25 0 0 1 9 7.302V10l6 .02V7.3a.25.25 0 0 1 .415-.187l5.37 4.699a.25.25 0 0 1 0 .376l-5.37 4.7a.25.25 0 0 1-.415-.189V14l-6-.02Z' id='b'/></defs><g fill='none' fill-rule='evenodd'><use fill='%23000' filter='url(%23a)' xlink:href='%23b' transform='translate(0, 0.75) rotate(*rotate* 0 0)' transform-origin='center center'/><use fill='%23000' filter='url(%23c)' xlink:href='%23b' transform='translate(0, 1) rotate(*rotate* 0 0)' transform-origin='center center'/><g transform='rotate(*rotate* 0 0)' transform-origin='center center'><use fill='%23FFF' xlink:href='%23b'/><path fill='%23000' d='M16 13v2l3.5-3L16 9v2H8V9l-3.5 3L8 15v-2z'/></g></g></svg>";
@@ -45,6 +47,7 @@ function calculateRotatedPointCoordinate(
 
 interface Props extends PropsWithChildren<any> {
   nodeId: string;
+  breakpointId: string;
   // isSelected: boolean;
   // showHandles: boolean;
   isDimmed?: boolean;
@@ -60,12 +63,19 @@ interface Props extends PropsWithChildren<any> {
 }
 
 const SelectionBox: FunctionComponent<{
-  node: FrameNode;
+  node: AnyNode;
+  breakpointId: string;
   showSelectionColored?: boolean;
   isDimmed?: boolean;
-}> = ({ node, showSelectionColored, isDimmed }) => {
+}> = ({ node, showSelectionColored, isDimmed, breakpointId }) => {
+  // const node = useDocumentStore((state) =>
+  //   state.getNodeFromCurrentPage(nodeId)
+  // );
   const isGrabbing = useStudioStore(
-    (state) => state.grabbing && state.captured == node
+    (state) =>
+      state.grabbing &&
+      state.capturedNodeId == node.id &&
+      state.capturedBreakpointId == breakpointId
   );
 
   // grabbing
@@ -109,20 +119,24 @@ const SelectionView: FunctionComponent<Props> = (props) => {
     ...props,
   };
 
-  const { nodeId } = props;
+  const { nodeId, breakpointId } = props;
 
   const globalScale = useStudioStore((state) => state.scale);
-  const node = useProjectStore((state) => getNodeById(state, nodeId));
-  const scale = useProjectStore((state) =>
-    getNodeScale(state, nodeId, globalScale)
+  const node = useDocumentStore((state) =>
+    state.getNodeFromCurrentPage(breakpointId, nodeId)
   );
-  const rotation = useProjectStore((state) => getNodeRotation(state, nodeId));
+  const scale = useDocumentStore((state) =>
+    state.getNodeScaleFromCurrentPage(breakpointId, nodeId, globalScale)
+  );
+  const rotation = useDocumentStore((state) =>
+    state.getNodeRotationFromCurrentPage(breakpointId, nodeId)
+  );
 
   const ref = React.useRef<HTMLDivElement>(null);
 
   // console.log("----------------", rotation, scale, rotation);
 
-  const el = document.getElementById(nodeId);
+  const el = document.getElementById(`${breakpointId}::${nodeId}`);
   const bounds = el?.getBoundingClientRect();
 
   if (!node || !bounds || !el) return;
@@ -199,7 +213,7 @@ const SelectionView: FunctionComponent<Props> = (props) => {
   // console.log("selection view");
 
   return (
-    <GrabWrapper node={node}>
+    <GrabWrapper node={node} breakpointId={breakpointId}>
       <div
         className="absolute bg-transparent will-change-transform pointer-events-none opacity-100"
         style={{
@@ -213,6 +227,7 @@ const SelectionView: FunctionComponent<Props> = (props) => {
           node={node}
           scale={globalScale}
           nodeRect={nodeRect}
+          breakpointId={breakpointId}
         />
 
         {/* selection box */}
@@ -221,6 +236,7 @@ const SelectionView: FunctionComponent<Props> = (props) => {
             showSelectionColored={props.showSelectionColored}
             isDimmed={props.isDimmed}
             node={node}
+            breakpointId={breakpointId}
           />
         )}
 
@@ -252,6 +268,7 @@ const SelectionView: FunctionComponent<Props> = (props) => {
             props.showRotateHandles) && (
             <SelectionHandleView
               node={node}
+              breakpointId={breakpointId}
               bounds={bounds!}
               nodeRotation={rotation}
               nodeScale={scale}
@@ -266,6 +283,7 @@ const SelectionView: FunctionComponent<Props> = (props) => {
         {node && rotation % 360 == 0 && props.showExchangeButton && (
           <HandleGrabButtonComponent
             node={node}
+            breakpointId={breakpointId}
             nodeRotation={rotation}
             nodeScale={scale}
             bounds={bounds!}
@@ -279,14 +297,19 @@ const SelectionView: FunctionComponent<Props> = (props) => {
 };
 
 const CapturedNodeContainer: FunctionComponent<{
-  node: FrameNode;
+  node: AnyNode;
   scale: number;
   nodeRect: DOMRect;
-}> = ({ node, scale, nodeRect }) => {
-  const grabbingNode = useStudioStore((state) =>
-    state.grabbing ? state.captured : undefined
+  breakpointId: string;
+}> = ({ node, scale, nodeRect, breakpointId }) => {
+  const grabbingNodeId = useStudioStore((state) =>
+    state.grabbing ? state.capturedNodeId : ""
   );
-  if (grabbingNode && node == grabbingNode) {
+  const grabbingNode = useDocumentStore((state) =>
+    state.getNodeFromCurrentPage(breakpointId, grabbingNodeId)
+  );
+
+  if (grabbingNode && grabbingNode.id == node.id) {
     return (
       <div className="absolute inset-0 pointer-events-none touch-none opacity-65">
         <div
@@ -299,7 +322,8 @@ const CapturedNodeContainer: FunctionComponent<{
           }}
         >
           <RealNodeView
-            id={`grab_${node.id}`}
+            breakpointId={breakpointId}
+            id={`grab_${breakpointId}::${grabbingNode.id}`}
             node={grabbingNode}
             overrideStyle={{ left: 0, top: 0, position: "relative" }}
           />
@@ -317,7 +341,8 @@ const HandleResizeComponent: FunctionComponent<{
   rotation: number;
   direction: string;
   handle: ReactDOMAttributes;
-}> = ({ rotation, direction, handle }) => {
+  breakpointId: string;
+}> = ({ rotation, direction, handle, breakpointId }) => {
   const selectors: Record<string, string> = {
     t: "handle-resize-t",
     b: "handle-resize-b",
@@ -352,7 +377,8 @@ const HandleRotateComponent: FunctionComponent<{
   rotation: number;
   direction: string;
   handle: ReactDOMAttributes;
-}> = ({ rotation, direction, handle }) => {
+  breakpointId: string;
+}> = ({ rotation, direction, handle, breakpointId }) => {
   const selectors: Record<string, string> = {
     tl: "handle-rotate-tl",
     tr: "handle-rotate-tr",
@@ -376,11 +402,15 @@ const HandleRotateComponent: FunctionComponent<{
 };
 
 const GrabWrapper: FunctionComponent<{
-  node: FrameNode;
+  node: AnyNode;
+  breakpointId: string;
   children: React.ReactNode;
-}> = ({ node, children }) => {
+}> = ({ node, children, breakpointId }) => {
   const isGrabbing = useStudioStore(
-    (state) => state.grabbing && state.captured == node
+    (state) =>
+      state.grabbing &&
+      state.capturedNodeId == node.id &&
+      state.capturedBreakpointId == breakpointId
   );
   const { grabbingX, grabbingY } = useStudioStore((state) => ({
     grabbingX: isGrabbing ? state.grabbingX : 0,
@@ -402,14 +432,23 @@ const GrabWrapper: FunctionComponent<{
 };
 
 const HandleGrabButtonComponent: FunctionComponent<{
-  node: FrameNode;
+  node: AnyNode;
+  breakpointId: string;
   nodeRotation: number;
   nodeScale: number;
   bounds: DOMRect;
   nodeRect: DOMRect;
   // primary: boolean;
   isDimmed: boolean;
-}> = ({ nodeRotation, nodeScale, bounds, node, nodeRect, isDimmed }) => {
+}> = ({
+  nodeRotation,
+  nodeScale,
+  bounds,
+  node,
+  nodeRect,
+  isDimmed,
+  breakpointId,
+}) => {
   // console.log("selection view: HandleSwapButtonComponent");
 
   useEffect(() => {
@@ -425,19 +464,21 @@ const HandleGrabButtonComponent: FunctionComponent<{
   }, []);
 
   var store = useStudioStore((state) => ({
-    setCaptured: state.setCaptured,
+    setCapturedNodeId: state.setCapturedNodeId,
     setGrabbing: state.setGrabbing,
     setGrabbingOffset: state.setGrabbingOffset,
   }));
 
-  var updateNodeIndex = useProjectStore((state) => state.updateNodeIndex);
+  var updateNodeIndex = useDocumentStore(
+    (state) => state.updateNodeIndexInCurrentPage
+  );
 
   const bind = useGesture(
     {
       onHover: (state) => {
         // console.log(state);
         // if (state.down) return;
-        store.setCaptured(state.active ? node : undefined);
+        store.setCapturedNodeId(breakpointId, state.active ? node.id : "");
       },
       onDrag: ({
         event,
@@ -482,9 +523,11 @@ const HandleGrabButtonComponent: FunctionComponent<{
           if (!first) {
             var el = memo.el;
             if (!el) {
-              var grab = document.getElementById("grab_" + node.id);
+              var grab = document.getElementById(
+                `grab_${breakpointId}::${node.id}`
+              );
               memo.grab = grab;
-              el = document.getElementById(node.id!);
+              el = document.getElementById(`${breakpointId}::${node.id}`);
               memo.el = el;
             }
             const parent = el?.parentElement;
@@ -525,7 +568,7 @@ const HandleGrabButtonComponent: FunctionComponent<{
 
               if (foundIndex > -1) {
                 // console.log("drag e: 3", foundIndex, foundDir);
-                updateNodeIndex(node.id!, foundIndex);
+                updateNodeIndex(breakpointId, node.id, foundIndex);
               }
             }
           }
@@ -537,7 +580,7 @@ const HandleGrabButtonComponent: FunctionComponent<{
       },
       onClick: ({ event }) => {
         event.stopPropagation();
-        store.setCaptured(node);
+        store.setCapturedNodeId(breakpointId, node.id);
         console.log("click", event);
       },
     },
@@ -549,7 +592,9 @@ const HandleGrabButtonComponent: FunctionComponent<{
     }
   );
 
-  const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
+  const parent = useDocumentStore((state) =>
+    state.getNodeParentFromCurrentPage(breakpointId, node.id)
+  );
 
   var direction = undefined;
   if (
@@ -643,7 +688,8 @@ const HandleRoundComponent: FunctionComponent<{
 };
 
 const SelectionHandleView: FunctionComponent<{
-  node: FrameNode;
+  node: AnyNode;
+  breakpointId: string;
   bounds: DOMRect;
   nodeRotation: number;
   nodeScale: number;
@@ -653,6 +699,7 @@ const SelectionHandleView: FunctionComponent<{
   showRotateHandles: boolean;
 }> = ({
   node,
+  breakpointId,
   bounds,
   nodeScale,
   nodeRotation,
@@ -698,9 +745,9 @@ const SelectionHandleView: FunctionComponent<{
   //   scale: state.scale,
   // }));
 
-  const store = useProjectStore((state) => ({
-    resize: state.resize,
-    updateNode: state.updateNode,
+  const { updateNode } = useDocumentStore((state) => ({
+    // resize: state.resize,
+    updateNode: state.updateNodeInCurrentPage,
   }));
 
   const resizeHandle = useDrag(
@@ -839,7 +886,10 @@ const SelectionHandleView: FunctionComponent<{
         //   rest
         // );
 
-        store.resize(node.id!, newWidth, newHeight);
+        updateNode(breakpointId, node.id, {
+          width: newWidth,
+          height: newHeight,
+        });
       }
 
       return memo;
@@ -916,7 +966,7 @@ const SelectionHandleView: FunctionComponent<{
         //   node.rotation
         // );
         if (angleDeg != 0) {
-          store.updateNode(node.id!, {
+          updateNode(breakpointId, node.id, {
             rotation: Math.round(memo.angle + angleDeg),
           });
         }
@@ -971,21 +1021,25 @@ const SelectionHandleView: FunctionComponent<{
             rotation={rotation - 135}
             direction="tl"
             handle={rotateHandleAttrs}
+            breakpointId={breakpointId}
           />
           <HandleRotateComponent
             rotation={rotation - 45}
             direction="tr"
             handle={rotateHandleAttrs}
+            breakpointId={breakpointId}
           />
           <HandleRotateComponent
             rotation={rotation + 135}
             direction="bl"
             handle={rotateHandleAttrs}
+            breakpointId={breakpointId}
           />
           <HandleRotateComponent
             rotation={rotation + 45}
             direction="br"
             handle={rotateHandleAttrs}
+            breakpointId={breakpointId}
           />
         </>
       )}
@@ -997,21 +1051,25 @@ const SelectionHandleView: FunctionComponent<{
             rotation={rotation - 135}
             direction="tl"
             handle={resizeHandle("tl")}
+            breakpointId={breakpointId}
           />
           <HandleResizeComponent
             rotation={rotation - 45}
             direction="tr"
             handle={resizeHandle("tr")}
+            breakpointId={breakpointId}
           />
           <HandleResizeComponent
             rotation={rotation + 135}
             direction="bl"
             handle={resizeHandle("bl")}
+            breakpointId={breakpointId}
           />
           <HandleResizeComponent
             rotation={rotation + 45}
             direction="br"
             handle={resizeHandle("br")}
+            breakpointId={breakpointId}
           />
 
           {/* 四条边 */}
@@ -1019,21 +1077,25 @@ const SelectionHandleView: FunctionComponent<{
             rotation={rotation - 90}
             direction="t"
             handle={resizeHandle("t")}
+            breakpointId={breakpointId}
           />
           <HandleResizeComponent
             rotation={rotation + 180}
             direction="l"
             handle={resizeHandle("l")}
+            breakpointId={breakpointId}
           />
           <HandleResizeComponent
             rotation={rotation + 0}
             direction="r"
             handle={resizeHandle("r")}
+            breakpointId={breakpointId}
           />
           <HandleResizeComponent
             rotation={rotation + 90}
             direction="b"
             handle={resizeHandle("b")}
+            breakpointId={breakpointId}
           />
         </>
       )}

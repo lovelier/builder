@@ -17,7 +17,145 @@ import {
   RootNode,
   DocumentNode,
   RouteNode,
+  BaseNodeProps,
 } from "../src/nodes/index";
+
+function convertNodeProps(node: BaseNodeProps, child: any): BaseNodeProps {
+  // position
+  node.position = child.position;
+  node.left = child.left;
+  node.top = child.top;
+  node.right = child.right;
+  node.bottom = child.bottom;
+  node.centerAnchorX = child.centerAnchorX;
+  node.centerAnchorY = child.centerAnchorY;
+  node.constraintsLocked = child.constraintsLocked;
+  node.positionStickyTop = child.positionStickyTop;
+  node.zIndex = child.zIndex;
+  // size
+  node.aspectRatio = child.aspectRatio;
+  if (child.widthType != undefined) {
+    node.widthType = ["fixed", "relative", "fit-content", "fill"][
+      parseInt(child.widthType)
+    ] as "fixed" | "relative" | "fit-content" | "fill";
+  }
+  if (child.heightType != undefined) {
+    node.heightType = ["fixed", "relative", "fit-content", "fill", "viewport"][
+      parseInt(child.heightType)
+    ] as "fixed" | "relative" | "fit-content" | "fill" | "viewport";
+  }
+  node.width = child.width;
+  node.height = child.height;
+  node.minWidth = child.minWidth;
+  node.maxWidth = child.maxWidth;
+  node.minHeight = child.minHeight;
+  node.maxHeight = child.maxHeight;
+  node.intrinsicWidth = child.intrinsicWidth;
+  node.intrinsicHeight = child.intrinsicHeight;
+  node.gridItemColumnSpan = child.gridItemColumnSpan;
+  node.gridItemRowSpan = child.gridItemRowSpan;
+  node.gridItemFillCellWidth = child.gridItemFillCellWidth;
+  node.gridItemFillCellHeight = child.gridItemFillCellHeight;
+  node.gridItemHorizontalAlignment = child.gridItemHorizontalAlignment;
+  node.gridItemVerticalAlignment = child.gridItemVerticalAlignment;
+
+  // style
+  node.locked = child.locked;
+  node.visible = child.visible;
+  node.opacity = child.opacity;
+  node.overflow = child.overflow;
+  node.overflowX = child.overflowX;
+  node.overflowY = child.overflowY;
+  node.blendingMode = child.blendingMode;
+  node.fillEnabled = child.fillEnabled;
+  if (
+    child.fillType ||
+    child.fillColor ||
+    child.fillImage ||
+    child.fillImageResize ||
+    child.fillConicGradient ||
+    child.fillLinearGradient ||
+    child.fillRadialGradient
+  ) {
+    node.fill = {
+      fillType: child.fillType,
+      fillColor: child.fillColor,
+      fillImage: child.fillImage,
+      fillImageResize: child.fillImageResize,
+      fillConicGradient: child.fillConicGradient,
+      fillLinearGradient: child.fillLinearGradient,
+      fillRadialGradient: child.fillRadialGradient,
+    };
+  }
+  node.blur = child.blur;
+  node.backgroundBlur = child.backgroundBlur;
+  node.brightness = child.brightness;
+  node.contrast = child.contrast;
+  node.grayscale = child.grayscale;
+  node.hueRotate = child.hueRotate;
+  node.invert = child.invert;
+  node.saturate = child.saturate;
+  node.sepia = child.sepia;
+  node.overscrollBehavior = child.overscrollBehavior;
+  node.radius = child.radius;
+  node.radiusPerCorner = child.radiusPerCorner;
+  node.radiusTopLeft = child.radiusTopLeft;
+  node.radiusTopRight = child.radiusTopRight;
+  node.radiusBottomRight = child.radiusBottomRight;
+  node.radiusBottomLeft = child.radiusBottomLeft;
+  node.borderEnabled = child.borderEnabled;
+  node.borderColor = child.borderColor;
+  node.borderStyle = child.borderStyle;
+  node.borderWidth = child.borderWidth;
+  node.borderPerSide = child.borderPerSide;
+  node.borderTop = child.borderTop;
+  node.borderRight = child.borderRight;
+  node.borderBottom = child.borderBottom;
+  node.borderLeft = child.borderLeft;
+
+  // layout
+  node.layout = child.layout;
+  node.gap = child.gap;
+  node.stackAlignment = child.stackAlignment;
+  node.stackDirection = child.stackDirection;
+  node.stackDistribution = child.stackDistribution;
+  node.stackWrapEnabled = child.stackWrapEnabled;
+  node.gridRowCount = child.gridRowCount;
+  node.gridColumnCount = child.gridColumnCount;
+  node.gridAlignment = child.gridAlignment;
+  node.gridColumnWidthType = child.gridColumnWidthType;
+  node.gridColumnWidth = child.gridColumnWidth;
+  node.gridColumnMinWidth = child.gridColumnMinWidth;
+  node.gridRowHeightType = child.gridRowHeightType;
+  node.gridRowHeight = child.gridRowHeight;
+  node.padding = child.padding;
+  node.paddingPerSide = child.paddingPerSide;
+  node.paddingTop = child.paddingTop;
+  node.paddingRight = child.paddingRight;
+  node.paddingBottom = child.paddingBottom;
+  node.paddingLeft = child.paddingLeft;
+
+  // transform
+  node.scale = child.scale;
+  node.skewX = child.skewX;
+  node.skewY = child.skewY;
+  node.rotation = child.rotation;
+  // node.rotate3d = child.rotate3d;
+  node.rotateX = child.rotateX;
+  node.rotateY = child.rotateY;
+  node.perspective = child.perspective;
+  node.translateZ = child.translateZ;
+  node.transformOriginX = child.transformOriginX;
+  node.transformOriginY = child.transformOriginY;
+  node.backfaceVisibility = child.backfaceVisibility;
+  node.transformStylePreserve3d = child.transformStylePreserve3d;
+
+  if (child.itemsOrder) {
+    node.children = child.itemsOrder;
+  }
+
+  return node;
+}
 
 function convertNodes(
   children: any[],
@@ -27,19 +165,36 @@ function convertNodes(
   for (const child of children) {
     var node: AnyNode | undefined;
     switch (child.__class) {
-      case "BreakpointNode":
-        node = {
-          type: "BREAKPOINT",
-          breakpoint: {
-            width: child.width,
-            height: child.height,
-          },
-        } as BreakpointNode;
-        break;
+      // case "BreakpointNode":
+      //   node = {
+      //     type: "BREAKPOINT",
+      //     breakpoint: {
+      //       width: child.width,
+      //       height: child.height,
+      //     },
+      //   } as BreakpointNode;
+      //   break;
       case "FrameNode":
-        node = {
-          type: "FRAME",
-        } as FrameNode;
+        if (child.isBreakpoint || child.originalid) {
+          node = {
+            type: "BREAKPOINT",
+            originalId: child.originalid,
+            overrides: child.replicaInfo?.overrides
+              ? (Object.fromEntries(
+                  Object.entries(child.replicaInfo.overrides).map(
+                    ([key, value]: [string, any]) => [
+                      key,
+                      convertNodeProps({}, value),
+                    ]
+                  )
+                ) as Record<string, BaseNodeProps>)
+              : undefined,
+          } as BreakpointNode;
+        } else {
+          node = {
+            type: "FRAME",
+          } as FrameNode;
+        }
         break;
       case "RichTextNode":
         node = {
@@ -59,119 +214,7 @@ function convertNodes(
     node.id = child.id;
     node.name = child.name;
     node.parentId = child.parentid;
-    // position
-    node.position = child.position;
-    node.left = child.left;
-    node.top = child.top;
-    node.right = child.right;
-    node.bottom = child.bottom;
-    node.centerAnchorX = child.centerAnchorX;
-    node.centerAnchorY = child.centerAnchorY;
-    node.constraintsLocked = child.constraintsLocked;
-    node.positionStickyTop = child.positionStickyTop;
-    node.zIndex = child.zIndex;
-    // size
-    node.aspectRatio = child.aspectRatio;
-    if (child.widthType != undefined) {
-      node.widthType = ["fixed", "relative", "fit-content", "fill"][
-        parseInt(child.widthType)
-      ] as "fixed" | "relative" | "fit-content" | "fill";
-    }
-    if (child.heightType != undefined) {
-      node.heightType = [
-        "fixed",
-        "relative",
-        "fit-content",
-        "fill",
-        "viewport",
-      ][parseInt(child.heightType)] as
-        | "fixed"
-        | "relative"
-        | "fit-content"
-        | "fill"
-        | "viewport";
-    }
-    node.width = child.width;
-    node.height = child.height;
-    node.minWidth = child.minWidth;
-    node.maxWidth = child.maxWidth;
-    node.minHeight = child.minHeight;
-    node.maxHeight = child.maxHeight;
-    node.intrinsicWidth = child.intrinsicWidth;
-    node.intrinsicHeight = child.intrinsicHeight;
-    node.gridItemColumnSpan = child.gridItemColumnSpan;
-    node.gridItemRowSpan = child.gridItemRowSpan;
-    node.gridItemFillCellWidth = child.gridItemFillCellWidth;
-    node.gridItemFillCellHeight = child.gridItemFillCellHeight;
-    node.gridItemHorizontalAlignment = child.gridItemHorizontalAlignment;
-    node.gridItemVerticalAlignment = child.gridItemVerticalAlignment;
-
-    // style
-    node.locked = child.locked;
-    node.visible = child.visible;
-    node.opacity = child.opacity;
-    node.blendingMode = child.blendingMode;
-    node.fillEnabled = child.fillEnabled;
-    if (child.fillType) {
-      node.fills = [
-        {
-          fillType: child.fillType,
-          fillColor: child.fillColor,
-          fillImage: child.fillImage,
-          fillImageResize: child.fillImageResize,
-          fillConicGradient: child.fillConicGradient,
-          fillLinearGradient: child.fillLinearGradient,
-          fillRadialGradient: child.fillRadialGradient,
-        },
-      ];
-    }
-    node.blur = child.blur;
-    node.backgroundBlur = child.backgroundBlur;
-    node.brightness = child.brightness;
-    node.contrast = child.contrast;
-    node.grayscale = child.grayscale;
-    node.hueRotate = child.hueRotate;
-    node.invert = child.invert;
-    node.saturate = child.saturate;
-    node.sepia = child.sepia;
-    node.overscrollBehavior = child.overscrollBehavior;
-    node.radius = child.radius;
-    node.radiusPerCorner = child.radiusPerCorner;
-    node.radiusTopLeft = child.radiusTopLeft;
-    node.radiusTopRight = child.radiusTopRight;
-    node.radiusBottomRight = child.radiusBottomRight;
-    node.radiusBottomLeft = child.radiusBottomLeft;
-    node.borderEnabled = child.borderEnabled;
-    node.borderColor = child.borderColor;
-    node.borderStyle = child.borderStyle;
-    node.borderWidth = child.borderWidth;
-    node.borderPerSide = child.borderPerSide;
-    node.borderTop = child.borderTop;
-    node.borderRight = child.borderRight;
-    node.borderBottom = child.borderBottom;
-    node.borderLeft = child.borderLeft;
-
-    // layout
-    node.layout = child.layout;
-    node.gap = child.gap;
-    node.stackAlignment = child.stackAlignment;
-    node.stackDirection = child.stackDirection;
-    node.stackDistribution = child.stackDistribution;
-    node.stackWrapEnabled = child.stackWrapEnabled;
-    node.gridRowCount = child.gridRowCount;
-    node.gridColumnCount = child.gridColumnCount;
-    node.gridAlignment = child.gridAlignment;
-    node.gridColumnWidthType = child.gridColumnWidthType;
-    node.gridColumnWidth = child.gridColumnWidth;
-    node.gridColumnMinWidth = child.gridColumnMinWidth;
-    node.gridRowHeightType = child.gridRowHeightType;
-    node.gridRowHeight = child.gridRowHeight;
-    node.padding = child.padding;
-    node.paddingPerSide = child.paddingPerSide;
-    node.paddingTop = child.paddingTop;
-    node.paddingRight = child.paddingRight;
-    node.paddingBottom = child.paddingBottom;
-    node.paddingLeft = child.paddingLeft;
+    convertNodeProps(node, child);
 
     if (child.children) {
       var nodes = convertNodes(child.children, pageNodes);

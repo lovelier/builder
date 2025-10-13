@@ -1,7 +1,7 @@
 "user client";
 
-import useProjectStore from "@/store/project";
-import { getNodeById } from "@/store/project";
+// import useProjectStore from "@/store/project";
+// import { getNodeById } from "@/store/project";
 import {
   FunctionComponent,
   HTMLInputTypeAttribute,
@@ -42,8 +42,12 @@ import {
   IconAlignRight,
   IconAlignTop,
 } from "@/components/icons/framer-align";
+import useDocumentStore from "@/store/document";
 
-export default function NodeProps(props: { nodeId: string }) {
+export default function NodeProps(props: {
+  breakpointId: string;
+  nodeId: string;
+}) {
   // const node = useProjectStore((state) => getNodeById(state, props.nodeId));
 
   return (
@@ -60,13 +64,19 @@ export default function NodeProps(props: { nodeId: string }) {
         }}
       >
         <div className="flex flex-col text-sm">
-          <PositionView nodeId={props.nodeId} />
-          <SizeView nodeId={props.nodeId} />
-          <LayoutView nodeId={props.nodeId} />
+          <PositionView
+            breakpointId={props.breakpointId}
+            nodeId={props.nodeId}
+          />
+          <SizeView breakpointId={props.breakpointId} nodeId={props.nodeId} />
+          <LayoutView breakpointId={props.breakpointId} nodeId={props.nodeId} />
           {/* <EffectsView nodeId={props.nodeId} /> */}
           {/* <OverlaysView nodeId={props.nodeId} /> */}
-          <StylesView nodeId={props.nodeId} />
-          <TransformsView nodeId={props.nodeId} />
+          <StylesView breakpointId={props.breakpointId} nodeId={props.nodeId} />
+          <TransformsView
+            breakpointId={props.breakpointId}
+            nodeId={props.nodeId}
+          />
           {/* <ComponentView nodeId={props.nodeId} /> */}
         </div>
       </div>
@@ -74,9 +84,12 @@ export default function NodeProps(props: { nodeId: string }) {
   );
 }
 
-const PositionView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
-  const props = useProjectStore((state) => {
-    var node = getNodeById(state, nodeId)!;
+const PositionView: FunctionComponent<{
+  breakpointId: string;
+  nodeId: string;
+}> = ({ breakpointId, nodeId }) => {
+  const props = useDocumentStore((state) => {
+    var node = state.getNodeFromCurrentPage(breakpointId, nodeId)!;
     return {
       position: node.position ?? "relative",
       top: node.top,
@@ -90,7 +103,7 @@ const PositionView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
     };
   });
 
-  const updateNode = useProjectStore((state) => state.updateNode);
+  const updateNode = useDocumentStore((state) => state.updateNodeInCurrentPage);
 
   const controls: Record<string, ControlTypeProps> = {
     position: {
@@ -115,13 +128,16 @@ const PositionView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       controls={controls}
       onValueChange={(key, value, others) => {
         // console.log("onvaluechanged:", { [key]: value });
-        updateNode(nodeId, { ...others, [key]: value });
+        updateNode(breakpointId, nodeId, { ...others, [key]: value });
       }}
     />
   );
 };
 
-const SizeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
+const SizeView: FunctionComponent<{ breakpointId: string; nodeId: string }> = ({
+  breakpointId,
+  nodeId,
+}) => {
   const getMinMaxType = (value: string | undefined): string => {
     if (value == undefined) return "0";
     if (value.lastIndexOf("%") == value.length - 1) return "0";
@@ -130,15 +146,15 @@ const SizeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
     return "0";
   };
 
-  const props = useProjectStore((state) => {
-    var node = getNodeById(state, nodeId)!;
+  const props = useDocumentStore((state) => {
+    var node = state.getNodeFromCurrentPage(breakpointId, nodeId)!;
     return {
       aspectRatio: node.aspectRatio,
 
       width: node.width ?? 0,
       height: node.height ?? 0,
-      widthType: node.widthType ?? 0, // 0-fixed, 1-relative, 2-fit-content, 3-fill
-      heightType: node.heightType ?? 0, // 0-fixed, 1-relative, 2-fit-content, 3-fill, 4-viewport
+      widthType: node.widthType ?? "fixed", // 0-fixed, 1-relative, 2-fit-content, 3-fill
+      heightType: node.heightType ?? "fixed", // 0-fixed, 1-relative, 2-fit-content, 3-fill, 4-viewport
 
       minWidth: node.minWidth,
       maxWidth: node.maxWidth,
@@ -163,7 +179,7 @@ const SizeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
     };
   });
 
-  const updateNode = useProjectStore((state) => state.updateNode);
+  const updateNode = useDocumentStore((state) => state.updateNodeInCurrentPage);
 
   const MinMaxWidthOptions = ["Rel", "Fixed"];
   const MinMaxHeightOptions = ["Rel", "Fixed", "Viewport"];
@@ -180,8 +196,8 @@ const SizeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
         widthType: {
           type: ControlType.Enum,
           title: "WidthType",
-          defaultValue: "0",
-          options: ["0", "1", "2", "3"],
+          defaultValue: "fixed",
+          options: ["fixed", "relative", "fit-content", "fill"],
           optionTitles: ["Fixed", "Relative", "Fit Content", "Fill"],
         },
       },
@@ -197,8 +213,8 @@ const SizeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
         heightType: {
           type: ControlType.Enum,
           title: "HeightType",
-          defaultValue: "0",
-          options: ["0", "1", "2", "3", "4"],
+          defaultValue: "fixed",
+          options: ["fixed", "relative", "fit-content", "fill", "viewport"],
           optionTitles: [
             "Fixed",
             "Relative",
@@ -291,9 +307,7 @@ const SizeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       onValueChange={(key, value, others) => {
         // console.log("onvaluechanged:", { [key]: value });
         others ??= {};
-        if (key == "widthType" || key == "heightType") {
-          value = parseInt(value as string);
-        } else if (key == "width" || key == "height") {
+        if (key == "width" || key == "height") {
           if (props.aspectRatio != undefined) {
             if (key == "width")
               others["height"] = (value as number) / props.aspectRatio;
@@ -308,7 +322,7 @@ const SizeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
           // value = undefined;
           return;
         }
-        updateNode(nodeId, { ...others, [key]: value });
+        updateNode(breakpointId, nodeId, { ...others, [key]: value });
       }}
     >
       {/* <ControlSectionContent>
@@ -332,9 +346,12 @@ const SizeView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
   );
 };
 
-const LayoutView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
-  const props = useProjectStore((state) => {
-    var node = getNodeById(state, nodeId)!;
+const LayoutView: FunctionComponent<{
+  breakpointId: string;
+  nodeId: string;
+}> = ({ breakpointId, nodeId }) => {
+  const props = useDocumentStore((state) => {
+    var node = state.getNodeFromCurrentPage(breakpointId, nodeId)!;
     return {
       // layout
       layout: node.layout,
@@ -366,7 +383,7 @@ const LayoutView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
     };
   });
 
-  const updateNode = useProjectStore((state) => state.updateNode);
+  const updateNode = useDocumentStore((state) => state.updateNodeInCurrentPage);
 
   const controls: Record<string, ControlTypeProps> = {
     layout: {
@@ -472,6 +489,7 @@ const LayoutView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
           optionTitles: ["Minmax", "Fixed"],
         },
       },
+      hidden: (props) => props.layout != "grid",
     },
     gridRowHeight: {
       type: ControlType.Couple,
@@ -573,7 +591,7 @@ const LayoutView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
             value = 3;
           }
         }
-        updateNode(nodeId, { ...others, [key]: value });
+        updateNode(breakpointId, nodeId, { ...others, [key]: value });
       }}
     >
       {/* <ControlSectionContent>
@@ -597,22 +615,25 @@ const LayoutView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
   );
 };
 
-const StylesView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
-  const props = useProjectStore((state) => {
-    var node = getNodeById(state, nodeId)!;
+const StylesView: FunctionComponent<{
+  breakpointId: string;
+  nodeId: string;
+}> = ({ breakpointId, nodeId }) => {
+  const props = useDocumentStore((state) => {
+    var node = state.getNodeFromCurrentPage(breakpointId, nodeId)!;
     return {
       opacity: node.opacity,
       visible: node.visible,
-      boxShadows: node.boxShadows,
+      // boxShadows: node.boxShadows,
 
       overflow: node.overflow, //"hidden" | "visible" | "auto";
       overflowX: node.overflowX, //"hidden" | "auto";
       overflowY: node.overflowY, //"hidden" | "auto";
-      pointerEvents: node.pointerEvents, // "none" | 'auto;
-      draggable: node.draggable,
-      hideScrollbars: node.hideScrollbars,
-      userSelect: node.userSelect, //"none" | "auto";
-      imageRendering: node.imageRendering, // "auto" | "pixelated";
+      // pointerEvents: node.pointerEvents, // "none" | 'auto;
+      // draggable: node.draggable,
+      // hideScrollbars: node.hideScrollbars,
+      // userSelect: node.userSelect, //"none" | "auto";
+      // imageRendering: node.imageRendering, // "auto" | "pixelated";
       zIndex: node.zIndex,
 
       blur: node.blur,
@@ -628,20 +649,11 @@ const StylesView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
 
       // fill
       fillEnabled: node.fillEnabled,
-      fillType: node.fillType,
-      //   | "color"
-      //   | "linear-gradient"
-      //   | "radial-gradient"
-      //   | "conic-gradient"
-      //   | "image";
-      fillColor: node.fillColor,
-      fillImage: node.fillImage,
-      //  {
-      //   type:"variableReference";
-      //   id:string;
-      //   providerId:string;
-      // };
-      fillImageResize: node.fillImageResize, // "fill";
+      fill: node.fill,
+      // fillType: node.fill.fillType,
+      // fillColor: node.fill.fillColor,
+      // fillImage: node.fill.fillImage,
+      // fillImageResize: node.fill.fillImageResize, // "fill";
       blendingMode: node.blendingMode,
       //   | "color"
       //   | "color-burn"
@@ -659,9 +671,9 @@ const StylesView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       //   | "saturation"
       //   | "screen"
       //   | "soft-light";
-      fillConicGradient: node.fillConicGradient,
-      fillLinearGradient: node.fillLinearGradient,
-      fillRadialGradient: node.fillRadialGradient,
+      // fillConicGradient: node.fillConicGradient,
+      // fillLinearGradient: node.fillLinearGradient,
+      // fillRadialGradient: node.fillRadialGradient,
 
       // radius
       radius: node.radius,
@@ -684,7 +696,7 @@ const StylesView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
     };
   });
 
-  const updateNode = useProjectStore((state) => state.updateNode);
+  const updateNode = useDocumentStore((state) => state.updateNodeInCurrentPage);
 
   const controls: Record<string, ControlTypeProps> = {
     opacity: {
@@ -900,15 +912,18 @@ const StylesView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       controls={controls}
       onValueChange={(key, value, others) => {
         // console.log("onvaluechanged:", { [key]: value });
-        updateNode(nodeId, { ...others, [key]: value });
+        updateNode(breakpointId, nodeId, { ...others, [key]: value });
       }}
     ></ControlSection>
   );
 };
 
-const TransformsView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
-  const props = useProjectStore((state) => {
-    var node = getNodeById(state, nodeId)!;
+const TransformsView: FunctionComponent<{
+  breakpointId: string;
+  nodeId: string;
+}> = ({ breakpointId, nodeId }) => {
+  const props = useDocumentStore((state) => {
+    var node = state.getNodeFromCurrentPage(breakpointId, nodeId)!;
     return {
       scale: node.scale,
       skewX: node.skewX,
@@ -926,7 +941,7 @@ const TransformsView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
     };
   });
 
-  const updateNode = useProjectStore((state) => state.updateNode);
+  const updateNode = useDocumentStore((state) => state.updateNodeInCurrentPage);
 
   const controls: Record<string, ControlTypeProps> = {
     scale: {
@@ -1015,7 +1030,7 @@ const TransformsView: FunctionComponent<{ nodeId: string }> = ({ nodeId }) => {
       controls={controls}
       onValueChange={(key, value, others) => {
         // console.log("onvaluechanged:", { [key]: value });
-        updateNode(nodeId, { ...others, [key]: value });
+        updateNode(breakpointId, nodeId, { ...others, [key]: value });
       }}
     ></ControlSection>
   );

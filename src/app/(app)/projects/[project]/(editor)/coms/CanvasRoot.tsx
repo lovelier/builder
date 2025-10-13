@@ -1,14 +1,5 @@
 "use client";
 
-// import { SelectionView } from "@/app/project/components/SelectionBox";
-// import usePageStore from "@/store/page-store";
-// import AppEditor from "../../editors/app-editor";
-
-// import useProjectStore, {
-//   getNodeById,
-//   getNodeRotation,
-//   getNodeScale,
-// } from "@/store/project";
 import useDocumentStore from "@/store/document";
 import useStudioStore from "@/store/studio";
 import { Slot } from "@radix-ui/react-slot";
@@ -25,7 +16,15 @@ import React, {
 import { CSSProperties, FunctionComponent } from "react";
 import { shallow } from "zustand/shallow";
 import { SelectionView } from "./SelectionBox";
-import { AnyNode } from "@/nodes";
+import {
+  AnyNode,
+  TextNode,
+  StyleProps,
+  // TextProps,
+  PositionProps,
+  LayoutProps,
+  SizeProps,
+} from "@/nodes";
 
 const getPositionStyle = (node: PositionProps): CSSProperties => {
   const style: CSSProperties = {};
@@ -94,13 +93,13 @@ const getLayoutStyle = (node: LayoutProps): CSSProperties => {
 const getSizeStyle = (node: SizeProps, parent?: LayoutProps): CSSProperties => {
   const style: CSSProperties = {};
   if (node.aspectRatio) style.aspectRatio = node.aspectRatio;
-  if (node.widthType == 1) {
+  if (node.widthType == "relative") {
     style.width = `${node.width! * 100}%`;
-  } else if (node.widthType == 2) {
+  } else if (node.widthType == "fit-content") {
     style.width = "auto";
     // } else if (node.gridItemFillCellWidth) {
     //   style.width = "100%";
-  } else if (node.widthType == 3) {
+  } else if (node.widthType == "fill") {
     style.width = `${node.width! * 100}%`;
     // console.log("----------", node, parent);
     if (
@@ -114,11 +113,11 @@ const getSizeStyle = (node: SizeProps, parent?: LayoutProps): CSSProperties => {
     style.width = node.width;
   }
 
-  if (node.heightType == 1) {
+  if (node.heightType == "relative") {
     style.height = `${node.height! * 100}%`;
-  } else if (node.heightType == 2) {
+  } else if (node.heightType == "fit-content") {
     style.height = "auto"; //"min-content";
-  } else if (node.heightType == 3) {
+  } else if (node.heightType == "fill") {
     style.height = `${node.height! * 100}%`;
     if (
       parent &&
@@ -127,7 +126,7 @@ const getSizeStyle = (node: SizeProps, parent?: LayoutProps): CSSProperties => {
     ) {
       style.flex = `${node.height} 0 0px`;
     }
-  } else if (node.heightType == 4) {
+  } else if (node.heightType == "viewport") {
     style.height = `${node.height! * 100}vh`;
     // } else if (node.gridItemFillCellHeight) {
     //   style.height = "100%";
@@ -146,29 +145,31 @@ const getSizeStyle = (node: SizeProps, parent?: LayoutProps): CSSProperties => {
   //   style.height = "auto";
   // }
 
-  if (node.gridItemColumnSpan) {
-    if (node.gridItemColumnSpan == "all") {
-      style.gridColumn = "1 / -1";
-    } else if (node.gridItemColumnSpan > 1) {
-      style.gridColumn = `auto / span ${node.gridItemColumnSpan}`;
+  if (parent && parent.layout == "grid") {
+    if (node.gridItemColumnSpan) {
+      if (node.gridItemColumnSpan == "all") {
+        style.gridColumn = "1 / -1";
+      } else if (node.gridItemColumnSpan > 1) {
+        style.gridColumn = `auto / span ${node.gridItemColumnSpan}`;
+      }
     }
-  }
-  if (node.gridItemRowSpan) {
-    if (node.gridItemRowSpan == "all") {
-      style.gridRow = "1 / -1";
-    } else if (node.gridItemRowSpan > 1) {
-      style.gridRow = `auto / span ${node.gridItemRowSpan}`;
+    if (node.gridItemRowSpan) {
+      if (node.gridItemRowSpan == "all") {
+        style.gridRow = "1 / -1";
+      } else if (node.gridItemRowSpan > 1) {
+        style.gridRow = `auto / span ${node.gridItemRowSpan}`;
+      }
     }
-  }
 
-  // place-self
-  if (node.gridItemVerticalAlignment) {
-    style.alignSelf = node.gridItemVerticalAlignment;
-    if (node.gridItemFillCellWidth) style.width = "100%";
-  }
-  if (node.gridItemHorizontalAlignment) {
-    style.justifySelf = node.gridItemHorizontalAlignment;
-    if (node.gridItemFillCellHeight) style.height = "100%";
+    // // place-self
+    // if (node.gridItemVerticalAlignment) {
+    //   style.alignSelf = node.gridItemVerticalAlignment;
+    //   if (node.gridItemFillCellWidth) style.width = "100%";
+    // }
+    // if (node.gridItemHorizontalAlignment) {
+    //   style.justifySelf = node.gridItemHorizontalAlignment;
+    //   if (node.gridItemFillCellHeight) style.height = "100%";
+    // }
   }
 
   return style;
@@ -184,9 +185,9 @@ const getStylesStyle = (node: StyleProps): CSSProperties => {
   }
   if (node.opacity && node.opacity < 1) style.opacity = node.opacity;
 
-  if (node.fillEnabled != false) {
-    if (node.fillType == "radial-gradient") {
-      const gradient = node.fillRadialGradient!;
+  if (node.fillEnabled != false && node.fill) {
+    if (node.fill.fillType == "radial-gradient") {
+      const gradient = node.fill.fillRadialGradient!;
       style.background = `radial-gradient(${gradient.widthFactor! * 100}% ${
         gradient.heightFactor! * 100
       }% at ${gradient.centerAnchorX! * 100}% ${
@@ -194,17 +195,17 @@ const getStylesStyle = (node: StyleProps): CSSProperties => {
       }%, ${gradient.stops
         ?.map((stop) => `${stop.value} ${stop.position! * 100}%`)
         .join(",")})`;
-    } else if (node.fillType == "conic-gradient") {
-      const gradient = node.fillConicGradient!;
+    } else if (node.fill.fillType == "conic-gradient") {
+      const gradient = node.fill.fillConicGradient!;
       style.background = `conic-gradient(from ${gradient.angle}deg at ${
         gradient.centerAnchorX! * 100
       }% ${gradient.centerAnchorY! * 100}%,${gradient.stops
         ?.map((stop) => `${stop.value} ${stop.position! * 360}deg`)
         .join(",")})`;
-    } else if (node.fillType == "linear-gradient") {
-    } else if (node.fillType == "image") {
-    } else if (node.fillType == "color" || node.fillColor) {
-      style.backgroundColor = node.fillColor;
+    } else if (node.fill.fillType == "linear-gradient") {
+    } else if (node.fill.fillType == "image") {
+    } else if (node.fill.fillType == "color" || node.fill.fillColor) {
+      style.backgroundColor = node.fill.fillColor;
     }
   }
 
@@ -311,7 +312,7 @@ const getTextStyle = (node: TextProps): CSSProperties => {
 };
 
 const getRichTextStyle = (
-  node: RichTextNode,
+  node: TextNode,
   parent?: LayoutProps
 ): CSSProperties => {
   const style: CSSProperties = {
@@ -320,7 +321,7 @@ const getRichTextStyle = (
     ...getSizeStyle(node, parent),
     ...getStylesStyle(node),
     ...getTransformStyle(node),
-    ...getCursorStyle(node),
+    // ...getCursorStyle(node),
     ...getTextStyle(node),
   };
 
@@ -329,8 +330,8 @@ const getRichTextStyle = (
   style.flexDirection = "column";
   style.justifyContent = "flex-start";
   style.flexShrink = 0;
-  style.whiteSpace = node.widthType == 2 ? "pre" : "pre-wrap";
-  if (node.widthType != 2) {
+  style.whiteSpace = node.widthType == "fit-content" ? "pre" : "pre-wrap";
+  if (node.widthType != "fit-content") {
     style.overflowWrap = "break-word";
     style.wordBreak = "break-word";
   }
@@ -345,7 +346,7 @@ const getFrameStyle = (node: AnyNode, parent?: LayoutProps): CSSProperties => {
     ...getSizeStyle(node, parent),
     ...getStylesStyle(node),
     ...getTransformStyle(node),
-    ...getCursorStyle(node),
+    // ...getCursorStyle(node),
   };
 
   return style;
@@ -378,34 +379,41 @@ const HTML_BACKGROUND_IMAGE_WRAPPER =
 
 const FrameView: FunctionComponent<{
   node: AnyNode;
+  breakpointId: string;
   parent?: LayoutProps;
   id?: string;
   overrideStyle?: React.CSSProperties;
-}> = ({ node, overrideStyle, id }) => {
+}> = ({ node, overrideStyle, id, breakpointId }) => {
   // const parent = undefined;
   // const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
-  const parent = useDocumentStore((state) =>
-    state.getNodeParentFromCurrentPage(node.id)
+  const parent = useDocumentStore(
+    (state) => state.getNodeParentFromCurrentPage(breakpointId, node.id)!
   );
   // console.log(node);
 
   const style = getFrameStyle(node, parent);
 
   return (
-    <MouseEventWrapper node={node}>
+    <MouseEventWrapper node={node} breakpointId={breakpointId}>
       <div
-        id={id ?? node.id}
+        id={id ?? `${breakpointId}::${node.id}`}
         style={overrideStyle == null ? style : { ...style, ...overrideStyle }}
         dangerouslySetInnerHTML={
           node.fillEnabled != false &&
-          node.fillType == "image" &&
-          !node.fillImage
+          node.fill &&
+          node.fill.fillType == "image" &&
+          !node.fill.fillImage
             ? { __html: HTML_BACKGROUND_IMAGE_WRAPPER }
             : undefined
         }
       >
         {node.children?.map((item) => (
-          <NodeView key={item} nodeId={item} parent={node} />
+          <NodeView
+            key={item}
+            nodeId={item}
+            breakpointId={breakpointId}
+            parent={node}
+          />
         ))}
       </div>
       {/* <InnerHTMLView
@@ -429,22 +437,25 @@ const FrameView: FunctionComponent<{
 
 const RichTextView: FunctionComponent<{
   id?: string;
-  node: RichTextNode;
+  node: TextNode;
+  breakpointId: string;
   overrideStyle?: React.CSSProperties;
-}> = ({ node, overrideStyle, id }) => {
-  const parent = useProjectStore((state) => getNodeById(state, node?.parentid));
+}> = ({ node, overrideStyle, id, breakpointId }) => {
+  const parent = useDocumentStore(
+    (state) => state.getNodeParentFromCurrentPage(breakpointId, node.id)!
+  );
 
   const style = getRichTextStyle(node, parent);
   return (
-    <MouseEventWrapper node={node}>
+    <MouseEventWrapper node={node} breakpointId={breakpointId}>
       <div
-        id={id ?? node.id}
+        id={id ?? `${breakpointId}::${node.id}`}
         className="RichTextContainer"
         style={overrideStyle == null ? style : { ...style, ...overrideStyle }}
         dangerouslySetInnerHTML={node.html ? { __html: node.html } : undefined}
       ></div>
       {/* <InnerHTMLView
-        id={node.id}
+        id={`${breakpointId}::${node.id}`}
         style={overrideStyle == null ? style : { ...style, ...overrideStyle }}
         className="RichTextContainer"
         html={node.html}
@@ -456,32 +467,51 @@ const RichTextView: FunctionComponent<{
 export const RealNodeView: FunctionComponent<{
   id?: string;
   node: AnyNode;
+  breakpointId: string;
   // overrideAttrs?: React.HTMLAttributes<HTMLElement>;
   overrideStyle?: React.CSSProperties;
-}> = ({ node, overrideStyle, id }) => {
+}> = ({ node, overrideStyle, id, breakpointId }) => {
   // console.log("grab:node:id:", id ?? node.id);
   if (node.type == "TEXT") {
-    return <RichTextView node={node} overrideStyle={overrideStyle} id={id} />;
+    return (
+      <RichTextView
+        node={node}
+        overrideStyle={overrideStyle}
+        id={id}
+        breakpointId={breakpointId}
+      />
+    );
   }
-  return <FrameView node={node} overrideStyle={overrideStyle} id={id} />;
+  return (
+    <FrameView
+      node={node}
+      overrideStyle={overrideStyle}
+      id={id}
+      breakpointId={breakpointId}
+    />
+  );
 };
 
-const NodeView: FunctionComponent<{ nodeId: string; parent?: LayoutProps }> = ({
-  nodeId,
-  parent,
-}) => {
-  const node = useDocumentStore((state) =>
-    state.getNodeFromCurrentPage(nodeId)
-  );
-
-  if (node == null) return null;
-
+const NodeView: FunctionComponent<{
+  nodeId: string;
+  breakpointId: string;
+  parent?: LayoutProps;
+}> = ({ nodeId, breakpointId, parent }) => {
   // const node = useProjectStore((state) => getNodeById(state, nodeId))!;
   // console.log(node);
 
   const isGrabbing = useStudioStore(
-    (state) => state.capturedNodeId == nodeId && state.grabbing
+    (state) =>
+      state.capturedNodeId == nodeId &&
+      state.capturedBreakpointId == breakpointId &&
+      state.grabbing
   );
+
+  const node = useDocumentStore((state) =>
+    state.getNodeFromCurrentPage(breakpointId, nodeId)
+  );
+
+  if (node == null) return null;
 
   if (isGrabbing) {
     // console.log("grabbing", node);
@@ -496,16 +526,21 @@ const NodeView: FunctionComponent<{ nodeId: string; parent?: LayoutProps }> = ({
     // getSizeStyle
     return (
       <div
-        id={nodeId}
+        id={`${breakpointId}::${nodeId}`}
         className="flex relative bg-[rgb(230,245,255)] w-full h-full"
         style={style}
       >
-        <RealNodeView id="" node={node} overrideStyle={{ opacity: 0 }} />
+        <RealNodeView
+          id=""
+          node={node}
+          breakpointId={breakpointId}
+          overrideStyle={{ opacity: 0 }}
+        />
       </div>
     );
   }
 
-  return <RealNodeView node={node} />;
+  return <RealNodeView node={node} breakpointId={breakpointId} />;
 };
 
 export const BreakpointView = React.memo(({ nodeId }: { nodeId: string }) => {
@@ -513,7 +548,7 @@ export const BreakpointView = React.memo(({ nodeId }: { nodeId: string }) => {
   return (
     <div className="relative" ref={ref}>
       <BreakpointHeader nodeId={nodeId} ref={ref} />
-      <NodeView nodeId={nodeId} />
+      <NodeView nodeId={nodeId} breakpointId={nodeId} />
       {/* <FrameView nodeId={nodeId!} /> */}
     </div>
   );
@@ -589,7 +624,7 @@ export const ViewContainer: FunctionComponent<{
     setScale: state.setScale,
     setPosition: state.setPosition,
     setToolState: state.setToolState,
-    setSelected: state.setSelected,
+    setSelectedNodeId: state.setSelectedNodeId,
   }));
 
   // // move
@@ -721,7 +756,7 @@ export const ViewContainer: FunctionComponent<{
       // },
       onClick: ({ event }) => {
         // console.log("click:", event);
-        store.setSelected(undefined);
+        store.setSelectedNodeId("", "");
       },
     },
     {
@@ -795,7 +830,7 @@ export const ViewContainer: FunctionComponent<{
       className="absolute inset-0 touch-none"
       // onClick={(e) => {
       //   console.log("click:", e);
-      //   store.setSelected(undefined);
+      //   store.setSelectedNodeId("", "");
       // }}
     >
       <div
@@ -805,7 +840,7 @@ export const ViewContainer: FunctionComponent<{
       >
         <div
           ref={ref}
-          className="absolute"
+          className="absolute flex flex-row gap-60"
           style={{
             transform: `translateX(${store.x}px) translateY(${store.y}px) scale(${store.scale})`,
             transformOrigin: "top left",
@@ -821,19 +856,35 @@ export const ViewContainer: FunctionComponent<{
 };
 
 const HudView: FunctionComponent = () => {
-  const { hovered, selected, captured, grabbing, showTools } = useStudioStore(
-    (state) => ({
-      hovered: state.hovered,
-      selected: state.selected,
-      captured: state.captured,
-      grabbing: state.grabbing,
-      showTools: !state.moving && !state.scaling,
-    })
-  );
+  const {
+    hoveredNodeId,
+    hoveredBreakpointId,
+    selectedNodeId,
+    selectedBreakpointId,
+    capturedNodeId,
+    capturedBreakpointId,
+    grabbing,
+    showTools,
+  } = useStudioStore((state) => ({
+    hoveredNodeId: state.hoveredNodeId,
+    hoveredBreakpointId: state.hoveredBreakpointId,
+    selectedNodeId: state.selectedNodeId,
+    selectedBreakpointId: state.selectedBreakpointId,
+    capturedNodeId: state.capturedNodeId,
+    capturedBreakpointId: state.capturedBreakpointId,
+    grabbing: state.grabbing,
+    showTools: !state.moving && !state.scaling,
+  }));
+
+  const [hovered, captured, selected] = useDocumentStore((state) => [
+    state.getNodeFromCurrentPage(hoveredBreakpointId, hoveredNodeId),
+    state.getNodeFromCurrentPage(capturedBreakpointId, capturedNodeId),
+    state.getNodeFromCurrentPage(selectedBreakpointId, selectedNodeId),
+  ]);
+
+  const parentId = selected ? selected.parentId : undefined;
 
   if (!showTools) return <></>;
-
-  const parentId = selected ? selected.parentid : undefined;
 
   return (
     <div className="fixed left-0 top-0">
@@ -841,6 +892,7 @@ const HudView: FunctionComponent = () => {
       {parentId && (
         <SelectionView
           nodeId={parentId}
+          breakpointId={selectedBreakpointId}
           isDimmed={true}
           showSelectionBox={!captured || captured.id == parentId}
           showSelectionColored={captured?.id == parentId}
@@ -857,28 +909,32 @@ const HudView: FunctionComponent = () => {
       )}
 
       {/* hover 状态 */}
-      {hovered && selected != hovered && (
-        <SelectionView
-          nodeId={hovered.id!}
-          isDimmed={false}
-          showSelectionBox={true}
-          showSelectionColored={false}
-          showSpaceHandles={false}
-          showRoundHandles={false}
-          showResizeHandles={false}
-          showRotateHandles={false}
-          showRewriteButton={false}
-          showExchangeButton={false}
-          showAddSectionButton={false}
-          // isSelected={false}
-          // showHandles={false}
-        />
-      )}
+      {hovered &&
+        (selected != hovered ||
+          selectedBreakpointId != hoveredBreakpointId) && (
+          <SelectionView
+            nodeId={hovered.id!}
+            breakpointId={hoveredBreakpointId}
+            isDimmed={false}
+            showSelectionBox={true}
+            showSelectionColored={false}
+            showSpaceHandles={false}
+            showRoundHandles={false}
+            showResizeHandles={false}
+            showRotateHandles={false}
+            showRewriteButton={false}
+            showExchangeButton={false}
+            showAddSectionButton={false}
+            // isSelected={false}
+            // showHandles={false}
+          />
+        )}
 
       {/* 选中对象状态 */}
       {selected && (
         <SelectionView
           nodeId={selected.id!}
+          breakpointId={selectedBreakpointId}
           isDimmed={false}
           showSelectionBox={!captured || captured.id == selected.id}
           showSelectionColored={captured?.id == selected.id}
@@ -899,8 +955,9 @@ const HudView: FunctionComponent = () => {
 
 const MouseEventWrapper: FunctionComponent<{
   node: AnyNode;
+  breakpointId: string;
   children: React.ReactNode;
-}> = ({ node, children }) => {
+}> = ({ node, breakpointId, children }) => {
   const [setHoveredNodeId, setSelectedNodeId] = useStudioStore((state) => [
     state.setHoveredNodeId,
     state.setSelectedNodeId,
@@ -911,16 +968,16 @@ const MouseEventWrapper: FunctionComponent<{
       // onDrag: () => {},
       onPointerOut: ({ event }) => {
         event.stopPropagation();
-        setHoveredNodeId("");
+        setHoveredNodeId("", "");
       },
       onPointerOver: ({ event }) => {
         event.stopPropagation();
-        setHoveredNodeId(node.id);
+        setHoveredNodeId(breakpointId, node.id);
       },
       onClick: ({ event }) => {
         event.stopPropagation();
         // console.log(event);
-        setSelectedNodeId(node.id);
+        setSelectedNodeId(breakpointId, node.id);
       },
     },
     {

@@ -81,6 +81,10 @@ export interface StyleProps {
   locked?: boolean;
   opacity?: number;
 
+  overflow?: "hidden" | "visible" | "auto";
+  overflowX?: "hidden" | "auto";
+  overflowY?: "hidden" | "auto";
+
   // blendingMode
   blendingMode?:
     | "color"
@@ -102,7 +106,7 @@ export interface StyleProps {
 
   // fill
   fillEnabled?: boolean;
-  fills?: Fill[];
+  fill?: Fill;
 
   // effect
   blur?: number;
@@ -177,22 +181,22 @@ export interface LayoutProps {
   paddingLeft?: number;
 }
 
-// // 变换属性
-// export interface TransformProps {
-//   scale?: number;
-//   skewX?: number;
-//   skewY?: number;
-//   // rotate3d?: boolean;
-//   rotation?: number;
-//   rotateX?: number;
-//   rotateY?: number;
-//   perspective?: number;
-//   translateZ?: number;
-//   transformOriginX?: number;
-//   transformOriginY?: number;
-//   backfaceVisibility?: boolean;
-//   transformStylePreserve3d?: boolean;
-// }
+// 变换属性
+export interface TransformProps {
+  scale?: number;
+  skewX?: number;
+  skewY?: number;
+  // rotate3d?: boolean;
+  rotation?: number;
+  rotateX?: number;
+  rotateY?: number;
+  perspective?: number;
+  translateZ?: number;
+  transformOriginX?: number;
+  transformOriginY?: number;
+  backfaceVisibility?: boolean;
+  transformStylePreserve3d?: boolean;
+}
 
 // // 动画属性 (来自Framer)
 // export interface AnimationProps {
@@ -273,17 +277,22 @@ export interface LayoutProps {
 //   };
 // }
 
+export interface ContainerProps {
+  children?: string[];
+}
+
+export type BaseNodeProps = PositionProps &
+  StyleProps &
+  LayoutProps &
+  SizeProps &
+  TransformProps &
+  ContainerProps;
 // 基础节点接口
-export interface BaseNode
-  extends PositionProps,
-    StyleProps,
-    LayoutProps,
-    SizeProps {
+export interface BaseNode extends BaseNodeProps {
   id: string;
   name: string;
   type: string;
-  parentId?: string | null;
-  children?: string[];
+  parentId: string;
 
   // // 基础属性
   // position: PositionProps;

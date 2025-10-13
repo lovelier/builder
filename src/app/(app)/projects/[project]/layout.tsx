@@ -7,7 +7,7 @@ import MainSidebar from "./components/main-sidebar";
 import PropsSidebar from "./components/props-sidebar";
 import useDocumentStore from "@/store/document";
 
-import data from "../../../../../public/data/34375-converted.json";
+import data from "../../../../../public/data/34658-converted.json";
 import { DocumentNode } from "@/nodes";
 
 export default function ProjectLayout({

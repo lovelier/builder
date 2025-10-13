@@ -1,11 +1,14 @@
 "use client";
 
 import { Sidebar } from "@/components/ui/sidebar";
-import NodeProps from "../(editor)/components/NodeProps";
+import NodeProps from "../(editor)/coms/NodeProps";
 import useStudioStore from "@/store/studio";
 
 export default function PropsSidebar() {
-  const node = useStudioStore((state) => state.selected);
+  const [nodeId, breakpointId] = useStudioStore((state) => [
+    state.selectedNodeId,
+    state.selectedBreakpointId,
+  ]);
 
   return (
     <Sidebar
@@ -14,7 +17,9 @@ export default function PropsSidebar() {
       variant="sidebar"
       className="top-(--editor-header-height) h-[calc(100svh-var(--editor-header-height))]!  w-80"
     >
-      {node && <NodeProps nodeId={node.id!} />}
+      {nodeId !== "" && (
+        <NodeProps breakpointId={breakpointId} nodeId={nodeId} />
+      )}
     </Sidebar>
   );
 }

@@ -107,7 +107,10 @@
             "height": 100,
             "maxWidth": "100%",
             "gridItemFillCellWidth": false,
-            "gridItemFillCellHeight": false
+            "gridItemFillCellHeight": false,
+            "fill": {},
+            "rotation": 0,
+            "perspective": 500
           },
           "XmtoJWr13": {
             "type": "FRAME",
@@ -116,7 +119,10 @@
             "widthType": "fill",
             "width": 1,
             "height": 50,
-            "opacity": 0.3
+            "opacity": 0.3,
+            "fill": {
+              "fillColor": "#BDF"
+            }
           },
           "qEBOlHCZl": {
             "type": "FRAME",
@@ -124,7 +130,10 @@
             "parentId": "AFXX3sRK7",
             "widthType": "fill",
             "width": 1,
-            "height": 25
+            "height": 25,
+            "fill": {
+              "fillColor": "rgb(255, 5, 26)"
+            }
           },
           "CGYsa4YK9": {
             "type": "FRAME",
@@ -132,7 +141,10 @@
             "parentId": "AFXX3sRK7",
             "widthType": "fill",
             "width": 1,
-            "height": 25
+            "height": 25,
+            "fill": {
+              "fillColor": "rgb(163, 5, 255)"
+            }
           },
           "iFELnwgTW": {
             "type": "FRAME",
@@ -143,7 +155,10 @@
             "widthType": "fill",
             "heightType": "fill",
             "width": 1,
-            "height": 1
+            "height": 1,
+            "fill": {
+              "fillColor": "#CEF"
+            }
           },
           "AFXX3sRK7": {
             "type": "FRAME",
@@ -157,7 +172,9 @@
             "height": 200,
             "gridItemFillCellWidth": true,
             "gridItemFillCellHeight": true,
+            "overflow": "hidden",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 0,
             "stackAlignment": "center",
@@ -170,6 +187,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "XmtoJWr13",
               "qEBOlHCZl",
@@ -186,7 +204,10 @@
             "widthType": "fill",
             "heightType": "relative",
             "width": 1,
-            "height": 0.25
+            "height": 0.25,
+            "fill": {
+              "fillColor": "rgb(12, 63, 105)"
+            }
           },
           "KHQzrMmmy": {
             "type": "FRAME",
@@ -200,76 +221,77 @@
             "width": 1,
             "height": 0.25,
             "opacity": 0.06,
+            "overflow": "hidden",
+            "overflowX": "auto",
+            "overflowY": "auto",
             "blendingMode": "normal",
             "fillEnabled": false,
-            "fills": [
-              {
-                "fillType": "color",
-                "fillColor": "rgb(96, 102, 107)",
-                "fillConicGradient": {
-                  "__class": "ConicGradient",
-                  "alpha": 1,
-                  "angle": 0,
-                  "centerAnchorX": 0.5,
-                  "centerAnchorY": 0.5,
-                  "stops": [
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(182, 186, 189)",
-                      "position": 0,
-                      "id": "spTvpRO4B"
-                    },
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(96, 102, 107)",
-                      "position": 1,
-                      "id": "x78tYecW3"
-                    }
-                  ]
-                },
-                "fillLinearGradient": {
-                  "__class": "LinearGradient",
-                  "alpha": 1,
-                  "angle": 180,
-                  "stops": [
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(182, 186, 189)",
-                      "position": 0,
-                      "id": "spTvpRO4B"
-                    },
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(96, 102, 107)",
-                      "position": 1,
-                      "id": "x78tYecW3"
-                    }
-                  ]
-                },
-                "fillRadialGradient": {
-                  "__class": "RadialGradient",
-                  "alpha": 1,
-                  "widthFactor": 0.5,
-                  "heightFactor": 0.5,
-                  "centerAnchorX": 0.5,
-                  "centerAnchorY": 0.5,
-                  "stops": [
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(182, 186, 189)",
-                      "position": 0,
-                      "id": "spTvpRO4B"
-                    },
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(96, 102, 107)",
-                      "position": 1,
-                      "id": "x78tYecW3"
-                    }
-                  ]
-                }
+            "fill": {
+              "fillType": "color",
+              "fillColor": "rgb(96, 102, 107)",
+              "fillConicGradient": {
+                "__class": "ConicGradient",
+                "alpha": 1,
+                "angle": 0,
+                "centerAnchorX": 0.5,
+                "centerAnchorY": 0.5,
+                "stops": [
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(182, 186, 189)",
+                    "position": 0,
+                    "id": "spTvpRO4B"
+                  },
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(96, 102, 107)",
+                    "position": 1,
+                    "id": "x78tYecW3"
+                  }
+                ]
+              },
+              "fillLinearGradient": {
+                "__class": "LinearGradient",
+                "alpha": 1,
+                "angle": 180,
+                "stops": [
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(182, 186, 189)",
+                    "position": 0,
+                    "id": "spTvpRO4B"
+                  },
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(96, 102, 107)",
+                    "position": 1,
+                    "id": "x78tYecW3"
+                  }
+                ]
+              },
+              "fillRadialGradient": {
+                "__class": "RadialGradient",
+                "alpha": 1,
+                "widthFactor": 0.5,
+                "heightFactor": 0.5,
+                "centerAnchorX": 0.5,
+                "centerAnchorY": 0.5,
+                "stops": [
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(182, 186, 189)",
+                    "position": 0,
+                    "id": "spTvpRO4B"
+                  },
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(96, 102, 107)",
+                    "position": 1,
+                    "id": "x78tYecW3"
+                  }
+                ]
               }
-            ],
+            },
             "blur": 2,
             "backgroundBlur": 5,
             "brightness": 73,
@@ -300,7 +322,17 @@
             "paddingTop": 20,
             "paddingRight": 15,
             "paddingBottom": 10,
-            "paddingLeft": 10
+            "paddingLeft": 10,
+            "scale": 0.2,
+            "skewX": -114,
+            "skewY": 0,
+            "rotation": 0,
+            "perspective": 1165,
+            "translateZ": -91,
+            "transformOriginX": 1,
+            "transformOriginY": 0.5,
+            "backfaceVisibility": true,
+            "transformStylePreserve3d": false
           },
           "FijQDwxcZ": {
             "type": "FRAME",
@@ -312,7 +344,10 @@
             "heightType": "relative",
             "width": 1,
             "height": 0.25,
-            "opacity": 0.46
+            "opacity": 0.46,
+            "fill": {
+              "fillColor": "rgb(118, 5, 255)"
+            }
           },
           "U4KtBlFqu": {
             "type": "FRAME",
@@ -325,6 +360,9 @@
             "width": 1,
             "height": 0.25,
             "opacity": 0.46,
+            "fill": {
+              "fillColor": "rgb(5, 93, 255)"
+            },
             "layout": "stack",
             "gap": 10,
             "stackAlignment": "center",
@@ -360,7 +398,9 @@
             "height": 300,
             "gridItemFillCellWidth": true,
             "gridItemFillCellHeight": true,
+            "overflow": "hidden",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 0,
             "stackAlignment": "center",
@@ -407,53 +447,52 @@
             "intrinsicHeight": 720,
             "gridItemFillCellWidth": true,
             "gridItemFillCellHeight": true,
-            "fills": [
-              {
-                "fillType": "image",
-                "fillColor": "white",
-                "fillLinearGradient": {
-                  "__class": "LinearGradient",
-                  "alpha": 1,
-                  "angle": 180,
-                  "stops": [
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(255, 255, 255)",
-                      "position": 0,
-                      "id": "gradient-stop-RhMj9KJgd-0"
-                    },
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(171, 171, 171)",
-                      "position": 1,
-                      "id": "gradient-stop-RhMj9KJgd-1"
-                    }
-                  ]
-                },
-                "fillRadialGradient": {
-                  "__class": "RadialGradient",
-                  "alpha": 1,
-                  "widthFactor": 0.5,
-                  "heightFactor": 0.5,
-                  "centerAnchorX": 0.5,
-                  "centerAnchorY": 0.5,
-                  "stops": [
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(255, 255, 255)",
-                      "position": 0,
-                      "id": "gradient-stop-RhMj9KJgd-0"
-                    },
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(171, 171, 171)",
-                      "position": 1,
-                      "id": "gradient-stop-RhMj9KJgd-1"
-                    }
-                  ]
-                }
+            "overflow": "hidden",
+            "fill": {
+              "fillType": "image",
+              "fillColor": "white",
+              "fillLinearGradient": {
+                "__class": "LinearGradient",
+                "alpha": 1,
+                "angle": 180,
+                "stops": [
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(255, 255, 255)",
+                    "position": 0,
+                    "id": "gradient-stop-RhMj9KJgd-0"
+                  },
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(171, 171, 171)",
+                    "position": 1,
+                    "id": "gradient-stop-RhMj9KJgd-1"
+                  }
+                ]
+              },
+              "fillRadialGradient": {
+                "__class": "RadialGradient",
+                "alpha": 1,
+                "widthFactor": 0.5,
+                "heightFactor": 0.5,
+                "centerAnchorX": 0.5,
+                "centerAnchorY": 0.5,
+                "stops": [
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(255, 255, 255)",
+                    "position": 0,
+                    "id": "gradient-stop-RhMj9KJgd-0"
+                  },
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(171, 171, 171)",
+                    "position": 1,
+                    "id": "gradient-stop-RhMj9KJgd-1"
+                  }
+                ]
               }
-            ],
+            },
             "radius": 0,
             "gap": 10,
             "stackAlignment": "center",
@@ -465,7 +504,11 @@
             "paddingTop": 0,
             "paddingRight": 0,
             "paddingBottom": 0,
-            "paddingLeft": 0
+            "paddingLeft": 0,
+            "scale": 1,
+            "rotation": 360,
+            "transformOriginX": 0.5,
+            "transformOriginY": 0.5
           },
           "vP9O1gB7N": {
             "type": "TEXT",
@@ -482,7 +525,10 @@
             "heightType": "fit-content",
             "width": 1,
             "height": 72,
-            "maxWidth": "100%"
+            "maxWidth": "100%",
+            "overflow": "visible",
+            "fill": {},
+            "rotation": 0
           },
           "U7QPkMrNS": {
             "type": "TEXT",
@@ -496,7 +542,9 @@
             "width": 41,
             "height": 20,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {},
+            "rotation": 0
           },
           "GvrEQuWl6": {
             "type": "FRAME",
@@ -510,6 +558,10 @@
             "height": 36,
             "gridItemFillCellWidth": true,
             "gridItemFillCellHeight": true,
+            "overflow": "visible",
+            "fill": {
+              "fillColor": "rgb(34, 34, 34)"
+            },
             "radius": 8,
             "radiusTopLeft": 8,
             "radiusTopRight": 8,
@@ -527,6 +579,7 @@
             "paddingRight": 15,
             "paddingBottom": 15,
             "paddingLeft": 15,
+            "rotation": 0,
             "children": [
               "U7QPkMrNS"
             ]
@@ -545,7 +598,9 @@
             "height": 128,
             "gridItemFillCellWidth": true,
             "gridItemFillCellHeight": true,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 20,
             "stackAlignment": "center",
@@ -558,6 +613,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "vP9O1gB7N",
               "GvrEQuWl6"
@@ -577,7 +633,52 @@
             "heightType": "fixed",
             "width": 1,
             "height": 1128,
+            "overflow": "hidden",
             "fillEnabled": false,
+            "fill": {
+              "fillColor": "hsl(0, 0%, 100%)",
+              "fillLinearGradient": {
+                "__class": "LinearGradient",
+                "alpha": 1,
+                "angle": 180,
+                "stops": [
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(173, 187, 199)",
+                    "position": 0,
+                    "id": "gradient-stop-hYcJnbO6D-0"
+                  },
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(83, 103, 121)",
+                    "position": 1,
+                    "id": "gradient-stop-hYcJnbO6D-1"
+                  }
+                ]
+              },
+              "fillRadialGradient": {
+                "__class": "RadialGradient",
+                "alpha": 1,
+                "widthFactor": 0.5,
+                "heightFactor": 0.5,
+                "centerAnchorX": 0.5,
+                "centerAnchorY": 0.5,
+                "stops": [
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(173, 187, 199)",
+                    "position": 0,
+                    "id": "gradient-stop-hYcJnbO6D-0"
+                  },
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(83, 103, 121)",
+                    "position": 1,
+                    "id": "gradient-stop-hYcJnbO6D-1"
+                  }
+                ]
+              }
+            },
             "borderPerSide": false,
             "borderTop": 1,
             "borderRight": 1,
@@ -603,6 +704,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "bryIKDwUu",
               "AFXX3sRK7",
@@ -626,7 +728,9 @@
             "width": 88.5,
             "height": 40,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {},
+            "rotation": 0
           },
           "m8qIaECH4": {
             "type": "FRAME",
@@ -641,7 +745,9 @@
             "heightType": "fit-content",
             "width": 138.5,
             "height": 40,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 10,
             "stackAlignment": "center",
@@ -654,6 +760,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "awF_vWo18"
             ]
@@ -670,7 +777,9 @@
             "width": 88.5,
             "height": 40,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {},
+            "rotation": 0
           },
           "ipaogJPRe": {
             "type": "FRAME",
@@ -685,7 +794,9 @@
             "heightType": "fit-content",
             "width": 138.5,
             "height": 40,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 10,
             "stackAlignment": "center",
@@ -698,6 +809,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "o6Hm88w96"
             ]
@@ -714,7 +826,9 @@
             "width": 88.5,
             "height": 40,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {},
+            "rotation": 0
           },
           "gyxHhcrTT": {
             "type": "FRAME",
@@ -729,7 +843,9 @@
             "heightType": "fit-content",
             "width": 138.5,
             "height": 40,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 10,
             "stackAlignment": "center",
@@ -742,6 +858,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "Cqr6D6Der"
             ]
@@ -760,7 +877,9 @@
             "width": 88.5,
             "height": 40,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {},
+            "rotation": 0
           },
           "KGyJ7C_dw": {
             "type": "FRAME",
@@ -775,7 +894,9 @@
             "heightType": "fit-content",
             "width": 138.5,
             "height": 40,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 10,
             "stackAlignment": "center",
@@ -788,6 +909,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "A8n1Ewr5F"
             ]
@@ -804,7 +926,9 @@
             "width": 88.5,
             "height": 40,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {},
+            "rotation": 0
           },
           "sZws1NLgW": {
             "type": "FRAME",
@@ -820,7 +944,9 @@
             "width": 138.5,
             "height": 40,
             "visible": false,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 10,
             "stackAlignment": "center",
@@ -833,6 +959,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "LKRNlVQH4"
             ]
@@ -849,7 +976,9 @@
             "width": 1000,
             "height": 46,
             "maxWidth": "100%",
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 50,
             "stackAlignment": "center",
@@ -862,6 +991,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "m8qIaECH4",
               "ipaogJPRe",
@@ -886,7 +1016,11 @@
             "height": 366,
             "gridItemFillCellWidth": true,
             "gridItemFillCellHeight": true,
+            "overflow": "hidden",
             "fillEnabled": false,
+            "fill": {
+              "fillColor": "hsl(0, 0%, 100%)"
+            },
             "layout": "stack",
             "gap": 60,
             "stackAlignment": "center",
@@ -898,6 +1032,7 @@
             "paddingRight": 40,
             "paddingBottom": 100,
             "paddingLeft": 40,
+            "rotation": 0,
             "children": [
               "ji1v0mm7c"
             ]
@@ -921,53 +1056,52 @@
             "intrinsicHeight": 720,
             "gridItemFillCellWidth": true,
             "gridItemFillCellHeight": true,
-            "fills": [
-              {
-                "fillType": "image",
-                "fillColor": "var(--token-a2c1de50-3936-46f1-ac5b-fc1faabf1f99, rgb(237, 240, 248)) /* {\"name\":\"Light\"} */",
-                "fillLinearGradient": {
-                  "__class": "LinearGradient",
-                  "alpha": 1,
-                  "angle": 180,
-                  "stops": [
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(84, 84, 84)",
-                      "position": 0,
-                      "id": "gradient-stop-fl3dJ9QQV-0"
-                    },
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(0, 0, 0)",
-                      "position": 1,
-                      "id": "gradient-stop-fl3dJ9QQV-1"
-                    }
-                  ]
-                },
-                "fillRadialGradient": {
-                  "__class": "RadialGradient",
-                  "alpha": 1,
-                  "widthFactor": 0.5,
-                  "heightFactor": 0.5,
-                  "centerAnchorX": 0.5,
-                  "centerAnchorY": 0.5,
-                  "stops": [
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(84, 84, 84)",
-                      "position": 0,
-                      "id": "gradient-stop-fl3dJ9QQV-0"
-                    },
-                    {
-                      "__class": "GradientColorStop",
-                      "value": "rgb(0, 0, 0)",
-                      "position": 1,
-                      "id": "gradient-stop-fl3dJ9QQV-1"
-                    }
-                  ]
-                }
+            "overflow": "hidden",
+            "fill": {
+              "fillType": "image",
+              "fillColor": "var(--token-a2c1de50-3936-46f1-ac5b-fc1faabf1f99, rgb(237, 240, 248)) /* {\"name\":\"Light\"} */",
+              "fillLinearGradient": {
+                "__class": "LinearGradient",
+                "alpha": 1,
+                "angle": 180,
+                "stops": [
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(84, 84, 84)",
+                    "position": 0,
+                    "id": "gradient-stop-fl3dJ9QQV-0"
+                  },
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(0, 0, 0)",
+                    "position": 1,
+                    "id": "gradient-stop-fl3dJ9QQV-1"
+                  }
+                ]
+              },
+              "fillRadialGradient": {
+                "__class": "RadialGradient",
+                "alpha": 1,
+                "widthFactor": 0.5,
+                "heightFactor": 0.5,
+                "centerAnchorX": 0.5,
+                "centerAnchorY": 0.5,
+                "stops": [
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(84, 84, 84)",
+                    "position": 0,
+                    "id": "gradient-stop-fl3dJ9QQV-0"
+                  },
+                  {
+                    "__class": "GradientColorStop",
+                    "value": "rgb(0, 0, 0)",
+                    "position": 1,
+                    "id": "gradient-stop-fl3dJ9QQV-1"
+                  }
+                ]
               }
-            ],
+            },
             "radius": 20,
             "radiusTopLeft": 20,
             "radiusTopRight": 20,
@@ -977,7 +1111,8 @@
             "borderTop": 1,
             "borderRight": 1,
             "borderBottom": 1,
-            "borderLeft": 1
+            "borderLeft": 1,
+            "rotation": 0
           },
           "or5mzjIYp": {
             "type": "TEXT",
@@ -993,7 +1128,10 @@
             "width": 98,
             "height": 60,
             "gridItemFillCellWidth": false,
-            "gridItemFillCellHeight": false
+            "gridItemFillCellHeight": false,
+            "overflow": "visible",
+            "fill": {},
+            "rotation": 0
           },
           "tA4PmbcT4": {
             "type": "TEXT",
@@ -1007,7 +1145,12 @@
             "widthType": "fill",
             "heightType": "fit-content",
             "width": 1,
-            "height": 64
+            "height": 64,
+            "overflow": "visible",
+            "fill": {},
+            "rotation": 0,
+            "transformOriginX": 0.5,
+            "transformOriginY": 0.5
           },
           "k9euH5Myz": {
             "type": "TEXT",
@@ -1021,7 +1164,10 @@
             "widthType": "fit-content",
             "heightType": "fit-content",
             "width": 103,
-            "height": 31
+            "height": 31,
+            "overflow": "hidden",
+            "fill": {},
+            "rotation": 0
           },
           "aOwCXo5K1": {
             "type": "FRAME",
@@ -1035,6 +1181,10 @@
             "widthType": "fit-content",
             "width": 109,
             "height": 40,
+            "overflow": "visible",
+            "fill": {
+              "fillColor": "#222"
+            },
             "radius": 8,
             "radiusTopLeft": 8,
             "radiusTopRight": 8,
@@ -1051,6 +1201,7 @@
             "paddingRight": 15,
             "paddingBottom": 15,
             "paddingLeft": 15,
+            "rotation": 0,
             "children": [
               "k9euH5Myz"
             ]
@@ -1078,6 +1229,9 @@
             "gridItemHorizontalAlignment": "center",
             "gridItemVerticalAlignment": "center",
             "fillEnabled": false,
+            "fill": {
+              "fillColor": "rgba(0, 204, 255, 0.25)"
+            },
             "layout": "stack",
             "gap": 20,
             "stackAlignment": "start",
@@ -1090,6 +1244,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "or5mzjIYp",
               "tA4PmbcT4",
@@ -1108,7 +1263,9 @@
             "heightType": "fill",
             "width": 1,
             "height": 1,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 50,
             "stackAlignment": "center",
@@ -1121,6 +1278,8 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
+            "perspective": 1200,
             "children": [
               "QsNx_GxWX",
               "fwT5_R0YF"
@@ -1138,7 +1297,10 @@
             "width": 137,
             "height": 40,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "overflow": "visible",
+            "fill": {},
+            "rotation": 0
           },
           "OUBtBuuDd": {
             "type": "TEXT",
@@ -1149,7 +1311,10 @@
             "centerAnchorY": 1.5395683453237412,
             "heightType": "fit-content",
             "width": 270,
-            "height": 64
+            "height": 64,
+            "overflow": "visible",
+            "fill": {},
+            "rotation": 0
           },
           "bl63Q5Eh5": {
             "type": "TEXT",
@@ -1163,7 +1328,10 @@
             "widthType": "fit-content",
             "heightType": "fit-content",
             "width": 103,
-            "height": 31
+            "height": 31,
+            "overflow": "hidden",
+            "fill": {},
+            "rotation": 0
           },
           "EvtIUOoJ1": {
             "type": "FRAME",
@@ -1177,6 +1345,10 @@
             "widthType": "fit-content",
             "width": 109,
             "height": 40,
+            "overflow": "visible",
+            "fill": {
+              "fillColor": "#222"
+            },
             "radius": 8,
             "radiusTopLeft": 8,
             "radiusTopRight": 8,
@@ -1193,6 +1365,7 @@
             "paddingRight": 15,
             "paddingBottom": 15,
             "paddingLeft": 15,
+            "rotation": 0,
             "children": [
               "bl63Q5Eh5"
             ]
@@ -1216,6 +1389,9 @@
             "gridItemHorizontalAlignment": "center",
             "gridItemVerticalAlignment": "center",
             "fillEnabled": false,
+            "fill": {
+              "fillColor": "rgba(0, 204, 255, 0.25)"
+            },
             "layout": "stack",
             "gap": 20,
             "stackAlignment": "start",
@@ -1228,6 +1404,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "wFJQrsN36",
               "OUBtBuuDd",
@@ -1251,12 +1428,11 @@
             "intrinsicHeight": 720,
             "gridItemFillCellWidth": true,
             "gridItemFillCellHeight": true,
-            "fills": [
-              {
-                "fillType": "image",
-                "fillColor": "var(--token-a2c1de50-3936-46f1-ac5b-fc1faabf1f99, rgb(237, 240, 248)) /* {\"name\":\"Light\"} */"
-              }
-            ],
+            "overflow": "hidden",
+            "fill": {
+              "fillType": "image",
+              "fillColor": "var(--token-a2c1de50-3936-46f1-ac5b-fc1faabf1f99, rgb(237, 240, 248)) /* {\"name\":\"Light\"} */"
+            },
             "radius": 20,
             "radiusTopLeft": 20,
             "radiusTopRight": 20,
@@ -1266,7 +1442,8 @@
             "borderTop": 1,
             "borderRight": 1,
             "borderBottom": 1,
-            "borderLeft": 1
+            "borderLeft": 1,
+            "rotation": 0
           },
           "efE2anPRc": {
             "type": "FRAME",
@@ -1278,7 +1455,9 @@
             "heightType": "fit-content",
             "width": 1,
             "height": 800,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 50,
             "stackAlignment": "center",
@@ -1291,6 +1470,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "yc_w3QrwW",
               "B42hb6KJu"
@@ -1310,7 +1490,9 @@
             "maxWidth": "100%",
             "gridItemFillCellWidth": true,
             "gridItemFillCellHeight": true,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 40,
             "stackAlignment": "center",
@@ -1330,6 +1512,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "M2nIsKrmk",
               "efE2anPRc"
@@ -1348,6 +1531,10 @@
             "heightType": "fit-content",
             "width": 1,
             "height": 960,
+            "overflow": "hidden",
+            "fill": {
+              "fillColor": "var(--token-a2c1de50-3936-46f1-ac5b-fc1faabf1f99, rgb(247, 247, 247)) /* {\"name\":\"Light\"} */"
+            },
             "radiusPerCorner": false,
             "layout": "stack",
             "gap": 10,
@@ -1361,6 +1548,7 @@
             "paddingRight": 0,
             "paddingBottom": 100,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "Do1AnX7ZB"
             ]
@@ -1377,7 +1565,9 @@
             "widthType": "fill",
             "heightType": "fit-content",
             "width": 1,
-            "height": 48
+            "height": 48,
+            "fill": {},
+            "rotation": 0
           },
           "m5c51RRnG": {
             "type": "TEXT",
@@ -1391,7 +1581,10 @@
             "widthType": "fit-content",
             "heightType": "fit-content",
             "width": 103,
-            "height": 31
+            "height": 31,
+            "overflow": "hidden",
+            "fill": {},
+            "rotation": 0
           },
           "Z4d94CON4": {
             "type": "FRAME",
@@ -1405,6 +1598,10 @@
             "widthType": "fit-content",
             "width": 109,
             "height": 40,
+            "overflow": "visible",
+            "fill": {
+              "fillColor": "#222"
+            },
             "radius": 8,
             "radiusTopLeft": 8,
             "radiusTopRight": 8,
@@ -1421,6 +1618,7 @@
             "paddingRight": 15,
             "paddingBottom": 15,
             "paddingLeft": 15,
+            "rotation": 0,
             "children": [
               "m5c51RRnG"
             ]
@@ -1439,7 +1637,9 @@
             "heightType": "fit-content",
             "width": 224.5,
             "height": 40,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 20,
             "stackAlignment": "center",
@@ -1452,6 +1652,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "Z4d94CON4"
             ]
@@ -1469,7 +1670,9 @@
             "width": 1000,
             "height": 48,
             "maxWidth": "100%",
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 30,
             "stackAlignment": "center",
@@ -1482,6 +1685,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "Td1haKYih",
               "rATFm_QmP"
@@ -1498,6 +1702,10 @@
             "heightType": "fit-content",
             "width": 1,
             "height": 260,
+            "overflow": "visible",
+            "fill": {
+              "fillColor": "var(--token-a2c1de50-3936-46f1-ac5b-fc1faabf1f99, rgb(248, 248, 248)) /* {\"name\":\"Light\"} */"
+            },
             "layout": "stack",
             "gap": 0,
             "stackAlignment": "center",
@@ -1509,6 +1717,7 @@
             "paddingRight": 40,
             "paddingBottom": 100,
             "paddingLeft": 40,
+            "rotation": 0,
             "children": [
               "BnFBIJvZo"
             ]
@@ -1529,7 +1738,10 @@
             "width": 92,
             "height": 60,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "overflow": "visible",
+            "fill": {},
+            "rotation": 0
           },
           "a4frtmIQ5": {
             "type": "TEXT",
@@ -1545,7 +1757,10 @@
             "width": 137,
             "height": 40,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "overflow": "visible",
+            "fill": {},
+            "rotation": 0
           },
           "hdg2OaKlU": {
             "type": "FRAME",
@@ -1560,7 +1775,9 @@
             "width": 1000,
             "height": 194,
             "maxWidth": "100%",
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 10,
             "stackAlignment": "center",
@@ -1573,6 +1790,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "a4frtmIQ5"
             ]
@@ -1588,7 +1806,9 @@
             "heightType": "fit-content",
             "width": 1,
             "height": 502,
+            "overflow": "hidden",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 60,
             "stackAlignment": "center",
@@ -1601,6 +1821,7 @@
             "paddingRight": 40,
             "paddingBottom": 100,
             "paddingLeft": 40,
+            "rotation": 0,
             "children": [
               "DX2ntmpYB",
               "hdg2OaKlU"
@@ -1616,13 +1837,11 @@
             "centerAnchorY": 0.9726477024070024,
             "width": 675,
             "height": 200,
-            "fills": [
-              {
-                "fillType": "image",
-                "fillImage": "data:framer/asset-reference,N9GeBa0CRBIhhvb9pYLnIeWF4gQ.svg?originalFilename=wave.svg&preferredSize=auto&presetName=wave",
-                "fillImageResize": "tile"
-              }
-            ]
+            "fill": {
+              "fillType": "image",
+              "fillImage": "data:framer/asset-reference,N9GeBa0CRBIhhvb9pYLnIeWF4gQ.svg?originalFilename=wave.svg&preferredSize=auto&presetName=wave",
+              "fillImageResize": "tile"
+            }
           },
           "NJxT4IJY9": {
             "type": "FRAME",
@@ -1635,13 +1854,11 @@
             "centerAnchorY": 0.974066390041494,
             "width": 1043,
             "height": 200,
-            "fills": [
-              {
-                "fillType": "image",
-                "fillImage": "data:framer/asset-reference,6mcf62RlDfRfU61Yg5vb2pefpi4.png?originalFilename=noise.png&preferredSize=auto&presetName=noise",
-                "fillImageResize": "tile"
-              }
-            ]
+            "fill": {
+              "fillType": "image",
+              "fillImage": "data:framer/asset-reference,6mcf62RlDfRfU61Yg5vb2pefpi4.png?originalFilename=noise.png&preferredSize=auto&presetName=noise",
+              "fillImageResize": "tile"
+            }
           },
           "YBTUzD7Sg": {
             "type": "TEXT",
@@ -1657,7 +1874,9 @@
             "width": 62,
             "height": 16,
             "gridItemFillCellWidth": false,
-            "gridItemFillCellHeight": false
+            "gridItemFillCellHeight": false,
+            "fill": {},
+            "rotation": 0
           },
           "qq02k8CKY": {
             "type": "TEXT",
@@ -1673,7 +1892,9 @@
             "width": 79,
             "height": 22,
             "gridItemFillCellWidth": false,
-            "gridItemFillCellHeight": false
+            "gridItemFillCellHeight": false,
+            "fill": {},
+            "rotation": 0
           },
           "yIa5wtPuy": {
             "type": "TEXT",
@@ -1689,7 +1910,9 @@
             "width": 79,
             "height": 22,
             "gridItemFillCellWidth": false,
-            "gridItemFillCellHeight": false
+            "gridItemFillCellHeight": false,
+            "fill": {},
+            "rotation": 0
           },
           "qnHrReqqi": {
             "type": "FRAME",
@@ -1703,7 +1926,9 @@
             "heightType": "fit-content",
             "width": 203,
             "height": 25,
+            "overflow": "hidden",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 15,
             "stackAlignment": "start",
@@ -1716,6 +1941,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "qq02k8CKY",
               "yIa5wtPuy"
@@ -1734,6 +1960,10 @@
             "width": 1,
             "height": 22,
             "maxWidth": "100%",
+            "overflow": "visible",
+            "fill": {
+              "fillColor": "#222"
+            },
             "layout": "stack",
             "gap": 10,
             "stackAlignment": "center",
@@ -1746,6 +1976,7 @@
             "paddingRight": 50,
             "paddingBottom": 30,
             "paddingLeft": 50,
+            "rotation": 0,
             "children": [
               "YBTUzD7Sg",
               "qnHrReqqi"
@@ -1760,6 +1991,10 @@
             "heightType": "fit-content",
             "width": 1200,
             "height": 3420,
+            "overflow": "hidden",
+            "fill": {
+              "fillColor": "white"
+            },
             "layout": "stack",
             "gap": 0,
             "stackAlignment": "center",
@@ -1772,6 +2007,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "hQEPyM0kb",
               "fn8j8OF43",
@@ -1786,12 +2022,14 @@
           "dJZi56MdL": {
             "type": "FRAME",
             "id": "dJZi56MdL",
-            "parentId": "yStK3noVF"
+            "parentId": "yStK3noVF",
+            "fill": {}
           },
           "HWJE9lit9": {
             "type": "FRAME",
             "id": "HWJE9lit9",
-            "parentId": "yStK3noVF"
+            "parentId": "yStK3noVF",
+            "fill": {}
           }
         }
       },
@@ -1810,7 +2048,10 @@
             "widthType": "fixed",
             "heightType": "fill",
             "width": 1200,
-            "height": 1
+            "height": 1,
+            "fill": {
+              "fillColor": "#BDF"
+            }
           },
           "cfLDgFfEI": {
             "type": "FRAME",
@@ -1819,7 +2060,10 @@
             "widthType": "fixed",
             "heightType": "fill",
             "width": 1200,
-            "height": 1
+            "height": 1,
+            "fill": {
+              "fillColor": "#CEF"
+            }
           },
           "vBPUU1Vc2": {
             "type": "FRAME",
@@ -1838,7 +2082,9 @@
             "height": 192,
             "gridItemFillCellWidth": true,
             "gridItemFillCellHeight": true,
+            "overflow": "clip",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 10,
             "stackAlignment": "center",
@@ -1863,6 +2109,10 @@
             "parentId": "ledftxBo3",
             "width": 1200,
             "height": 1080,
+            "overflow": "clip",
+            "fill": {
+              "fillColor": "white"
+            },
             "children": [
               "vBPUU1Vc2"
             ]
@@ -1889,7 +2139,9 @@
             "width": 1,
             "height": 0,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {},
+            "rotation": 0
           },
           "v8V1hEpGb": {
             "type": "FRAME",
@@ -1904,7 +2156,9 @@
             "heightType": "fit-content",
             "width": 1,
             "height": 200,
+            "overflow": "hidden",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 15,
             "stackAlignment": "center",
@@ -1917,6 +2171,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "oU8KIg0iR"
             ]
@@ -1933,7 +2188,9 @@
             "width": 1,
             "height": 22.5,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {},
+            "rotation": 0
           },
           "EUxp1BsH5": {
             "type": "FRAME",
@@ -1948,7 +2205,9 @@
             "heightType": "fit-content",
             "width": 1,
             "height": 200,
+            "overflow": "hidden",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 15,
             "stackAlignment": "center",
@@ -1961,6 +2220,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "OBXD50zbw"
             ]
@@ -1977,7 +2237,9 @@
             "width": 1,
             "height": 22.5,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {},
+            "rotation": 0
           },
           "AAXjX48vY": {
             "type": "FRAME",
@@ -1992,7 +2254,9 @@
             "heightType": "fit-content",
             "width": 1,
             "height": 200,
+            "overflow": "hidden",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 15,
             "stackAlignment": "center",
@@ -2005,6 +2269,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "rNDQWFVF6"
             ]
@@ -2021,6 +2286,9 @@
             "heightType": "fit-content",
             "width": 150,
             "height": 110,
+            "fill": {
+              "fillColor": "#111"
+            },
             "radius": 15,
             "borderEnabled": true,
             "borderColor": "#222",
@@ -2055,6 +2323,10 @@
             "parentId": "RZo53tE7N",
             "width": 1200,
             "height": 1080,
+            "overflow": "clip",
+            "fill": {
+              "fillColor": "white"
+            },
             "children": [
               "YIRwZOsDo"
             ]
@@ -2075,7 +2347,11 @@
             "name": "Desktop",
             "parentId": "YVHBSllYS",
             "width": 1200,
-            "height": 1080
+            "height": 1080,
+            "overflow": "clip",
+            "fill": {
+              "fillColor": "white"
+            }
           }
         }
       },
@@ -2093,7 +2369,11 @@
             "name": "Desktop",
             "parentId": "h4nNgZqcM",
             "width": 1200,
-            "height": 1080
+            "height": 1080,
+            "overflow": "clip",
+            "fill": {
+              "fillColor": "white"
+            }
           }
         }
       },
@@ -2119,7 +2399,8 @@
             "width": 1,
             "height": 64,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {}
           },
           "wYlbJrsPE": {
             "type": "TEXT",
@@ -2135,7 +2416,8 @@
             "width": 1,
             "height": 64,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {}
           },
           "PMMVxoBxc": {
             "type": "FRAME",
@@ -2148,7 +2430,9 @@
             "heightType": "fit-content",
             "width": 1,
             "height": 96,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 10,
             "stackAlignment": "center",
@@ -2161,6 +2445,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "Jp6OKLXFe",
               "wYlbJrsPE"
@@ -2180,7 +2465,8 @@
             "width": 1,
             "height": 64,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {}
           },
           "JJFgsvDEX": {
             "type": "TEXT",
@@ -2196,7 +2482,8 @@
             "width": 1,
             "height": 22,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {}
           },
           "do9clHX6s": {
             "type": "FRAME",
@@ -2210,7 +2497,9 @@
             "heightType": "fit-content",
             "width": 1,
             "height": 96,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 10,
             "stackAlignment": "center",
@@ -2223,6 +2512,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "K3MPaAdbE",
               "JJFgsvDEX"
@@ -2242,7 +2532,8 @@
             "width": 1,
             "height": 64,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {}
           },
           "O5z_7BZqn": {
             "type": "TEXT",
@@ -2258,7 +2549,8 @@
             "width": 1,
             "height": 22,
             "gridItemFillCellWidth": true,
-            "gridItemFillCellHeight": true
+            "gridItemFillCellHeight": true,
+            "fill": {}
           },
           "ocsDFNGYt": {
             "type": "FRAME",
@@ -2273,7 +2565,9 @@
             "heightType": "fit-content",
             "width": 1,
             "height": 96,
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": 10,
             "stackAlignment": "center",
@@ -2286,6 +2580,7 @@
             "paddingRight": 0,
             "paddingBottom": 0,
             "paddingLeft": 0,
+            "rotation": 0,
             "children": [
               "gr63FOjJA",
               "O5z_7BZqn"
@@ -2303,7 +2598,9 @@
             "width": 960,
             "height": 96,
             "maxWidth": "100%",
+            "overflow": "visible",
             "fillEnabled": false,
+            "fill": {},
             "layout": "stack",
             "gap": "0px",
             "stackAlignment": "center",
@@ -2333,6 +2630,10 @@
             "heightType": "fit-content",
             "width": 1,
             "height": 256,
+            "overflow": "hidden",
+            "fill": {
+              "fillColor": "rgb(255, 255, 255)"
+            },
             "layout": "stack",
             "gap": "0px",
             "stackAlignment": "start",
@@ -2357,6 +2658,10 @@
             "aspectRatio": null,
             "width": 1200,
             "height": 1080,
+            "overflow": "clip",
+            "fill": {
+              "fillColor": "white"
+            },
             "layout": "stack",
             "gap": 0,
             "stackAlignment": "center",
@@ -2389,7 +2694,11 @@
             "name": "Desktop",
             "parentId": "d_Cw24r2q",
             "width": 1200,
-            "height": 1080
+            "height": 1080,
+            "overflow": "clip",
+            "fill": {
+              "fillColor": "white"
+            }
           }
         }
       }

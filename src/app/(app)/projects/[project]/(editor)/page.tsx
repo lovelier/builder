@@ -36,6 +36,7 @@ export default function EditorPage() {
   // const showTools = useStudioStore((state) => !state.moving && !state.scaling);
 
   const nodes = useDocumentStore((state) => state.getCurrentPage()?.children);
+  const nodeId = nodes?.[0];
 
   return (
     // <div className="absolute inset-0">
@@ -44,6 +45,8 @@ export default function EditorPage() {
       {nodes?.map((nodeId) => (
         <BreakpointView key={nodeId} nodeId={nodeId} />
       ))}
+      {/* <BreakpointView nodeId={nodeId!} /> */}
+      {/* <div>123</div> */}
       {/* </div> */}
     </ViewContainer>
     // {/* <HudView /> */}

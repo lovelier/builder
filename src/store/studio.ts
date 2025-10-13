@@ -4,12 +4,15 @@ import { devtools } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
 interface State {
-  hovered?: FrameNode;
-  selected?: FrameNode;
-  captured?: FrameNode;
+  // hovered?: FrameNode;
+  // selected?: FrameNode;
+  // captured?: FrameNode;
   hoveredNodeId: string;
+  hoveredBreakpointId: string;
   selectedNodeId: string;
+  selectedBreakpointId: string;
   capturedNodeId: string;
+  capturedBreakpointId: string;
   moving: boolean;
   scaling: boolean;
   scale: number;
@@ -21,12 +24,12 @@ interface State {
 }
 
 interface Actions {
-  setHovered: (node: FrameNode | undefined) => void;
-  setSelected: (node: FrameNode | undefined) => void;
-  setCaptured: (node: FrameNode | undefined) => void;
-  setHoveredNodeId: (nodeId: string) => void;
-  setSelectedNodeId: (nodeId: string) => void;
-  setCapturedNodeId: (nodeId: string) => void;
+  // setHovered: (node: FrameNode | undefined) => void;
+  // setSelected: (node: FrameNode | undefined) => void;
+  // setCaptured: (node: FrameNode | undefined) => void;
+  setHoveredNodeId: (breakpointId: string, nodeId: string) => void;
+  setSelectedNodeId: (breakpointId: string, nodeId: string) => void;
+  setCapturedNodeId: (breakpointId: string, nodeId: string) => void;
   setToolState: (moving: boolean, scaling: boolean) => void;
   setScale: (scale: number) => void;
   setPosition: (x: number, y: number) => void;
@@ -35,12 +38,15 @@ interface Actions {
 }
 
 const initialState: State = {
-  hovered: undefined,
-  selected: undefined,
-  captured: undefined,
+  // hovered: undefined,
+  // selected: undefined,
+  // captured: undefined,
   hoveredNodeId: "",
+  hoveredBreakpointId: "",
   capturedNodeId: "",
+  capturedBreakpointId: "",
   selectedNodeId: "",
+  selectedBreakpointId: "",
   moving: false,
   scaling: false,
   scale: 0.5,
@@ -55,30 +61,44 @@ const useStudioStore = create<State & Actions>()(
   devtools(
     immer((set) => ({
       ...initialState,
-      setHovered: (node) =>
+      // setHovered: (node) =>
+      //   set((state) => {
+      //     // state.hovered = node;
+      //     state.hoveredNodeId = node?.id ?? "";
+      //   }),
+      // setSelected: (node) =>
+      //   set((state) => {
+      //     // state.selected = node;
+      //     state.selectedNodeId = node?.id ?? "";
+      //   }),
+      // setCaptured: (node) =>
+      //   set((state) => {
+      //     // state.captured = node;
+      //     state.capturedNodeId = node?.id ?? "";
+      //   }),
+      setHoveredNodeId: (breakpointId, nodeId) =>
         set((state) => {
-          state.hovered = node;
-          state.hoveredNodeId = node?.id ?? "";
+          state.hoveredNodeId = nodeId;
+          state.hoveredBreakpointId = breakpointId;
         }),
-      setSelected: (node) =>
+      setSelectedNodeId: (breakpointId, nodeId) =>
         set((state) => {
-          state.selected = node;
-          state.selectedNodeId = node?.id ?? "";
+          state.selectedNodeId = nodeId;
+          state.selectedBreakpointId = breakpointId;
         }),
-      setCaptured: (node) =>
+      setCapturedNodeId: (breakpointId, nodeId) =>
         set((state) => {
-          state.captured = node;
-          state.capturedNodeId = node?.id ?? "";
+          state.capturedNodeId = nodeId;
+          state.capturedBreakpointId = breakpointId;
         }),
-      setHoveredNodeId: (nodeId) =>
-        set((state) => void (state.hoveredNodeId = nodeId)),
-      setSelectedNodeId: (nodeId) =>
-        set((state) => void (state.selectedNodeId = nodeId)),
-      setCapturedNodeId: (nodeId) =>
-        set((state) => void (state.capturedNodeId = nodeId)),
-      setScale: (scale) => set((state) => void (state.scale = scale)),
+      setScale: (scale) =>
+        set((state) => {
+          state.scale = scale;
+        }),
       setGrabbing: (grabbing) =>
-        set((state) => void (state.grabbing = grabbing)),
+        set((state) => {
+          state.grabbing = grabbing;
+        }),
       setToolState: (moving, scaling) =>
         set((state) => {
           state.moving = moving;
@@ -94,6 +114,10 @@ const useStudioStore = create<State & Actions>()(
           if (x != undefined) state.grabbingX = x;
           if (y != undefined) state.grabbingY = y;
         }),
+      parseBreakpointId: (id: string) => {
+        const [breakpointId, nodeId] = id.split("::");
+        return { breakpointId, nodeId };
+      },
     })),
     {
       name: "studio-store",

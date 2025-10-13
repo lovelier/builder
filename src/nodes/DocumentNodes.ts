@@ -1,4 +1,4 @@
-import { BaseNode } from "./BaseNode";
+import { BaseNode, BaseNodeProps } from "./BaseNode";
 // import {} from // ComponentSetDefinition,
 // // FlowStartingPoint,
 // // StyleDefinition,
@@ -54,8 +54,6 @@ export interface PageNode {
 
 export interface BreakpointNode extends BaseNode {
   type: "BREAKPOINT";
-  breakpoint: {
-    width: number;
-    height: number;
-  };
+  originalId?: string;
+  overrides?: Record<string, BaseNodeProps>;
 }

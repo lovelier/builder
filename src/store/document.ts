@@ -61,20 +61,37 @@ interface DocumentActions {
   duplicatePage: (pageId: string) => string;
 
   // 节点管理
-  addNode: (pageId: string, node: AnyNode, parentId?: string) => void;
-  removeNode: (pageId: string, nodeId: string) => void;
+  addNode: (
+    pageId: string,
+    breakpointId: string,
+    node: AnyNode,
+    parentId?: string
+  ) => void;
+  removeNode: (pageId: string, breakpointId: string, nodeId: string) => void;
   updateNode: (
     pageId: string,
+    breakpointId: string,
     nodeId: string,
     updates: Partial<AnyNode>
   ) => void;
-  moveNode: (
+  updateNodeIndex: (
     pageId: string,
+    breakpointId: string,
     nodeId: string,
-    newParentId: string,
-    index?: number
+    index: number
   ) => void;
-  duplicateNode: (pageId: string, nodeId: string) => string;
+  // moveNode: (
+  //   pageId: string,
+  //   breakpointId: string,
+  //   nodeId: string,
+  //   newParentId: string,
+  //   index?: number
+  // ) => void;
+  duplicateNode: (
+    pageId: string,
+    breakpointId: string,
+    nodeId: string
+  ) => string;
 
   //   // 批量操作（基于选中节点）
   //   deleteSelectedNodes: (selectedNodeIds: string[]) => void;
@@ -90,27 +107,89 @@ interface DocumentActions {
   //   ) => void;
 
   // 工具函数
-  getNode: (pageId: string, nodeId: string) => AnyNode | null;
-  getNodePath: (pageId: string, nodeId: string) => string[];
-  getNodeChildren: (pageId: string, nodeId: string) => AnyNode[];
-  getNodeParent: (pageId: string, nodeId: string) => AnyNode | null;
+  getNode: (
+    pageId: string,
+    breakpointId: string,
+    nodeId: string
+  ) => AnyNode | null;
+  getNodePath: (
+    pageId: string,
+    breakpointId: string,
+    nodeId: string
+  ) => string[];
+  getNodeChildren: (
+    pageId: string,
+    breakpointId: string,
+    nodeId: string
+  ) => AnyNode[];
+  getNodeParent: (
+    pageId: string,
+    breakpointId: string,
+    nodeId: string
+  ) => AnyNode | null;
+  getNodeScale: (
+    pageId: string,
+    breakpointId: string,
+    nodeId: string,
+    globalScale?: number
+  ) => number;
+  getNodeRotation: (
+    pageId: string,
+    breakpointId: string,
+    nodeId: string
+  ) => number;
   //   findNodesByType: (pageId: string, type: string) => AnyNode[];
   //   findNodesByName: (pageId: string, name: string) => AnyNode[];
 
   // 基于当前页面的便捷方法（不需要传递pageId）
-  addNodeToCurrentPage: (node: AnyNode, parentId?: string) => void;
-  removeNodeFromCurrentPage: (nodeId: string) => void;
-  updateNodeInCurrentPage: (nodeId: string, updates: Partial<AnyNode>) => void;
-  moveNodeInCurrentPage: (
-    nodeId: string,
-    newParentId: string,
-    index?: number
+  addNodeToCurrentPage: (
+    breakpointId: string,
+    node: AnyNode,
+    parentId?: string
   ) => void;
-  duplicateNodeInCurrentPage: (nodeId: string) => string;
-  getNodeFromCurrentPage: (nodeId: string) => AnyNode | null;
-  getNodePathFromCurrentPage: (nodeId: string) => string[];
-  getNodeChildrenFromCurrentPage: (nodeId: string) => AnyNode[];
-  getNodeParentFromCurrentPage: (nodeId: string) => AnyNode | null;
+  removeNodeFromCurrentPage: (breakpointId: string, nodeId: string) => void;
+  updateNodeInCurrentPage: (
+    breakpointId: string,
+    nodeId: string,
+    updates: Partial<AnyNode>
+  ) => void;
+  updateNodeIndexInCurrentPage: (
+    breakpointId: string,
+    nodeId: string,
+    index: number
+  ) => void;
+  // moveNodeInCurrentPage: (
+  //   breakpointId: string,
+  //   nodeId: string,
+  //   newParentId: string,
+  //   index?: number
+  // ) => void;
+  duplicateNodeInCurrentPage: (breakpointId: string, nodeId: string) => string;
+  getNodeFromCurrentPage: (
+    breakpointId: string,
+    nodeId: string
+  ) => AnyNode | null;
+  getNodePathFromCurrentPage: (
+    breakpointId: string,
+    nodeId: string
+  ) => string[];
+  getNodeChildrenFromCurrentPage: (
+    breakpointId: string,
+    nodeId: string
+  ) => AnyNode[];
+  getNodeParentFromCurrentPage: (
+    breakpointId: string,
+    nodeId: string
+  ) => AnyNode | null;
+  getNodeScaleFromCurrentPage: (
+    breakpointId: string,
+    nodeId: string,
+    globalScale?: number
+  ) => number;
+  getNodeRotationFromCurrentPage: (
+    breakpointId: string,
+    nodeId: string
+  ) => number;
 
   // 状态管理
   setLoading: (loading: boolean) => void;
@@ -440,7 +519,7 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
       },
 
       // 节点管理
-      addNode: (pageId, node, parentId) =>
+      addNode: (pageId, breakpointId, node, parentId) =>
         set((state) => {
           if (state.document?.root.pages[pageId]) {
             const page = state.document.root.pages[pageId];
@@ -457,7 +536,7 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
           }
         }),
 
-      removeNode: (pageId, nodeId) =>
+      removeNode: (pageId, breakpointId, nodeId) =>
         set((state) => {
           if (state.document?.root.pages[pageId]) {
             const page = state.document.root.pages[pageId];
@@ -500,61 +579,137 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
           }
         }),
 
-      updateNode: (pageId, nodeId, updates) =>
+      updateNode: (pageId, breakpointId, nodeId, updates) =>
         set((state) => {
-          if (state.document?.root.pages[pageId]?.nodes[nodeId]) {
-            Object.assign(
-              state.document.root.pages[pageId].nodes[nodeId],
-              updates
-            );
-          }
-        }),
-
-      moveNode: (pageId, nodeId, newParentId, index) =>
-        set((state) => {
-          if (state.document?.root.pages[pageId]) {
-            const page = state.document.root.pages[pageId];
-            const node = page.nodes[nodeId];
-
-            if (node) {
-              // 从原父节点中移除
-              if (node.parentId && page.nodes[node.parentId]) {
-                const oldParent = page.nodes[node.parentId];
-                if (oldParent.children) {
-                  const oldIndex = oldParent.children.indexOf(nodeId);
-                  if (oldIndex > -1) oldParent.children.splice(oldIndex, 1);
-                }
-              } else {
-                if (page.children) {
-                  const oldIndex = page.children.indexOf(nodeId);
-                  if (oldIndex > -1) page.children.splice(oldIndex, 1);
-                }
-              }
-
-              // 添加到新父节点
-              node.parentId = newParentId;
-              if (newParentId && page.nodes[newParentId]) {
-                const newParent = page.nodes[newParentId];
-                if (!newParent.children) newParent.children = [];
-                if (index !== undefined) {
-                  newParent.children.splice(index, 0, nodeId);
-                } else {
-                  newParent.children.push(nodeId);
-                }
-              } else {
-                if (!page.children) page.children = [];
-                if (index !== undefined) {
-                  page.children.splice(index, 0, nodeId);
-                } else {
-                  page.children.push(nodeId);
-                }
-              }
+          const breakpoint =
+            state.document?.root.pages[pageId]?.nodes[breakpointId];
+          if (!breakpoint) return;
+          if (breakpoint.originalId) {
+            const newNodeId =
+              nodeId == breakpointId ? breakpoint.originalId : nodeId;
+            const override = breakpoint.overrides?.[newNodeId];
+            if (override) {
+              Object.assign(override, updates);
+            } else {
+              breakpoint.overrides[newNodeId] = updates;
+            }
+          } else {
+            if (state.document?.root.pages[pageId]?.nodes[nodeId]) {
+              Object.assign(
+                state.document.root.pages[pageId].nodes[nodeId],
+                updates
+              );
             }
           }
         }),
 
-      duplicateNode: (pageId, nodeId) => {
-        const { document } = get();
+      updateNodeIndex: (pageId, breakpointId, nodeId, index) => {
+        const { document, updateNode } = get();
+        if (!document?.root.pages[pageId]) {
+          console.warn(`Page ${pageId} not found`);
+          return;
+        }
+
+        const page = document.root.pages[pageId];
+        const node = page.nodes[nodeId];
+
+        if (!node) {
+          console.warn(`Node ${nodeId} not found in page ${pageId}`);
+          return;
+        }
+
+        if (!node.parentId) {
+          console.warn(`Node ${nodeId} has no parent`);
+          return;
+        }
+
+        const parent = page.nodes[node.parentId];
+        if (!parent) {
+          console.warn(`Parent node ${node.parentId} not found`);
+          return;
+        }
+
+        const children = parent.children;
+        if (!children) {
+          console.warn(`Parent node ${node.parentId} has no children`);
+          return;
+        }
+
+        const currentIndex = children.indexOf(nodeId);
+        if (currentIndex < 0) {
+          console.warn(`Node ${nodeId} not found in parent's children`);
+          return;
+        }
+
+        if (currentIndex === index) {
+          // 已经在目标位置，无需移动
+          return;
+        }
+
+        // 验证索引范围
+        if (index < 0 || index > children.length) {
+          console.warn(
+            `Invalid index ${index}, must be between 0 and ${children.length}`
+          );
+          return;
+        }
+
+        // 使用 immer 的正确方式更新数组
+        // 先移除原位置的元素，再在目标位置插入
+        const newChildren = [...children];
+        newChildren.splice(currentIndex, 1); // 移除原位置的元素
+        newChildren.splice(index, 0, nodeId); // 在调整后的目标位置插入元素
+
+        updateNode(pageId, breakpointId, parent.id, {
+          children: newChildren,
+        });
+      },
+
+      // moveNode: (pageId, breakpointId, nodeId, newParentId, index) =>
+      //   set((state) => {
+      //     if (state.document?.root.pages[pageId]) {
+      //       const page = state.document.root.pages[pageId];
+      //       const node = page.nodes[nodeId];
+
+      //       if (node) {
+      //         // 从原父节点中移除
+      //         if (node.parentId && page.nodes[node.parentId]) {
+      //           const oldParent = page.nodes[node.parentId];
+      //           if (oldParent.children) {
+      //             const oldIndex = oldParent.children.indexOf(nodeId);
+      //             if (oldIndex > -1) oldParent.children.splice(oldIndex, 1);
+      //           }
+      //         } else {
+      //           if (page.children) {
+      //             const oldIndex = page.children.indexOf(nodeId);
+      //             if (oldIndex > -1) page.children.splice(oldIndex, 1);
+      //           }
+      //         }
+
+      //         // 添加到新父节点
+      //         node.parentId = newParentId;
+      //         if (newParentId && page.nodes[newParentId]) {
+      //           const newParent = page.nodes[newParentId];
+      //           if (!newParent.children) newParent.children = [];
+      //           if (index !== undefined) {
+      //             newParent.children.splice(index, 0, nodeId);
+      //           } else {
+      //             newParent.children.push(nodeId);
+      //           }
+      //         } else {
+      //           if (!page.children) page.children = [];
+      //           if (index !== undefined) {
+      //             page.children.splice(index, 0, nodeId);
+      //           } else {
+      //             page.children.push(nodeId);
+      //           }
+      //         }
+      //       }
+      //     }
+      //   }),
+
+      duplicateNode: (pageId, breakpointId, nodeId) => {
+        const { document, addNode } = get();
         if (!document?.root.pages[pageId]?.nodes[nodeId]) return "";
 
         const originalNode = document.root.pages[pageId].nodes[nodeId];
@@ -565,7 +720,7 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
           name: `${originalNode.name} Copy`,
         };
 
-        get().addNode(pageId, newNode, originalNode.parentId);
+        addNode(pageId, breakpointId, newNode, originalNode.parentId);
         return newNodeId;
       },
 
@@ -709,23 +864,58 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
         }),
 
       // 工具函数
-      getNode: (pageId, nodeId) => {
+      getNode: (pageId, breakpointId, nodeId) => {
         const { document } = get();
-        return document?.root.pages[pageId]?.nodes[nodeId] || null;
+        const breakpoint = document?.root.pages[pageId]?.nodes[breakpointId];
+        if (!breakpoint) return null;
+
+        const node =
+          nodeId == breakpointId
+            ? breakpoint.originalId
+              ? document?.root.pages[pageId]?.nodes[breakpoint.originalId]
+              : breakpoint
+            : document?.root.pages[pageId]?.nodes[nodeId];
+        if (!node) return null;
+
+        const newNodeId =
+          nodeId == breakpoint.originalId ? breakpointId : nodeId;
+        const newParentId =
+          node.parentId == breakpoint.originalId ? breakpointId : node.parentId;
+
+        if (breakpoint.overrides) {
+          const override = breakpoint.overrides[node.id];
+          if (override) {
+            return {
+              ...node,
+              ...override,
+              id: newNodeId,
+              parentId: newParentId,
+            };
+          }
+        }
+
+        if (node.id != newNodeId || node.parentId != newParentId) {
+          return {
+            ...node,
+            id: newNodeId,
+            parentId: newParentId,
+          };
+        }
+
+        return node;
       },
 
-      getNodePath: (pageId, nodeId) => {
-        const { document } = get();
+      getNodePath: (pageId, breakpointId, nodeId) => {
+        const { document, getNode } = get();
         if (!document?.root.pages[pageId]) return [];
 
         const path: string[] = [];
-        let currentNode = document.root.pages[pageId].nodes[nodeId];
+        let currentNode = getNode(pageId, breakpointId, nodeId);
 
         while (currentNode) {
           path.unshift(currentNode.id);
           if (currentNode.parentId) {
-            currentNode =
-              document.root.pages[pageId].nodes[currentNode.parentId];
+            currentNode = getNode(pageId, breakpointId, currentNode.parentId);
           } else {
             break;
           }
@@ -734,108 +924,158 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
         return path;
       },
 
-      getNodeChildren: (pageId, nodeId) => {
-        const { document } = get();
+      getNodeChildren: (pageId, breakpointId, nodeId) => {
+        const { document, getNode } = get();
         if (!document?.root.pages[pageId]) return [];
 
-        const node = document.root.pages[pageId].nodes[nodeId];
+        const node = getNode(pageId, breakpointId, nodeId);
         if (!node?.children) return [];
 
         return node.children
-          .map((id: string) => document.root.pages[pageId].nodes[id])
-          .filter(Boolean);
+          .map((id: string) => getNode(pageId, breakpointId, id))
+          .filter((node) => node !== null);
       },
 
-      getNodeParent: (pageId, nodeId) => {
-        const { document } = get();
+      getNodeParent: (pageId, breakpointId, nodeId) => {
+        const { document, getNode } = get();
         if (!document?.root.pages[pageId]) return null;
 
-        const node = document.root.pages[pageId].nodes[nodeId];
+        const node = getNode(pageId, breakpointId, nodeId);
         if (!node?.parentId) return null;
 
-        return document.root.pages[pageId].nodes[node.parentId] || null;
+        return getNode(pageId, breakpointId, node.parentId) || null;
+      },
+
+      getNodeScale: (pageId, breakpointId, nodeId, globalScale?) => {
+        const { getNode } = get();
+        var scale = 1;
+        var node = getNode(pageId, breakpointId, nodeId);
+        while (node) {
+          scale *= node.scale ?? 1;
+          node = getNode(pageId, breakpointId, node.parentId);
+        }
+        scale *= globalScale ?? 1;
+        return scale;
+      },
+
+      getNodeRotation: (pageId, breakpointId, nodeId) => {
+        const { getNode } = get();
+        var rotation = 0;
+        var node = getNode(pageId, breakpointId, nodeId);
+        while (node) {
+          rotation += node.rotation ?? 0;
+          node = getNode(pageId, breakpointId, node.parentId);
+        }
+        return rotation;
       },
 
       // 基于当前页面的便捷方法
-      addNodeToCurrentPage: (node, parentId) => {
+      addNodeToCurrentPage: (breakpointId, node, parentId) => {
         const { currentPageId, addNode } = get();
         if (!currentPageId) {
           console.warn("No current page selected");
           return;
         }
-        addNode(currentPageId, node, parentId);
+        addNode(currentPageId, breakpointId, node, parentId);
       },
 
-      removeNodeFromCurrentPage: (nodeId) => {
+      removeNodeFromCurrentPage: (breakpointId, nodeId) => {
         const { currentPageId, removeNode } = get();
         if (!currentPageId) {
           console.warn("No current page selected");
           return;
         }
-        removeNode(currentPageId, nodeId);
+        removeNode(currentPageId, breakpointId, nodeId);
       },
 
-      updateNodeInCurrentPage: (nodeId, updates) => {
+      updateNodeInCurrentPage: (breakpointId, nodeId, updates) => {
         const { currentPageId, updateNode } = get();
         if (!currentPageId) {
           console.warn("No current page selected");
           return;
         }
-        updateNode(currentPageId, nodeId, updates);
+        updateNode(currentPageId, breakpointId, nodeId, updates);
       },
 
-      moveNodeInCurrentPage: (nodeId, newParentId, index) => {
-        const { currentPageId, moveNode } = get();
+      updateNodeIndexInCurrentPage: (breakpointId, nodeId, index) => {
+        const { currentPageId, updateNodeIndex } = get();
         if (!currentPageId) {
           console.warn("No current page selected");
           return;
         }
-        moveNode(currentPageId, nodeId, newParentId, index);
+        updateNodeIndex(currentPageId, breakpointId, nodeId, index);
       },
 
-      duplicateNodeInCurrentPage: (nodeId) => {
+      // moveNodeInCurrentPage: (breakpointId, nodeId, newParentId, index) => {
+      //   const { currentPageId, moveNode } = get();
+      //   if (!currentPageId) {
+      //     console.warn("No current page selected");
+      //     return;
+      //   }
+      //   moveNode(currentPageId, breakpointId, nodeId, newParentId, index);
+      // },
+
+      duplicateNodeInCurrentPage: (breakpointId, nodeId) => {
         const { currentPageId, duplicateNode } = get();
         if (!currentPageId) {
           console.warn("No current page selected");
           return "";
         }
-        return duplicateNode(currentPageId, nodeId);
+        return duplicateNode(currentPageId, breakpointId, nodeId);
       },
 
-      getNodeFromCurrentPage: (nodeId) => {
+      getNodeFromCurrentPage: (breakpointId, nodeId) => {
         const { currentPageId, getNode } = get();
         if (!currentPageId) {
           console.warn("No current page selected");
           return null;
         }
-        return getNode(currentPageId, nodeId);
+        return getNode(currentPageId, breakpointId, nodeId);
       },
 
-      getNodePathFromCurrentPage: (nodeId) => {
+      getNodePathFromCurrentPage: (breakpointId, nodeId) => {
         const { currentPageId, getNodePath } = get();
         if (!currentPageId) {
           console.warn("No current page selected");
           return [];
         }
-        return getNodePath(currentPageId, nodeId);
+        return getNodePath(currentPageId, breakpointId, nodeId);
       },
 
-      getNodeChildrenFromCurrentPage: (nodeId) => {
+      getNodeChildrenFromCurrentPage: (breakpointId, nodeId) => {
         const { currentPageId, getNodeChildren } = get();
         if (!currentPageId) {
           console.warn("No current page selected");
           return [];
         }
-        return getNodeChildren(currentPageId, nodeId);
+        return getNodeChildren(currentPageId, breakpointId, nodeId);
       },
 
-      getNodeParentFromCurrentPage: (nodeId) => {
+      getNodeParentFromCurrentPage: (breakpointId, nodeId) => {
         const { currentPageId, getNodeParent } = get();
         if (!currentPageId) {
           console.warn("No current page selected");
           return null;
         }
-        return getNodeParent(currentPageId, nodeId);
+        return getNodeParent(currentPageId, breakpointId, nodeId);
+      },
+
+      getNodeScaleFromCurrentPage: (breakpointId, nodeId, globalScale?) => {
+        const { currentPageId, getNodeScale } = get();
+        if (!currentPageId) {
+          console.warn("No current page selected");
+          return 1;
+        }
+        return getNodeScale(currentPageId, breakpointId, nodeId, globalScale);
+      },
+
+      getNodeRotationFromCurrentPage: (breakpointId, nodeId) => {
+        const { currentPageId, getNodeRotation } = get();
+        if (!currentPageId) {
+          console.warn("No current page selected");
+          return 0;
+        }
+        return getNodeRotation(currentPageId, breakpointId, nodeId);
       },
 
       //   findNodesByType: (pageId, type) => {
