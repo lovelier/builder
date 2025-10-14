@@ -41,7 +41,7 @@ export default function MainSidebarPages({ cmdType }: { cmdType: string }) {
         </div> */}
         <SidebarInput placeholder="Type to search..." />
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="scrollbar-hide">
         <SidebarGroup>
           <SidebarGroupLabel>
             <div className="flex flex-row w-full justify-between items-center">
@@ -269,7 +269,7 @@ function RouteTreeItem({ item }: { item: ItemInstance<RouteNode> }) {
         </div>
 
         <div
-          className={cn("treeitem grow py-2 ml-1", {
+          className={cn("treeitem grow py-2 ml-1.75", {
             focused: item.isFocused(),
             expanded: item.isExpanded(),
             selected: item.isSelected(),

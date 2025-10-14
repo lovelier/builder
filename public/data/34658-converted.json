@@ -422,8 +422,8 @@
           "hWeBXtJ4C": {
             "type": "FRAME",
             "id": "hWeBXtJ4C",
-            "name": "Placeholder",
             "parentId": "hQEPyM0kb",
+            "name": "Placeholder",
             "left": null,
             "top": null,
             "right": null,
@@ -546,8 +546,8 @@
           "GvrEQuWl6": {
             "type": "FRAME",
             "id": "GvrEQuWl6",
-            "name": "Button",
             "parentId": "TZIjZ9HF4",
+            "name": "Button",
             "centerAnchorX": 0.5000000000000002,
             "centerAnchorY": 0.6333333333333335,
             "widthType": "fit-content",
@@ -618,8 +618,8 @@
           "hQEPyM0kb": {
             "type": "FRAME",
             "id": "hQEPyM0kb",
-            "name": "Header",
             "parentId": "wc1ysiOtG",
+            "name": "Header",
             "left": null,
             "top": 0,
             "right": null,
@@ -730,8 +730,8 @@
           "m8qIaECH4": {
             "type": "FRAME",
             "id": "m8qIaECH4",
-            "name": "Logo",
             "parentId": "ji1v0mm7c",
+            "name": "Logo",
             "left": null,
             "top": 295,
             "centerAnchorX": 0.5304182509505706,
@@ -777,8 +777,8 @@
           "ipaogJPRe": {
             "type": "FRAME",
             "id": "ipaogJPRe",
-            "name": "Logo",
             "parentId": "ji1v0mm7c",
+            "name": "Logo",
             "left": null,
             "top": 247,
             "centerAnchorX": 0.5304182509505706,
@@ -824,8 +824,8 @@
           "gyxHhcrTT": {
             "type": "FRAME",
             "id": "gyxHhcrTT",
-            "name": "Logo",
             "parentId": "ji1v0mm7c",
+            "name": "Logo",
             "left": null,
             "top": 190,
             "centerAnchorX": 0.5304182509505706,
@@ -873,8 +873,8 @@
           "KGyJ7C_dw": {
             "type": "FRAME",
             "id": "KGyJ7C_dw",
-            "name": "Logo",
             "parentId": "ji1v0mm7c",
+            "name": "Logo",
             "left": null,
             "top": null,
             "centerAnchorX": 0.5247148288973387,
@@ -920,8 +920,8 @@
           "sZws1NLgW": {
             "type": "FRAME",
             "id": "sZws1NLgW",
-            "name": "Logo",
             "parentId": "ji1v0mm7c",
+            "name": "Logo",
             "left": null,
             "top": null,
             "centerAnchorX": 0.5247148288973387,
@@ -988,8 +988,8 @@
           "fn8j8OF43": {
             "type": "FRAME",
             "id": "fn8j8OF43",
-            "name": "Logos",
             "parentId": "wc1ysiOtG",
+            "name": "Logos",
             "left": 0,
             "top": 0,
             "right": null,
@@ -1025,8 +1025,8 @@
           "QsNx_GxWX": {
             "type": "FRAME",
             "id": "QsNx_GxWX",
-            "name": "Image",
             "parentId": "M2nIsKrmk",
+            "name": "Image",
             "left": 0,
             "top": 0,
             "bottom": null,
@@ -1136,8 +1136,8 @@
           "aOwCXo5K1": {
             "type": "FRAME",
             "id": "aOwCXo5K1",
-            "name": "Button",
             "parentId": "fwT5_R0YF",
+            "name": "Button",
             "left": 0.5,
             "bottom": 0,
             "centerAnchorX": 0.2340425531914896,
@@ -1195,8 +1195,8 @@
           "fwT5_R0YF": {
             "type": "FRAME",
             "id": "fwT5_R0YF",
-            "name": "Content",
             "parentId": "M2nIsKrmk",
+            "name": "Content",
             "left": null,
             "top": 0,
             "right": 0,
@@ -1326,8 +1326,8 @@
           "EvtIUOoJ1": {
             "type": "FRAME",
             "id": "EvtIUOoJ1",
-            "name": "Button",
             "parentId": "yc_w3QrwW",
+            "name": "Button",
             "left": 0.5,
             "bottom": 0,
             "centerAnchorX": 0.2340425531914896,
@@ -1363,8 +1363,8 @@
           "yc_w3QrwW": {
             "type": "FRAME",
             "id": "yc_w3QrwW",
-            "name": "Content",
             "parentId": "efE2anPRc",
+            "name": "Content",
             "left": null,
             "top": null,
             "centerAnchorX": 0.2542955326460483,
@@ -1404,8 +1404,8 @@
           "B42hb6KJu": {
             "type": "FRAME",
             "id": "B42hb6KJu",
-            "name": "Image",
             "parentId": "efE2anPRc",
+            "name": "Image",
             "left": 0,
             "top": 0,
             "centerAnchorX": 0.8213058419243988,
@@ -1468,8 +1468,8 @@
           "Do1AnX7ZB": {
             "type": "FRAME",
             "id": "Do1AnX7ZB",
-            "name": "Features",
             "parentId": "WxzJr6GdX",
+            "name": "Features",
             "left": null,
             "centerAnchorX": 0.5000000000000002,
             "centerAnchorY": 0.5000000000000002,
@@ -1509,8 +1509,8 @@
           "WxzJr6GdX": {
             "type": "FRAME",
             "id": "WxzJr6GdX",
-            "name": "Features",
             "parentId": "wc1ysiOtG",
+            "name": "Features",
             "left": 0,
             "top": 0,
             "centerAnchorX": 0.5000000000000002,
@@ -1575,8 +1575,8 @@
           "Z4d94CON4": {
             "type": "FRAME",
             "id": "Z4d94CON4",
-            "name": "Button",
             "parentId": "rATFm_QmP",
+            "name": "Button",
             "left": 0.5,
             "bottom": 0,
             "centerAnchorX": 0.2340425531914896,
@@ -1612,8 +1612,8 @@
           "rATFm_QmP": {
             "type": "FRAME",
             "id": "rATFm_QmP",
-            "name": "Buttons",
             "parentId": "BnFBIJvZo",
+            "name": "Buttons",
             "left": null,
             "top": null,
             "right": 0,
@@ -1645,8 +1645,8 @@
           "BnFBIJvZo": {
             "type": "FRAME",
             "id": "BnFBIJvZo",
-            "name": "Wrapper",
             "parentId": "JwLGmdAxO",
+            "name": "Wrapper",
             "left": null,
             "top": null,
             "centerAnchorX": 0.5000000000000002,
@@ -1678,8 +1678,8 @@
           "JwLGmdAxO": {
             "type": "FRAME",
             "id": "JwLGmdAxO",
-            "name": "Pivot",
             "parentId": "wc1ysiOtG",
+            "name": "Pivot",
             "left": 0,
             "top": 0,
             "widthType": "relative",
@@ -1747,8 +1747,8 @@
           "hdg2OaKlU": {
             "type": "FRAME",
             "id": "hdg2OaKlU",
-            "name": "Column",
             "parentId": "h4YEMGeCP",
+            "name": "Column",
             "left": 0,
             "top": 0,
             "centerAnchorX": 0.5000000000000002,
@@ -1779,8 +1779,8 @@
           "h4YEMGeCP": {
             "type": "FRAME",
             "id": "h4YEMGeCP",
-            "name": "FAQ",
             "parentId": "wc1ysiOtG",
+            "name": "FAQ",
             "left": 0,
             "top": 0,
             "widthType": "relative",
@@ -1846,8 +1846,8 @@
           "yhvYIBDew": {
             "type": "FRAME",
             "id": "yhvYIBDew",
-            "name": "Column",
             "parentId": "EIFReHvHY",
+            "name": "Column",
             "centerAnchorX": 0.5000000000000002,
             "centerAnchorY": 0.6167315175097279,
             "heightType": "fit-content",
@@ -1876,8 +1876,8 @@
           "EIFReHvHY": {
             "type": "FRAME",
             "id": "EIFReHvHY",
-            "name": "FAQ",
             "parentId": "wc1ysiOtG",
+            "name": "FAQ",
             "widthType": "relative",
             "heightType": "fit-content",
             "width": 1,
@@ -2057,8 +2057,8 @@
           "wc1ysiOtG": {
             "type": "BREAKPOINT",
             "id": "wc1ysiOtG",
-            "name": "Desktop",
             "parentId": "yStK3noVF",
+            "name": "Desktop",
             "left": 4,
             "heightType": "fit-content",
             "width": 1200,
@@ -2103,6 +2103,7 @@
                 "stackDirection": "vertical"
               },
               "wc1ysiOtG": {
+                "name": "Phone",
                 "left": 1304,
                 "top": 0,
                 "right": null,
@@ -2141,6 +2142,7 @@
             "originalId": "wc1ysiOtG",
             "overrides": {
               "wc1ysiOtG": {
+                "name": "Tablet",
                 "left": 1794,
                 "top": 0,
                 "right": null,
@@ -2325,8 +2327,8 @@
           "w6YffeX_S": {
             "type": "BREAKPOINT",
             "id": "w6YffeX_S",
-            "name": "Desktop",
             "parentId": "ledftxBo3",
+            "name": "Desktop",
             "width": 1200,
             "height": 1080,
             "overflow": "clip",
@@ -2365,8 +2367,8 @@
           "v8V1hEpGb": {
             "type": "FRAME",
             "id": "v8V1hEpGb",
-            "name": "Item",
             "parentId": "YIRwZOsDo",
+            "name": "Item",
             "left": null,
             "top": null,
             "centerAnchorX": 0.04000000000000022,
@@ -2412,8 +2414,8 @@
           "EUxp1BsH5": {
             "type": "FRAME",
             "id": "EUxp1BsH5",
-            "name": "Item",
             "parentId": "YIRwZOsDo",
+            "name": "Item",
             "left": null,
             "top": null,
             "centerAnchorX": 0.04000000000000022,
@@ -2459,8 +2461,8 @@
           "AAXjX48vY": {
             "type": "FRAME",
             "id": "AAXjX48vY",
-            "name": "Item",
             "parentId": "YIRwZOsDo",
+            "name": "Item",
             "left": null,
             "top": null,
             "centerAnchorX": 0.04000000000000022,
@@ -2491,8 +2493,8 @@
           "YIRwZOsDo": {
             "type": "FRAME",
             "id": "YIRwZOsDo",
-            "name": "Menu",
             "parentId": "H4P3bAuYR",
+            "name": "Menu",
             "left": 14,
             "top": 14,
             "centerAnchorX": 0.0741666666666669,
@@ -2533,8 +2535,8 @@
           "H4P3bAuYR": {
             "type": "BREAKPOINT",
             "id": "H4P3bAuYR",
-            "name": "Desktop",
             "parentId": "RZo53tE7N",
+            "name": "Desktop",
             "width": 1200,
             "height": 1080,
             "overflow": "clip",
@@ -2704,8 +2706,8 @@
           "Y7zPyUv5q": {
             "type": "BREAKPOINT",
             "id": "Y7zPyUv5q",
-            "name": "Desktop",
             "parentId": "XPWLO1yyI",
+            "name": "Desktop",
             "width": 1200,
             "height": 1080,
             "overflow": "clip",
@@ -2729,8 +2731,8 @@
           "Jg1nubZ1m": {
             "type": "BREAKPOINT",
             "id": "Jg1nubZ1m",
-            "name": "Desktop",
             "parentId": "YVHBSllYS",
+            "name": "Desktop",
             "width": 1200,
             "height": 1080,
             "overflow": "clip",
@@ -2751,8 +2753,8 @@
           "icTcmpm6l": {
             "type": "BREAKPOINT",
             "id": "icTcmpm6l",
-            "name": "Desktop",
             "parentId": "h4nNgZqcM",
+            "name": "Desktop",
             "width": 1200,
             "height": 1080,
             "overflow": "clip",
@@ -2997,8 +2999,8 @@
           "hjSoRhv2K": {
             "type": "FRAME",
             "id": "hjSoRhv2K",
-            "name": "Stats",
             "parentId": "its_ueMdW",
+            "name": "Stats",
             "left": null,
             "top": null,
             "widthType": "relative",
@@ -3028,8 +3030,8 @@
           "its_ueMdW": {
             "type": "BREAKPOINT",
             "id": "its_ueMdW",
-            "name": "Desktop",
             "parentId": "vFyahe1Be",
+            "name": "Desktop",
             "aspectRatio": null,
             "width": 1200,
             "height": 1080,
@@ -3066,8 +3068,8 @@
           "ZcHrzL6nD": {
             "type": "BREAKPOINT",
             "id": "ZcHrzL6nD",
-            "name": "Desktop",
             "parentId": "d_Cw24r2q",
+            "name": "Desktop",
             "width": 1200,
             "height": 1080,
             "overflow": "clip",

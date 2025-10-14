@@ -20,7 +20,11 @@ import {
   BaseNodeProps,
 } from "../src/nodes/index";
 
-function convertNodeProps(node: BaseNodeProps, child: any): BaseNodeProps {
+function convertNodeProps(
+  node: BaseNodeProps & { name?: string },
+  child: any
+): BaseNodeProps & { name?: string } {
+  node.name = child.name;
   // position
   node.position = child.position;
   node.left = child.left;
@@ -212,7 +216,6 @@ function convertNodes(
     }
 
     node.id = child.id;
-    node.name = child.name;
     node.parentId = child.parentid;
     convertNodeProps(node, child);
 

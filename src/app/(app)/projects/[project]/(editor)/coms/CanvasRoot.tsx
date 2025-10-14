@@ -563,6 +563,10 @@ const BreakpointHeader: FunctionComponent<{
     hidden: state.moving || state.scaling || state.grabbing,
   }));
 
+  const breakpoint = useDocumentStore((state) =>
+    state.getNodeFromCurrentPage(nodeId, nodeId)
+  );
+
   if (store.hidden || ref.current == null) return null;
 
   const mini = store.scale > 1 / 0.25;
@@ -592,7 +596,7 @@ const BreakpointHeader: FunctionComponent<{
             lineHeight: `${height - gap * 2}px`,
           }}
         >
-          Desktop 1200
+          {breakpoint?.name} {breakpoint?.width}
         </div>
       </div>
     </header>
