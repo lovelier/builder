@@ -199,7 +199,7 @@ export default function MainSidebarComponents({
   cmdType: string;
 }) {
   return (
-    <Sidebar collapsible="none" className="hidden flex-1 md:flex">
+    <Sidebar collapsible="none" className="hidden flex-1 md:flex select-none">
       <SidebarHeader className="gap-3.5 border-b p-4">
         {/* <div className="flex w-full items-center justify-between">
             <div className="text-foreground text-base font-medium">{cmdType}</div>
@@ -210,7 +210,7 @@ export default function MainSidebarComponents({
           </div> */}
         <SidebarInput placeholder="Type to search..." />
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="scrollbar-hide">
         <SidebarGroup>
           {/* <SidebarGroupLabel>Components</SidebarGroupLabel> */}
           <SidebarGroupContent>
