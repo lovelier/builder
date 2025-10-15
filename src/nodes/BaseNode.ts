@@ -281,40 +281,6 @@ export interface ContainerProps {
   children?: string[];
 }
 
-export type BaseNodeProps = PositionProps &
-  StyleProps &
-  LayoutProps &
-  SizeProps &
-  TransformProps &
-  ContainerProps;
-// 基础节点接口
-export interface BaseNode extends BaseNodeProps {
-  id: string;
-  name: string;
-  type: string;
-  parentId: string;
-
-  // // 基础属性
-  // position: PositionProps;
-  // style: StyleProps;
-  // layout?: LayoutProps;
-  // transform?: TransformProps;
-
-  // // Framer增强属性
-  // animation?: AnimationProps;
-  // interaction?: InteractionProps;
-  // responsive?: ResponsiveProps;
-
-  // // 元数据
-  // metadata?: {
-  //   created?: number;
-  //   updated?: number;
-  //   version?: number;
-  //   tags?: string[];
-  //   description?: string;
-  // };
-}
-
 // // 描边类型
 // export interface Stroke {
 //   type:
@@ -424,4 +390,43 @@ export interface ConicGradient {
 export interface GradientColorStop {
   value?: string;
   position?: number;
+}
+
+export type BaseNodeProps = PositionProps &
+  StyleProps &
+  LayoutProps &
+  SizeProps &
+  TransformProps &
+  ContainerProps;
+// 基础节点接口
+export interface BaseNode extends BaseNodeProps {
+  id: string;
+  name: string;
+  type: string;
+  parentId: string;
+
+  // // 基础属性
+  // position: PositionProps;
+  // style: StyleProps;
+  // layout?: LayoutProps;
+  // transform?: TransformProps;
+
+  // // Framer增强属性
+  // animation?: AnimationProps;
+  // interaction?: InteractionProps;
+  // responsive?: ResponsiveProps;
+
+  // // 元数据
+  // metadata?: {
+  //   created?: number;
+  //   updated?: number;
+  //   version?: number;
+  //   tags?: string[];
+  //   description?: string;
+  // };
+}
+export interface BreakpointNode extends BaseNode {
+  type: "BREAKPOINT";
+  originalId?: string;
+  overrides?: Record<string, BaseNodeProps>;
 }

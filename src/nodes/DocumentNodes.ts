@@ -1,3 +1,4 @@
+import { AnyNode } from ".";
 import { BaseNode, BaseNodeProps } from "./BaseNode";
 // import {} from // ComponentSetDefinition,
 // // FlowStartingPoint,
@@ -6,7 +7,7 @@ import { BaseNode, BaseNodeProps } from "./BaseNode";
 
 // 前向声明，避免循环依赖
 // 实际的AnyNode类型在index.ts中定义
-type AnyNode = any;
+// type AnyNode = any;
 
 export interface DocumentNode {
   v: number;
@@ -50,10 +51,4 @@ export interface PageNode {
 
   children?: string[];
   nodes: Record<string, AnyNode>;
-}
-
-export interface BreakpointNode extends BaseNode {
-  type: "BREAKPOINT";
-  originalId?: string;
-  overrides?: Record<string, BaseNodeProps>;
 }

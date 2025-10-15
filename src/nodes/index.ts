@@ -92,13 +92,8 @@ import type {
 //   FormNode,
 //   CodeBlockNode,
 // } from "./DataNodes";
-import {
-  DocumentNode,
-  PageNode,
-  RootNode,
-  BreakpointNode,
-  RouteNode,
-} from "./DocumentNodes";
+import { DocumentNode, PageNode, RootNode, RouteNode } from "./DocumentNodes";
+import { BreakpointNode } from "./BaseNode";
 
 // 所有节点类型的联合类型
 export type AnyNode =

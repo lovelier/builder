@@ -78,9 +78,10 @@ function NodeTree({
   pageId: string;
   breakpoints: string[];
 }) {
-  const [getNode, getNodeParent] = useDocumentStore((state) => [
+  const [getNode, getNodeParent, moveNode] = useDocumentStore((state) => [
     state.getNodeFromCurrentPage,
     state.getNodeParentFromCurrentPage,
+    state.moveNodeInCurrentPage,
   ]);
   const [setSelectedNodeId, selectedNodeId, selectedBreakpointId] =
     useStudioStore((state) => [
@@ -183,26 +184,51 @@ function NodeTree({
       const node = items[0].getItemData();
       return node.parentId !== pageId;
     },
-    // onDrop: (items, target) => {
-    //   // console.log(
-    //   //   `Dropped ${items.map((item) =>
-    //   //     item.getId()
-    //   //   )} on ${target.item.getId()}, ${JSON.stringify(target)}`
-    //   // );
+    onDrop: (items, target) => {
+      console.log("drop", items, target);
+      if (items.length > 0) {
+        const item = items[0];
+        const targetItem = target.item;
+        const [draggedBreakpointId, draggedNodeId] = item.getId().split("::");
+        const [targetBreakpointId, targetNodeId] = targetItem
+          .getId()
+          .split("::");
+        if (draggedBreakpointId === targetBreakpointId) {
+          // 安全获取 childIndex
+          const insertionIndex =
+            "insertionIndex" in target
+              ? target.insertionIndex
+              : target.item.getChildren().length;
 
-    //   if (items.length > 0) {
-    //     const draggedRouteId = items[0].getId();
-    //     const targetParentId = target.item.getId();
+          // console.log(
+          //   "moveNode",
+          //   draggedBreakpointId,
+          //   draggedNodeId,
+          //   targetNodeId,
+          //   insertionIndex
+          // );
 
-    //     // 安全获取 childIndex
-    //     const childIndex =
-    //       "childIndex" in target
-    //         ? target.childIndex
-    //         : target.item.getChildren().length;
+          moveNode(
+            draggedBreakpointId,
+            draggedNodeId,
+            targetNodeId,
+            insertionIndex
+          );
 
-    //     moveRoute(draggedRouteId, targetParentId, childIndex);
-    //   }
-    // },
+          // tree.rebuildTree();
+        }
+        // const draggedRouteId = items[0].getId();
+        // const targetParentId = target.item.getId();
+
+        // // 安全获取 childIndex
+        // const childIndex =
+        //   "childIndex" in target
+        //     ? target.childIndex
+        //     : target.item.getChildren().length;
+
+        // moveRoute(draggedRouteId, targetParentId, childIndex);
+      }
+    },
     canDrop: (items, target) => {
       if (items.length !== 1) return false;
       const [breakpointId] = items[0].getId().split("::");
@@ -300,7 +326,6 @@ const nodeItemDraggingStyle = {
 // 将CSS属性对象转换为CSS文本
 const cssObjectToText = (cssObj: CSSProperties): string => {
   return Object.entries(cssObj)
-    .filter(([_, value]) => value !== "")
     .map(([key, value]) => `${key}: ${value}`)
     .join("; ");
 };
@@ -378,12 +403,13 @@ function NodeTreeItem({
         className={cn(
           "flex flex-row justify-between items-center",
           " text-[#666666] dark:text-[#999999]",
+          item.isSelected() && "bg-[var(--tree-item-selected-background)]",
           !visible
             ? item.isSelected()
               ? "text-[var(--tree-item-hidden-selected-text)] dark:text-[var(--tree-item-hidden-selected-text)]"
               : "text-[var(--tree-item-hidden-text)] dark:text-[var(--tree-item-hidden-text)]"
             : item.isSelected() &&
-                "text-[var(--tree-item-selected-text)] dark:text-[var(--tree-item-selected-text-dark)] bg-[var(--tree-item-selected-background)]"
+                "text-[var(--tree-item-selected-text)] dark:text-[var(--tree-item-selected-text-dark)]"
         )}
         style={
           {
@@ -428,7 +454,7 @@ function NodeTreeItem({
 
         <div
           className={cn(
-            "grow pt-2.5 pb-2 ml-1.75 text-xs truncate text-left leading-4",
+            "grow pt-2 pb-1.5 ml-1.75 text-xs truncate text-left leading-4",
             {
               focused: item.isFocused(),
               expanded: item.isExpanded(),

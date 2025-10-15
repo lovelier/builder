@@ -7,7 +7,13 @@ import { devtools } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 import { shallow } from "zustand/shallow";
 import { createWithEqualityFn as create } from "zustand/traditional";
-import { AnyNode, DocumentNode, PageNode, RouteNode } from "@/nodes";
+import {
+  AnyNode,
+  BreakpointNode,
+  DocumentNode,
+  PageNode,
+  RouteNode,
+} from "@/nodes";
 
 // 文档状态接口
 interface DocumentState {
@@ -80,13 +86,13 @@ interface DocumentActions {
     nodeId: string,
     index: number
   ) => void;
-  // moveNode: (
-  //   pageId: string,
-  //   breakpointId: string,
-  //   nodeId: string,
-  //   newParentId: string,
-  //   index?: number
-  // ) => void;
+  moveNode: (
+    pageId: string,
+    breakpointId: string,
+    nodeId: string,
+    newParentId: string,
+    index: number
+  ) => void;
   duplicateNode: (
     pageId: string,
     breakpointId: string,
@@ -158,12 +164,12 @@ interface DocumentActions {
     nodeId: string,
     index: number
   ) => void;
-  // moveNodeInCurrentPage: (
-  //   breakpointId: string,
-  //   nodeId: string,
-  //   newParentId: string,
-  //   index?: number
-  // ) => void;
+  moveNodeInCurrentPage: (
+    breakpointId: string,
+    nodeId: string,
+    newParentId: string,
+    index: number
+  ) => void;
   duplicateNodeInCurrentPage: (breakpointId: string, nodeId: string) => string;
   getNodeFromCurrentPage: (
     breakpointId: string,
@@ -538,8 +544,8 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
 
       removeNode: (pageId, breakpointId, nodeId) =>
         set((state) => {
-          if (state.document?.root.pages[pageId]) {
-            const page = state.document.root.pages[pageId];
+          const page = state.document?.root.pages[pageId];
+          if (page) {
             const node = page.nodes[nodeId];
 
             if (node) {
@@ -579,10 +585,25 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
           }
         }),
 
+      // updateNodes: (pageId, breakpointId, nodes, updates) =>
+      //   set((state) => {
+      //     if (state.document?.root.pages[pageId]) {
+      //       const page = state.document.root.pages[pageId];
+      //       nodes.forEach((nodeId: string) => {
+      //         const node = page.nodes[nodeId];
+      //         if (node) {
+      //           Object.assign(node, updates);
+      //     const breakpoint =
+      //       state.document?.root.pages[pageId]?.nodes[breakpointId];
+      //     if (!breakpoint) return;
+      //     nodes.forEach((nodeId: string) => updateNode(pageId, breakpointId, nodeId, updates));
+      //   })
+      // },
+
       updateNode: (pageId, breakpointId, nodeId, updates) =>
         set((state) => {
-          const breakpoint =
-            state.document?.root.pages[pageId]?.nodes[breakpointId];
+          const page = state.document?.root.pages[pageId];
+          const breakpoint = page?.nodes[breakpointId] as BreakpointNode;
           if (!breakpoint) return;
           if (breakpoint.originalId) {
             const newNodeId =
@@ -591,14 +612,12 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
             if (override) {
               Object.assign(override, updates);
             } else {
+              if (!breakpoint.overrides) breakpoint.overrides = {};
               breakpoint.overrides[newNodeId] = updates;
             }
           } else {
-            if (state.document?.root.pages[pageId]?.nodes[nodeId]) {
-              Object.assign(
-                state.document.root.pages[pageId].nodes[nodeId],
-                updates
-              );
+            if (page?.nodes[nodeId]) {
+              Object.assign(page.nodes[nodeId], updates);
             }
           }
         }),
@@ -665,48 +684,86 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
         });
       },
 
-      // moveNode: (pageId, breakpointId, nodeId, newParentId, index) =>
-      //   set((state) => {
-      //     if (state.document?.root.pages[pageId]) {
-      //       const page = state.document.root.pages[pageId];
-      //       const node = page.nodes[nodeId];
+      moveNode: (pageId, breakpointId, nodeId, newParentId, index) =>
+        set((state) => {
+          const page = state.document?.root.pages[pageId];
+          const breakpoint = page?.nodes[breakpointId] as BreakpointNode;
+          if (!breakpoint) return;
 
-      //       if (node) {
-      //         // 从原父节点中移除
-      //         if (node.parentId && page.nodes[node.parentId]) {
-      //           const oldParent = page.nodes[node.parentId];
-      //           if (oldParent.children) {
-      //             const oldIndex = oldParent.children.indexOf(nodeId);
-      //             if (oldIndex > -1) oldParent.children.splice(oldIndex, 1);
-      //           }
-      //         } else {
-      //           if (page.children) {
-      //             const oldIndex = page.children.indexOf(nodeId);
-      //             if (oldIndex > -1) page.children.splice(oldIndex, 1);
-      //           }
-      //         }
+          const originalBreakpoint = breakpoint.originalId
+            ? page?.nodes[breakpoint.originalId]
+            : breakpoint;
+          if (!originalBreakpoint) return;
 
-      //         // 添加到新父节点
-      //         node.parentId = newParentId;
-      //         if (newParentId && page.nodes[newParentId]) {
-      //           const newParent = page.nodes[newParentId];
-      //           if (!newParent.children) newParent.children = [];
-      //           if (index !== undefined) {
-      //             newParent.children.splice(index, 0, nodeId);
-      //           } else {
-      //             newParent.children.push(nodeId);
-      //           }
-      //         } else {
-      //           if (!page.children) page.children = [];
-      //           if (index !== undefined) {
-      //             page.children.splice(index, 0, nodeId);
-      //           } else {
-      //             page.children.push(nodeId);
-      //           }
-      //         }
-      //       }
-      //     }
-      //   }),
+          const node = page?.nodes[nodeId];
+          if (!node) return;
+
+          const oldParent =
+            node.parentId == breakpointId
+              ? originalBreakpoint
+              : page?.nodes[node.parentId];
+          if (!oldParent) return;
+
+          const newParent =
+            newParentId == breakpointId
+              ? originalBreakpoint
+              : page?.nodes[newParentId];
+          if (!newParent) return;
+
+          // 相同父节点，直接更新索引
+          if (oldParent.id === newParent.id) {
+            const oldOverride = breakpoint.overrides?.[oldParent.id];
+            const children = (
+              oldOverride?.children ? oldOverride?.children : oldParent.children
+            )?.filter((id) => id !== nodeId);
+            children?.splice(index, 0, nodeId);
+            if (breakpoint.id != originalBreakpoint.id) {
+              if (oldOverride) {
+                oldOverride.children = children;
+              } else {
+                if (!breakpoint.overrides) breakpoint.overrides = {};
+                breakpoint.overrides[oldParent.id] = { children };
+              }
+            } else {
+              oldParent.children = children;
+            }
+          } else {
+            node.parentId = newParentId;
+
+            oldParent.children = oldParent.children?.filter(
+              (id) => id !== nodeId
+            );
+            if (newParent.children) {
+              newParent.children.splice(index, 0, nodeId);
+            } else {
+              newParent.children = [nodeId];
+            }
+            // 更新 override
+            page.children?.forEach((id) => {
+              if (id != originalBreakpoint.id) {
+                console.log("id", id);
+                const breakpoint = page.nodes[id] as BreakpointNode;
+                if (breakpoint) {
+                  const oldOverride = breakpoint.overrides?.[oldParent.id];
+                  if (oldOverride && oldOverride.children) {
+                    const children = oldParent.children?.filter(
+                      (id) => id !== nodeId
+                    );
+                    if ((children?.length ?? 0) > 0) {
+                      oldOverride.children = children;
+                    } else {
+                      delete oldOverride.children;
+                    }
+                  }
+                  const newOverride = breakpoint.overrides?.[newParent.id];
+                  if (newOverride && newOverride.children) {
+                    newOverride.children.splice(index, 0, nodeId);
+                  }
+                }
+              }
+            });
+          }
+        }),
 
       duplicateNode: (pageId, breakpointId, nodeId) => {
         const { document, addNode } = get();
@@ -866,7 +923,9 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
       // 工具函数
       getNode: (pageId, breakpointId, nodeId) => {
         const { document } = get();
-        const breakpoint = document?.root.pages[pageId]?.nodes[breakpointId];
+        const breakpoint = document?.root.pages[pageId]?.nodes[
+          breakpointId
+        ] as BreakpointNode;
         if (!breakpoint) return null;
 
         const node =
@@ -1006,14 +1065,14 @@ const useDocumentStore = create<DocumentState & DocumentActions>()(
         updateNodeIndex(currentPageId, breakpointId, nodeId, index);
       },
 
-      // moveNodeInCurrentPage: (breakpointId, nodeId, newParentId, index) => {
-      //   const { currentPageId, moveNode } = get();
-      //   if (!currentPageId) {
-      //     console.warn("No current page selected");
-      //     return;
-      //   }
-      //   moveNode(currentPageId, breakpointId, nodeId, newParentId, index);
-      // },
+      moveNodeInCurrentPage: (breakpointId, nodeId, newParentId, index) => {
+        const { currentPageId, moveNode } = get();
+        if (!currentPageId) {
+          console.warn("No current page selected");
+          return;
+        }
+        moveNode(currentPageId, breakpointId, nodeId, newParentId, index);
+      },
 
       duplicateNodeInCurrentPage: (breakpointId, nodeId) => {
         const { currentPageId, duplicateNode } = get();
