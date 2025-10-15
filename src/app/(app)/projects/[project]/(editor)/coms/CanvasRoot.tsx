@@ -511,7 +511,7 @@ const NodeView: FunctionComponent<{
     state.getNodeFromCurrentPage(breakpointId, nodeId)
   );
 
-  if (node == null) return null;
+  if (node == null || node.visible == false) return null;
 
   if (isGrabbing) {
     // console.log("grabbing", node);

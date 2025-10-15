@@ -32,6 +32,7 @@ import {
   IconText,
   IconVStack,
 } from "@/components/icons";
+import { AnyNode } from "@/nodes";
 
 export default function MainSidebarLayers({ cmdType }: { cmdType: string }) {
   // const [setCurrentPage, moveRoute, currentPageId] = useDocumentStore(
@@ -129,7 +130,7 @@ function NodeTree({
   //   return result;
   // }, [selectedNodeId, selectedBreakpointId]);
 
-  const tree = useTree<[string, string]>({
+  const tree = useTree<AnyNode>({
     state: {
       selectedItems,
       expandedItems,
@@ -160,9 +161,7 @@ function NodeTree({
     },
     rootItemId: pageId,
     getItemName: (item) => {
-      const [breakpointId, nodeId] = item.getItemData();
-      // console.log("getItemName", breakpointId, nodeId);
-      const node = getNode(breakpointId, nodeId);
+      const node = item.getItemData();
       if (node) {
         if (node.name) return node.name;
         if (node.type === "TEXT") return htmlToText(node.html ?? "");
@@ -175,15 +174,14 @@ function NodeTree({
       return "";
     },
     isItemFolder: (item) => {
-      const [breakpointId, nodeId] = item.getItemData();
-      const node = getNode(breakpointId, nodeId);
+      const node = item.getItemData();
       return (node?.children?.length ?? 0) > 0;
     },
     canReorder: true,
     canDrag: (items) => {
       if (items.length !== 1) return false;
-      const [breakpointId, nodeId] = items[0].getItemData();
-      return nodeId !== breakpointId;
+      const node = items[0].getItemData();
+      return node.parentId !== pageId;
     },
     // onDrop: (items, target) => {
     //   // console.log(
@@ -207,8 +205,8 @@ function NodeTree({
     // },
     canDrop: (items, target) => {
       if (items.length !== 1) return false;
-      const [breakpointId, nodeId] = items[0].getItemData();
-      const [targetBreakpointId, targetNodeId] = target.item.getItemData();
+      const [breakpointId] = items[0].getId().split("::");
+      const [targetBreakpointId] = target.item.getId().split("::");
       return targetBreakpointId === breakpointId;
     },
 
@@ -216,7 +214,11 @@ function NodeTree({
     dataLoader: {
       getItem: (itemId) => {
         const [breakpointId, nodeId] = itemId.split("::");
-        return [breakpointId, nodeId ?? breakpointId];
+        const node = getNode(breakpointId, nodeId ?? breakpointId);
+        if (!node) {
+          throw new Error(`Node with id ${itemId} not found`);
+        }
+        return node;
       },
       getChildren: (itemId) => {
         if (itemId === pageId) return momorizedBreakpoints;
@@ -251,7 +253,7 @@ function NodeTree({
           .getRootItem()
           ?.getChildren()
           .map((item) => (
-            <NodeTreeItem key={item.getId()} item={item} />
+            <NodeTreeItem key={item.getId()} item={item} visible={true} />
           ))}
       </ul>
       <div
@@ -264,9 +266,17 @@ function NodeTree({
   );
 }
 
-function NodeTreeItem({ item }: { item: ItemInstance<[string, string]> }) {
+function NodeTreeItem({
+  item,
+  visible,
+}: {
+  item: ItemInstance<AnyNode>;
+  visible: boolean;
+}) {
   const setHoveredNodeId = useStudioStore((state) => state.setHoveredNodeId);
-  const [breakpointId, nodeId] = item.getItemData();
+  const node = item.getItemData();
+  const [breakpointId] = item.getId().split("::");
+  const nodeId = node.id;
   const enableDrag = breakpointId !== nodeId;
   const { onDragStart, ...itemProps } = enableDrag
     ? item.getProps()
@@ -287,13 +297,13 @@ function NodeTreeItem({ item }: { item: ItemInstance<[string, string]> }) {
       {...itemProps}
       onDragStart={(e) => {
         e.stopPropagation();
-        // 开始拖拽时，折叠当前元素
-        if (item.isExpanded()) {
-          item.collapse();
-        }
+        // // 开始拖拽时，折叠当前元素
+        // if (item.isExpanded()) {
+        //   item.collapse();
+        // }
 
         // 获取内部文字元素，避免背景色遮挡
-        const currentTarget = e.currentTarget.firstElementChild as HTMLElement;
+        const currentTarget = e.currentTarget as HTMLElement;
         if (currentTarget) {
           // 解决拖拽时，dragImage背景问题
           currentTarget.style.opacity = "0.99";
@@ -332,7 +342,11 @@ function NodeTreeItem({ item }: { item: ItemInstance<[string, string]> }) {
           "flex flex-row justify-between items-center",
           " text-[#666666] dark:text-[#999999]",
           item.isSelected() &&
-            "text-[#ffffff] dark:text-[#ffffff] bg-[#0099ff] dark:bg-[#0099ff]"
+            "text-[#ffffff] dark:text-[#ffffff] bg-[#0099ff] dark:bg-[#0099ff]",
+          !visible &&
+            (item.isSelected()
+              ? "text-[rgb(255_255_255)]/50 dark:text-[rgb(255_255_255)]/50"
+              : "text-[rgb(187_187_187)]/50 dark:text-[rgb(187_187_187)]/50")
         )}
         onClick={() => {
           // 单选模式：直接设置选中的项目，替换当前选择
@@ -360,11 +374,13 @@ function NodeTreeItem({ item }: { item: ItemInstance<[string, string]> }) {
         <div
           className="size-3"
           style={{
-            color: item.isSelected()
-              ? "white"
-              : item.isFolder()
-                ? "#0099ff"
-                : "#999999",
+            color: !visible
+              ? "rgba(187, 187, 187, 0.5)"
+              : item.isSelected()
+                ? "white"
+                : item.isFolder()
+                  ? "#0099ff"
+                  : "#999999",
           }}
         >
           {/* {item.isFolder() ? (
@@ -372,7 +388,7 @@ function NodeTreeItem({ item }: { item: ItemInstance<[string, string]> }) {
           ) : (
             <FileIcon className="w-full h-full" />
           )} */}
-          <NodeIcon breakpointId={breakpointId} nodeId={nodeId} />
+          <NodeIcon node={node} />
           {/* <Image
             src="/icons/icon-frame.svg"
             alt="frame"
@@ -403,7 +419,11 @@ function NodeTreeItem({ item }: { item: ItemInstance<[string, string]> }) {
         <div className="flex flex-col gap-0">
           <ul role="group">
             {item.getChildren().map((child) => (
-              <NodeTreeItem key={child.getId()} item={child} />
+              <NodeTreeItem
+                key={child.getId()}
+                item={child}
+                visible={visible && child.getItemData().visible !== false}
+              />
             ))}
           </ul>
         </div>
@@ -414,18 +434,17 @@ function NodeTreeItem({ item }: { item: ItemInstance<[string, string]> }) {
 
 const NodeIcon = memo(
   ({
-    breakpointId,
-    nodeId,
-    // isSelected,
+    node,
   }: {
-    breakpointId: string;
-    nodeId: string;
-    // isSelected: boolean;
+    node: Pick<
+      AnyNode,
+      "type" | "layout" | "stackDirection" | "fillEnabled" | "fill"
+    >;
   }) => {
-    const [getNode] = useDocumentStore((state) => [
-      state.getNodeFromCurrentPage,
-    ]);
-    const node = getNode(breakpointId, nodeId);
+    // const [getNode] = useDocumentStore((state) => [
+    //   state.getNodeFromCurrentPage,
+    // ]);
+    // const node = getNode(breakpointId, nodeId);
 
     if (node?.type === "TEXT") {
       return <IconText />;
