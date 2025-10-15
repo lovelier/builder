@@ -8,7 +8,7 @@ import {
   SidebarInput,
   SidebarMenu,
 } from "@/components/ui/sidebar";
-import { cn } from "@/lib/utils";
+import { cn, htmlToText } from "@/lib/utils";
 import useDocumentStore from "@/store/document";
 import useStudioStore from "@/store/studio";
 import {
@@ -22,15 +22,16 @@ import {
 import { useTree } from "@headless-tree/react";
 import { ChevronDownIcon, FileIcon, FolderIcon } from "lucide-react";
 import { memo, useEffect, useMemo, useState } from "react";
-import Image from "next/image";
 
-import IconFrame from "../../../../../../public/icons/icon-frame.svg";
-import IconText from "../../../../../../public/icons/icon-text.svg";
-import IconHStack from "../../../../../../public/icons/icon-hstack.svg";
-import IconVStack from "../../../../../../public/icons/icon-vstack.svg";
-import IconImage from "../../../../../../public/icons/icon-image.svg";
-import IconGrid from "../../../../../../public/icons/icon-grid.svg";
-import IconComponent from "../../../../../../public/icons/icon-component.svg";
+import {
+  IconComponent,
+  IconFrame,
+  IconGrid,
+  IconHStack,
+  IconImage,
+  IconText,
+  IconVStack,
+} from "@/components/icons";
 
 export default function MainSidebarLayers({ cmdType }: { cmdType: string }) {
   // const [setCurrentPage, moveRoute, currentPageId] = useDocumentStore(
@@ -449,14 +450,3 @@ const NodeIcon = memo(
     return <IconFrame />;
   }
 );
-
-let tempDiv: HTMLDivElement | null = null;
-function htmlToText(html: string): string {
-  if (!html) return "";
-
-  if (!tempDiv) {
-    tempDiv = document.createElement("div");
-  }
-  tempDiv.innerHTML = html;
-  return tempDiv.textContent || tempDiv.innerText || "";
-}
