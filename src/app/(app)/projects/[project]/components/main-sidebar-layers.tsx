@@ -262,6 +262,14 @@ function NodeTree({
         }}
         className="dragline h-[1px] bg-blue-400"
       />
+      <style>
+        {`
+        .treeitem_dragging, .treeitem_dragging * {
+          background-color: transparent;
+          cursor: grabbing;
+        }
+        `}
+      </style>
     </div>
   );
 }
@@ -288,7 +296,7 @@ function NodeTreeItem({
       aria-selected={item.isSelected()}
       aria-expanded={item.isExpanded()}
       className={cn(
-        "flex flex-col justify-between items-stretch rounded-md overflow-hidden border-1 border-transparent",
+        "treeitem flex flex-col justify-between items-stretch rounded-md overflow-hidden border-1 border-transparent",
         item.isSelected() &&
           "bg-[rgb(0_153_255)]/10 dark:bg-[rgb(0_153_255)]/10",
         item.isDragTarget() && "border-blue-400"
@@ -297,19 +305,17 @@ function NodeTreeItem({
       {...itemProps}
       onDragStart={(e) => {
         e.stopPropagation();
-        // // 开始拖拽时，折叠当前元素
-        // if (item.isExpanded()) {
-        //   item.collapse();
-        // }
 
         // 获取内部文字元素，避免背景色遮挡
         const currentTarget = e.currentTarget as HTMLElement;
         if (currentTarget) {
           // 解决拖拽时，dragImage背景问题
           currentTarget.style.opacity = "0.99";
+          currentTarget.classList.add("treeitem_dragging");
           setTimeout(() => {
             if (currentTarget) {
               currentTarget.style.opacity = "1";
+              currentTarget.classList.remove("treeitem_dragging");
             }
           }, 0);
 
@@ -383,25 +389,12 @@ function NodeTreeItem({
                   : "#999999",
           }}
         >
-          {/* {item.isFolder() ? (
-            <IconFrame className="w-full h-full" />
-          ) : (
-            <FileIcon className="w-full h-full" />
-          )} */}
           <NodeIcon node={node} />
-          {/* <Image
-            src="/icons/icon-frame.svg"
-            alt="frame"
-            width={12}
-            height={12}
-            className="text-white"
-            style={{ color: "white" }}
-          /> */}
         </div>
 
         <div
           className={cn(
-            "treeitem grow pt-2.5 pb-2 ml-1.75 text-xs truncate text-left leading-4",
+            "grow pt-2.5 pb-2 ml-1.75 text-xs truncate text-left leading-4",
             {
               focused: item.isFocused(),
               expanded: item.isExpanded(),
@@ -441,11 +434,6 @@ const NodeIcon = memo(
       "type" | "layout" | "stackDirection" | "fillEnabled" | "fill"
     >;
   }) => {
-    // const [getNode] = useDocumentStore((state) => [
-    //   state.getNodeFromCurrentPage,
-    // ]);
-    // const node = getNode(breakpointId, nodeId);
-
     if (node?.type === "TEXT") {
       return <IconText />;
     } else if (node?.layout === "stack") {
