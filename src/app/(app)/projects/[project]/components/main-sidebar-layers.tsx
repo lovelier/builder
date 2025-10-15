@@ -21,7 +21,7 @@ import {
 } from "@headless-tree/core";
 import { useTree } from "@headless-tree/react";
 import { ChevronDownIcon, FileIcon, FolderIcon } from "lucide-react";
-import { memo, useEffect, useMemo, useState } from "react";
+import { CSSProperties, memo, useEffect, useMemo, useState } from "react";
 
 import {
   IconComponent,
@@ -274,6 +274,40 @@ function NodeTree({
   );
 }
 
+const nodeItemStyle = {
+  "--tree-item-group-selected-background": "rgba(0,153,255,0.1)",
+  "--tree-item-selected-text": "#ffffff",
+  "--tree-item-selected-text-dark": "#ffffff",
+  "--tree-item-selected-background": "#0099ff",
+  "--tree-item-hidden-text": "rgba(187,187,187,0.5)",
+  "--tree-item-hidden-selected-text": "rgba(255,255,255,0.5)",
+  "--tree-item-icon-hidden": "rgba(187,187,187,0.5)",
+  "--tree-item-icon-selected": "#ffffff",
+} as CSSProperties;
+
+const nodeItemDraggingStyle = {
+  opacity: "0.99", // 解决拖拽时，dragImage背景问题
+  "--tree-item-group-selected-background": "transparent",
+  "--tree-item-selected-text": "#666666",
+  "--tree-item-selected-text-dark": "#999999",
+  "--tree-item-selected-background": "transparent",
+  "--tree-item-hidden-text": "rgba(187,187,187,0.5)",
+  "--tree-item-hidden-selected-text": "rgba(187,187,187,0.5)",
+  "--tree-item-icon-hidden": "rgba(187,187,187,0.5)",
+  "--tree-item-icon-selected": "initial", // 忽略选中，使用默认图标
+} as CSSProperties;
+
+// 将CSS属性对象转换为CSS文本
+const cssObjectToText = (cssObj: CSSProperties): string => {
+  return Object.entries(cssObj)
+    .filter(([_, value]) => value !== "")
+    .map(([key, value]) => `${key}: ${value}`)
+    .join("; ");
+};
+
+const nodeItemStyleText = cssObjectToText(nodeItemStyle);
+const nodeItemDraggingStyleText = cssObjectToText(nodeItemDraggingStyle);
+
 function NodeTreeItem({
   item,
   visible,
@@ -293,14 +327,14 @@ function NodeTreeItem({
   return (
     <li
       key={item.getId()}
-      aria-selected={item.isSelected()}
-      aria-expanded={item.isExpanded()}
+      // aria-selected={item.isSelected()}
+      // aria-expanded={item.isExpanded()}
       className={cn(
         "treeitem flex flex-col justify-between items-stretch rounded-md overflow-hidden border-1 border-transparent",
-        item.isSelected() &&
-          "bg-[rgb(0_153_255)]/10 dark:bg-[rgb(0_153_255)]/10",
+        item.isSelected() && "bg-[var(--tree-item-group-selected-background)]",
         item.isDragTarget() && "border-blue-400"
       )}
+      style={nodeItemStyle}
       // 响应拖拽事件
       {...itemProps}
       onDragStart={(e) => {
@@ -309,13 +343,10 @@ function NodeTreeItem({
         // 获取内部文字元素，避免背景色遮挡
         const currentTarget = e.currentTarget as HTMLElement;
         if (currentTarget) {
-          // 解决拖拽时，dragImage背景问题
-          currentTarget.style.opacity = "0.99";
-          currentTarget.classList.add("treeitem_dragging");
+          currentTarget.style.cssText = nodeItemDraggingStyleText;
           setTimeout(() => {
             if (currentTarget) {
-              currentTarget.style.opacity = "1";
-              currentTarget.classList.remove("treeitem_dragging");
+              currentTarget.style.cssText = nodeItemStyleText;
             }
           }, 0);
 
@@ -347,20 +378,25 @@ function NodeTreeItem({
         className={cn(
           "flex flex-row justify-between items-center",
           " text-[#666666] dark:text-[#999999]",
-          item.isSelected() &&
-            "text-[#ffffff] dark:text-[#ffffff] bg-[#0099ff] dark:bg-[#0099ff]",
-          !visible &&
-            (item.isSelected()
-              ? "text-[rgb(255_255_255)]/50 dark:text-[rgb(255_255_255)]/50"
-              : "text-[rgb(187_187_187)]/50 dark:text-[rgb(187_187_187)]/50")
+          !visible
+            ? item.isSelected()
+              ? "text-[var(--tree-item-hidden-selected-text)] dark:text-[var(--tree-item-hidden-selected-text)]"
+              : "text-[var(--tree-item-hidden-text)] dark:text-[var(--tree-item-hidden-text)]"
+            : item.isSelected() &&
+                "text-[var(--tree-item-selected-text)] dark:text-[var(--tree-item-selected-text-dark)] bg-[var(--tree-item-selected-background)]"
         )}
+        style={
+          {
+            // 设置默认图标颜色，避免拖拽时，图标颜色变化
+            "--tree-item-icon": item.isFolder() ? "#0099ff" : "#999999",
+          } as CSSProperties
+        }
         onClick={() => {
           // 单选模式：直接设置选中的项目，替换当前选择
           item.getTree().setSelectedItems([item.getId()]);
         }}
       >
         <button
-          // {...item.getProps()}
           onClick={(e) => (item.isExpanded() ? item.collapse() : item.expand())}
           draggable={false}
           className="flex"
@@ -381,12 +417,10 @@ function NodeTreeItem({
           className="size-3"
           style={{
             color: !visible
-              ? "rgba(187, 187, 187, 0.5)"
+              ? "var(--tree-item-icon-hidden)"
               : item.isSelected()
-                ? "white"
-                : item.isFolder()
-                  ? "#0099ff"
-                  : "#999999",
+                ? "var(--tree-item-icon-selected, var(--tree-item-icon))"
+                : "var(--tree-item-icon)",
           }}
         >
           <NodeIcon node={node} />
