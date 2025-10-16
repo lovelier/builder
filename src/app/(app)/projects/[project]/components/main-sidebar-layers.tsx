@@ -305,7 +305,7 @@ const nodeItemStyle = {
   "--tree-item-selected-text": "#ffffff",
   "--tree-item-selected-text-dark": "#ffffff",
   "--tree-item-selected-background": "#0099ff",
-  "--tree-item-hidden-text": "rgba(187,187,187,0.5)",
+  "--tree-item-hidden-text": "rgba(102,102,102,0.8)",
   "--tree-item-hidden-selected-text": "rgba(255,255,255,0.5)",
   "--tree-item-icon-hidden": "rgba(187,187,187,0.5)",
   "--tree-item-icon-selected": "#ffffff",
@@ -317,8 +317,8 @@ const nodeItemDraggingStyle = {
   "--tree-item-selected-text": "#666666",
   "--tree-item-selected-text-dark": "#999999",
   "--tree-item-selected-background": "transparent",
-  "--tree-item-hidden-text": "rgba(187,187,187,0.5)",
-  "--tree-item-hidden-selected-text": "rgba(187,187,187,0.5)",
+  "--tree-item-hidden-text": "rgba(102,102,102,0.8)",
+  "--tree-item-hidden-selected-text": "rgba(102,102,102,0.8)",
   "--tree-item-icon-hidden": "rgba(187,187,187,0.5)",
   "--tree-item-icon-selected": "initial", // 忽略选中，使用默认图标
 } as CSSProperties;
