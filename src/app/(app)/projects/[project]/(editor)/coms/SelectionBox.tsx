@@ -765,7 +765,7 @@ const SelectionHandleView: FunctionComponent<{
       event.stopPropagation();
       const dir: String = args[0];
 
-      console.log("drag", "delta", args);
+      // console.log("drag", "delta", args, nodeRect, first, active);
       if (first) {
         var center = {
           x: nodeRect.x + nodeRect.width * 0.5,
@@ -831,11 +831,11 @@ const SelectionHandleView: FunctionComponent<{
         );
 
         var newWidth =
-          (node.widthType ?? 0) == 0 && dir != "t" && dir != "b"
+          (node.widthType ?? "fixed") == "fixed" && dir != "t" && dir != "b"
             ? Math.abs(newBottomRightPoint.x - newTopLeftPoint.x)
             : undefined;
         var newHeight =
-          (node.heightType ?? 0) == 0 && dir != "l" && dir != "r"
+          (node.heightType ?? "fixed") == "fixed" && dir != "l" && dir != "r"
             ? Math.abs(newBottomRightPoint.y - newTopLeftPoint.y)
             : undefined;
 
@@ -858,7 +858,7 @@ const SelectionHandleView: FunctionComponent<{
         //   dy = -dy;
         // }
         // var newWidth =
-        //   (node.widthType ?? 0) == 0 && ht != 5 && ht != 8
+        //   (node.widthType ?? "fixed") == "fixed" && ht != 5 && ht != 8
         //     ? node.width! - dx / globalScale
         //     : undefined;
         // var newHeight =
@@ -867,10 +867,10 @@ const SelectionHandleView: FunctionComponent<{
         //     : undefined;
         if (node.aspectRatio) {
           if (newWidth) {
-            if (node.heightType ?? 0 == 0)
+            if (node.heightType ?? "fixed" == "fixed")
               newHeight = newWidth / node.aspectRatio;
           } else if (newHeight) {
-            if ((node.widthType ?? 0) == 0)
+            if ((node.widthType ?? "fixed") == "fixed")
               newWidth = newHeight * node.aspectRatio;
           }
         }
@@ -887,8 +887,8 @@ const SelectionHandleView: FunctionComponent<{
         // );
 
         updateNode(breakpointId, node.id, {
-          width: newWidth,
-          height: newHeight,
+          ...(newWidth !== undefined && { width: newWidth }),
+          ...(newHeight !== undefined && { height: newHeight }),
         });
       }
 
