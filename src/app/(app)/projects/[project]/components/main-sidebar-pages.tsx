@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 import { IconFile, IconPlus } from "@tabler/icons-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronDownIcon, FileIcon, FolderIcon } from "lucide-react";
 import {
   hotkeysCoreFeature,
@@ -25,6 +25,7 @@ import {
 import { useTree } from "@headless-tree/react";
 import useDocumentStore from "@/store/document";
 import { RouteNode } from "@/nodes";
+import { IconRouteFile, IconRouteFolder } from "@/components/icons";
 
 export default function MainSidebarPages({ cmdType }: { cmdType: string }) {
   const routes = useDocumentStore((state) => state.document?.root.routes);
@@ -293,6 +294,14 @@ function RouteTreeItem({ item }: { item: ItemInstance<RouteNode> }) {
     </li>
   );
 }
+
+const RouteIcon = memo(({ item }: { item: ItemInstance<RouteNode> }) => {
+  if (item.isFolder()) {
+    return <IconRouteFolder />;
+  } else {
+    return <IconRouteFile />;
+  }
+});
 
 // interface TreeItem {
 //   id: string;

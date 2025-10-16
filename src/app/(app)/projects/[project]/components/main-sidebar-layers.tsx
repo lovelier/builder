@@ -24,13 +24,13 @@ import { ChevronDownIcon, FileIcon, FolderIcon } from "lucide-react";
 import { CSSProperties, memo, useEffect, useMemo, useState } from "react";
 
 import {
-  IconComponent,
-  IconFrame,
-  IconGrid,
-  IconHStack,
-  IconImage,
-  IconText,
-  IconVStack,
+  IconNodeComponent,
+  IconNodeFrame,
+  IconNodeGrid,
+  IconNodeHStack,
+  IconNodeImage,
+  IconNodeText,
+  IconNodeVStack,
 } from "@/components/icons";
 import { AnyNode } from "@/nodes";
 
@@ -495,25 +495,25 @@ const NodeIcon = memo(
     >;
   }) => {
     if (node?.type === "TEXT") {
-      return <IconText />;
+      return <IconNodeText />;
     } else if (node?.layout === "stack") {
       return node?.stackDirection === "horizontal" ? (
-        <IconHStack />
+        <IconNodeHStack />
       ) : (
-        <IconVStack />
+        <IconNodeVStack />
       );
     } else if (node?.layout === "grid") {
-      return <IconGrid />;
+      return <IconNodeGrid />;
     } else if (
       node?.fillEnabled !== false &&
       node?.fill?.fillType === "image"
     ) {
-      return <IconImage />;
+      return <IconNodeImage />;
     } else if (node?.type === "FRAME") {
-      return <IconFrame />;
+      return <IconNodeFrame />;
       // } else if (node?.type === "COMPONENT") {
       //   return <IconComponent />;
     }
-    return <IconFrame />;
+    return <IconNodeFrame />;
   }
 );
