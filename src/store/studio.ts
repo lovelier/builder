@@ -2,6 +2,7 @@ import { shallow } from "zustand/shallow";
 import { createWithEqualityFn as create } from "zustand/traditional";
 import { devtools } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
+import useDocumentStore from "./document";
 
 interface State {
   // hovered?: FrameNode;
@@ -27,6 +28,7 @@ interface Actions {
   // setHovered: (node: FrameNode | undefined) => void;
   // setSelected: (node: FrameNode | undefined) => void;
   // setCaptured: (node: FrameNode | undefined) => void;
+  reset: () => void;
   setHoveredNodeId: (breakpointId: string, nodeId: string) => void;
   setSelectedNodeId: (breakpointId: string, nodeId: string) => void;
   setCapturedNodeId: (breakpointId: string, nodeId: string) => void;
@@ -59,7 +61,7 @@ const initialState: State = {
 
 const useStudioStore = create<State & Actions>()(
   devtools(
-    immer((set) => ({
+    immer((set, get) => ({
       ...initialState,
       // setHovered: (node) =>
       //   set((state) => {
@@ -76,6 +78,19 @@ const useStudioStore = create<State & Actions>()(
       //     // state.captured = node;
       //     state.capturedNodeId = node?.id ?? "";
       //   }),
+
+      reset: () =>
+        set((state) => {
+          state.hoveredNodeId = "";
+          state.hoveredBreakpointId = "";
+          state.selectedNodeId = "";
+          state.selectedBreakpointId = "";
+          state.capturedNodeId = "";
+          state.capturedBreakpointId = "";
+          state.moving = false;
+          state.scaling = false;
+          state.grabbing = false;
+        }),
       setHoveredNodeId: (breakpointId, nodeId) =>
         set((state) => {
           state.hoveredNodeId = nodeId;
@@ -124,6 +139,15 @@ const useStudioStore = create<State & Actions>()(
     }
   ),
   shallow
+);
+
+// 监听document store的currentPageId变化，自动重置studio状态
+useDocumentStore.subscribe(
+  (state) => state.currentPageId,
+  (currentPageId) => {
+    // 重置studio store状态
+    useStudioStore.getState().reset();
+  }
 );
 
 export default useStudioStore;

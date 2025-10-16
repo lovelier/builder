@@ -567,10 +567,15 @@ const BreakpointHeader: FunctionComponent<{
     state.getNodeFromCurrentPage(nodeId, nodeId)
   );
 
-  if (store.hidden || ref.current == null) return null;
+  const [element, setElement] = useState<HTMLDivElement | null>(null);
+  useEffect(() => {
+    setElement(ref.current);
+  }, [ref.current]);
+
+  if (store.hidden || element == null) return null;
 
   const mini = store.scale > 1 / 0.25;
-  const rect = ref.current.getBoundingClientRect();
+  const rect = element.getBoundingClientRect();
   const height = mini ? 18 : 38;
   const gap = mini ? 3 : 10;
   const radius = mini ? 5 : 10;

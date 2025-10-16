@@ -8,7 +8,7 @@ import {
   SidebarInput,
   SidebarMenu,
 } from "@/components/ui/sidebar";
-import { cn, htmlToText } from "@/lib/utils";
+import { cn, cssToText, htmlToText } from "@/lib/utils";
 import useDocumentStore from "@/store/document";
 import useStudioStore from "@/store/studio";
 import {
@@ -301,37 +301,30 @@ function NodeTree({
 }
 
 const nodeItemStyle = {
-  "--tree-item-group-selected-background": "rgba(0,153,255,0.1)",
-  "--tree-item-selected-text": "#ffffff",
-  "--tree-item-selected-text-dark": "#ffffff",
-  "--tree-item-selected-background": "#0099ff",
-  "--tree-item-hidden-text": "rgba(102,102,102,0.8)",
-  "--tree-item-hidden-selected-text": "rgba(255,255,255,0.5)",
+  "--tree-item-group-background-selected": "rgba(0,153,255,0.1)",
+  "--tree-item-text-selected": "#ffffff",
+  "--tree-item-text-selected-dark": "#ffffff",
+  "--tree-item-background-selected": "#0099ff",
+  "--tree-item-text-hidden": "rgba(102,102,102,0.8)",
+  "--tree-item-text-hidden-selected": "rgba(255,255,255,0.5)",
   "--tree-item-icon-hidden": "rgba(187,187,187,0.5)",
   "--tree-item-icon-selected": "#ffffff",
 } as CSSProperties;
 
 const nodeItemDraggingStyle = {
   opacity: "0.99", // 解决拖拽时，dragImage背景问题
-  "--tree-item-group-selected-background": "transparent",
-  "--tree-item-selected-text": "#666666",
-  "--tree-item-selected-text-dark": "#999999",
-  "--tree-item-selected-background": "transparent",
-  "--tree-item-hidden-text": "rgba(102,102,102,0.8)",
-  "--tree-item-hidden-selected-text": "rgba(102,102,102,0.8)",
+  "--tree-item-group-background-selected": "transparent",
+  "--tree-item-text-selected": "#666666",
+  "--tree-item-text-selected-dark": "#999999",
+  "--tree-item-background-selected": "transparent",
+  "--tree-item-text-hidden": "rgba(102,102,102,0.8)",
+  "--tree-item-text-hidden-selected": "rgba(102,102,102,0.8)",
   "--tree-item-icon-hidden": "rgba(187,187,187,0.5)",
   "--tree-item-icon-selected": "initial", // 忽略选中，使用默认图标
 } as CSSProperties;
 
-// 将CSS属性对象转换为CSS文本
-const cssObjectToText = (cssObj: CSSProperties): string => {
-  return Object.entries(cssObj)
-    .map(([key, value]) => `${key}: ${value}`)
-    .join("; ");
-};
-
-const nodeItemStyleText = cssObjectToText(nodeItemStyle);
-const nodeItemDraggingStyleText = cssObjectToText(nodeItemDraggingStyle);
+const nodeItemStyleText = cssToText(nodeItemStyle);
+const nodeItemDraggingStyleText = cssToText(nodeItemDraggingStyle);
 
 function NodeTreeItem({
   item,
@@ -356,7 +349,7 @@ function NodeTreeItem({
       // aria-expanded={item.isExpanded()}
       className={cn(
         "treeitem flex flex-col justify-between items-stretch rounded-md overflow-hidden border-1 border-transparent",
-        item.isSelected() && "bg-[var(--tree-item-group-selected-background)]",
+        item.isSelected() && "bg-[var(--tree-item-group-background-selected)]",
         item.isDragTarget() && "border-blue-400"
       )}
       style={nodeItemStyle}
@@ -403,13 +396,13 @@ function NodeTreeItem({
         className={cn(
           "flex flex-row justify-between items-center",
           " text-[#666666] dark:text-[#999999]",
-          item.isSelected() && "bg-[var(--tree-item-selected-background)]",
+          item.isSelected() && "bg-[var(--tree-item-background-selected)]",
           !visible
             ? item.isSelected()
-              ? "text-[var(--tree-item-hidden-selected-text)] dark:text-[var(--tree-item-hidden-selected-text)]"
-              : "text-[var(--tree-item-hidden-text)] dark:text-[var(--tree-item-hidden-text)]"
+              ? "text-[var(--tree-item-text-hidden-selected)] dark:text-[var(--tree-item-text-hidden-selected)]"
+              : "text-[var(--tree-item-text-hidden)] dark:text-[var(--tree-item-text-hidden)]"
             : item.isSelected() &&
-                "text-[var(--tree-item-selected-text)] dark:text-[var(--tree-item-selected-text-dark)]"
+                "text-[var(--tree-item-text-selected)] dark:text-[var(--tree-item-text-selected-dark)]"
         )}
         style={
           {

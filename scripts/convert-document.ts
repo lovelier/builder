@@ -249,7 +249,8 @@ function convertPageNode(node: any): PageNode {
 
 function convertRouteNodes(
   nodes: any[],
-  routes: RouteNode[],
+  children: string[],
+  routes: Record<string, RouteNode>,
   pages: Record<string, PageNode>
 ) {
   for (const node of nodes) {
@@ -261,11 +262,13 @@ function convertRouteNodes(
       pageId: node.webPageId,
       isFolder: false,
     };
-    routes.push(result);
+    routes[node.id] = result;
+    children.push(node.id);
     if (node.children !== undefined) {
       result.isFolder = true;
       if (node.children.length > 0) {
-        convertRouteNodes(node.children, routes, pages);
+        result.children = [];
+        convertRouteNodes(node.children, result.children, routes, pages);
       }
     }
   }
@@ -275,7 +278,7 @@ function convertRouteNodes(
 export function convertDocumentNode(_docNode: any): DocumentNode {
   // 转换 children 为 pages 结构
   const pages: Record<string, PageNode> = {};
-  const routes: RouteNode[] = [];
+  const routes: Record<string, RouteNode> = {};
 
   if (_docNode.root.children && Array.isArray(_docNode.root.children)) {
     // 将 children 数组转换为页面结构
@@ -287,51 +290,44 @@ export function convertDocumentNode(_docNode: any): DocumentNode {
       }
     }
 
+    const rootRoute: RouteNode = {
+      id: "routeSegmentRoot",
+      name: "Root Segment",
+      segment: "",
+      isFolder: true,
+      children: [] as string[],
+    };
+    routes[rootRoute.id] = rootRoute;
+
     const homePageNode = pages[_docNode.root.homePageNodeId];
     if (homePageNode) {
-      routes.push({
-        id: "home",
+      routes[homePageNode.id] = {
+        id: homePageNode.id,
         name: "Home",
-        parentId: "routeSegmentRoot",
+        parentId: rootRoute.id,
         segment: "",
         pageId: homePageNode.id,
         isFolder: false,
-      });
+        isHome: true,
+      };
+      rootRoute.children!.push(homePageNode.id);
     }
 
     // routes
     for (const child of _docNode.root.children) {
       if (child.__class === "RouteSegmentRootNode") {
-        convertRouteNodes(child.children, routes, pages);
+        convertRouteNodes(child.children, rootRoute.children!, routes, pages);
       }
     }
-
-    // const defaultPageId = "default-page";
-    // const nodes: Record<string, AnyNode> = {};
-
-    // _docNode.root.children.forEach((child: any, index: number) => {
-    //   // 如果 child 有 id，使用它；否则生成一个
-    //   const nodeId = child.id || `node-${index}`;
-    //   nodes[nodeId] = child;
-    // });
-
-    // // 创建默认页面
-    // pages[defaultPageId] = {
-    //   id: defaultPageId,
-    //   name: "Default Page",
-    //   parentId: _docNode.root.id,
-    //   children: _docNode.root.children.map(
-    //     (child: any) =>
-    //       child.id || `node-${_docNode.root.children.indexOf(child)}`
-    //   ),
-    //   nodes: nodes,
-    // };
   }
+
+  console.log(routes);
 
   const rootNode = {
     id: _docNode.root.id,
     homePageId: _docNode.root.homePageNodeId,
     thumbnailNodeId: _docNode.root.thumbnailNodeId,
+    rootRouteId: "routeSegmentRoot",
     routes: routes,
     pages: pages,
   } as RootNode;

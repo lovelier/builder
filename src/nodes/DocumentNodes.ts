@@ -25,18 +25,26 @@ export interface RootNode {
   homePageId: string;
   thumbnailNodeId: string;
 
-  routes: RouteNode[];
+  // routes: {
+  //   children: string[];
+  //   first: RouteNode;
+  //   items: Record<string, RouteNode>;
+  // };
+  rootRouteId: string;
+  routes: Record<string, RouteNode>;
   pages: Record<string, PageNode>;
 }
 
 export interface RouteNode {
   id: string;
   name: string;
-  parentId: string;
+  parentId?: string;
   segment: string;
-  pageId: string;
+  pageId?: string;
   isFolder: boolean;
-  // children?: RouteNode[];
+  isHome?: boolean;
+  isVariant?: boolean;
+  children?: string[];
 }
 
 // 页面节点 (来自Framer)

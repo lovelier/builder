@@ -10,9 +10,16 @@ import {
   SidebarInput,
   SidebarMenu,
 } from "@/components/ui/sidebar";
-import { cn } from "@/lib/utils";
+import { cn, cssToText } from "@/lib/utils";
 import { IconFile, IconPlus } from "@tabler/icons-react";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import {
+  CSSProperties,
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { ChevronDownIcon, FileIcon, FolderIcon } from "lucide-react";
 import {
   hotkeysCoreFeature,
@@ -20,15 +27,21 @@ import {
   selectionFeature,
   syncDataLoaderFeature,
   dragAndDropFeature,
-  keyboardDragAndDropFeature,
+  // keyboardDragAndDropFeature,
 } from "@headless-tree/core";
 import { useTree } from "@headless-tree/react";
 import useDocumentStore from "@/store/document";
 import { RouteNode } from "@/nodes";
-import { IconRouteFile, IconRouteFolder } from "@/components/icons";
+import {
+  IconRouteFile,
+  IconRouteFolder,
+  IconRouteHome,
+} from "@/components/icons";
 
 export default function MainSidebarPages({ cmdType }: { cmdType: string }) {
-  const routes = useDocumentStore((state) => state.document?.root.routes);
+  const rootRouteId = useDocumentStore(
+    (state) => state.document?.root.rootRouteId
+  );
 
   return (
     <Sidebar collapsible="none" className="hidden flex-1 md:flex select-none">
@@ -51,7 +64,7 @@ export default function MainSidebarPages({ cmdType }: { cmdType: string }) {
             </div>
           </SidebarGroupLabel>
           <SidebarGroupContent>
-            {routes && <RouteTree routes={routes} />}
+            {rootRouteId && <RouteTree rootRouteId={rootRouteId} />}
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
@@ -59,28 +72,31 @@ export default function MainSidebarPages({ cmdType }: { cmdType: string }) {
   );
 }
 
-function RouteTree({ routes }: { routes: RouteNode[] }) {
-  const [setCurrentPage, moveRoute, currentPageId] = useDocumentStore(
-    (state) => [state.setCurrentPage, state.moveRoute, state.currentPageId]
-  );
+function RouteTree({ rootRouteId }: { rootRouteId: string }) {
+  const [
+    currentPageId,
+    setCurrentPage,
+    moveRoute,
+    getRoute,
+    getRouteByPageId,
+    getRoutePath,
+  ] = useDocumentStore((state) => [
+    state.currentPageId,
+    state.setCurrentPage,
+    state.moveRoute,
+    state.getRoute,
+    state.getRouteByPageId,
+    state.getRoutePath,
+  ]);
 
   const [selectedItems, setSelectedItems] = useState<string[]>([
-    routes.find((route) => route.pageId === currentPageId)?.id || "",
+    getRouteByPageId(currentPageId || "")?.id || "",
   ]);
 
   const expandedItems = useMemo(() => {
     if (selectedItems.length === 0) return [];
-    const result = [];
-    const items = [...selectedItems];
-    for (const item of items) {
-      const route = routes.find((route) => route.id === item);
-      if (route) {
-        result.push(route.id);
-        items.push(route.parentId);
-      }
-    }
-    return result;
-  }, [routes]);
+    return getRoutePath(selectedItems[0]).map((route) => route.id);
+  }, []);
 
   const tree = useTree<RouteNode>({
     state: {
@@ -93,55 +109,47 @@ function RouteTree({ routes }: { routes: RouteNode[] }) {
       const singleItem =
         currentItems.length > 0 ? [currentItems[currentItems.length - 1]] : [];
       setSelectedItems(singleItem);
-      setCurrentPage(
-        routes.find((route) => route.id === singleItem[0])?.pageId || ""
-      );
+      setCurrentPage(getRoute(singleItem[0])?.pageId || "");
     },
     initialState: {
       selectedItems,
       expandedItems,
     },
-    rootItemId: "routeSegmentRoot",
+    rootItemId: rootRouteId,
     getItemName: (item) =>
       item.getItemData().segment || item.getItemData().name,
-    isItemFolder: (item) => item.getItemData().isFolder,
+    isItemFolder: (item) => !item.getItemData().pageId,
     canReorder: true,
-    canDrag: (items) => items.length === 1 && items[0].getItemName() !== "Home",
+    canDrag: (items) => items.length === 1 && !items[0].getItemData().isHome,
     onDrop: (items, target) => {
-      // console.log(
-      //   `Dropped ${items.map((item) =>
-      //     item.getId()
-      //   )} on ${target.item.getId()}, ${JSON.stringify(target)}`
-      // );
-
       if (items.length > 0) {
         const draggedRouteId = items[0].getId();
         const targetParentId = target.item.getId();
 
-        // 安全获取 childIndex
-        const childIndex =
-          "childIndex" in target
-            ? target.childIndex
-            : target.item.getChildren().length;
+        // 安全获取 insertionIndex
+        const insertionIndex =
+          "insertionIndex" in target
+            ? target.insertionIndex
+            : (target.item.getItemData().children?.length ?? 0);
 
-        moveRoute(draggedRouteId, targetParentId, childIndex);
+        moveRoute(draggedRouteId, targetParentId, insertionIndex);
+
+        // 修复连续移动节点导致insertionIndex不正确的问题
+        tree.rebuildTree();
       }
     },
-    canDrop: (_, target) => target.item.isFolder(),
+    canDrop: (_, target) => !target.item.getItemData().isHome,
 
     // canDropForeignDragObject: (_, target) => target.item.isFolder(),
     dataLoader: {
       getItem: (itemId) => {
-        var route = routes?.find((route) => route.id === itemId);
-        if (route === undefined) {
+        var route = getRoute(itemId);
+        if (!route) {
           throw new Error(`Route with id ${itemId} not found`);
         }
         return route;
       },
-      getChildren: (itemId) =>
-        routes
-          ?.filter((route) => route.parentId === itemId)
-          .map((route) => route.id) || [],
+      getChildren: (itemId) => getRoute(itemId)?.children ?? [],
     },
     indent: 20,
     features: [
@@ -149,18 +157,18 @@ function RouteTree({ routes }: { routes: RouteNode[] }) {
       selectionFeature,
       hotkeysCoreFeature,
       dragAndDropFeature,
-      keyboardDragAndDropFeature,
+      // keyboardDragAndDropFeature,
     ],
   });
 
-  useEffect(() => {
-    tree.rebuildTree();
-  }, [routes]);
+  // useEffect(() => {
+  //   tree.rebuildTree();
+  // }, [rootRouteId]);
 
   return (
     <div
       {...tree.getContainerProps()}
-      className="tree px-2 flex w-full flex-col gap-0"
+      className="tree flex w-full flex-col gap-0"
     >
       <ul role="group" {...tree.getContainerProps()} className="tree">
         {tree
@@ -180,8 +188,30 @@ function RouteTree({ routes }: { routes: RouteNode[] }) {
   );
 }
 
+const routeItemStyle = {
+  "--tree-item-group-background-selected": "#f3f3f3",
+  "--tree-item-group-background-selected-dark": "#2b2b2b",
+  "--tree-item-text-selected": "#000000",
+  "--tree-item-text-selected-dark": "#ffffff",
+  "--tree-item-icon-selected": "#222222",
+  "--tree-item-icon-selected-dark": "#ffffff",
+} as CSSProperties;
+
+const routeItemDraggingStyle = {
+  opacity: "0.99", // 解决拖拽时，dragImage背景问题
+  "--tree-item-group-background-selected": "transparent",
+  "--tree-item-group-background-selected-dark": "transparent",
+  "--tree-item-text-selected": "#666666",
+  "--tree-item-text-selected-dark": "#999999",
+  "--tree-item-icon-selected": "#999999", // 忽略选中，使用默认图标
+  "--tree-item-icon-selected-dark": "#999999", // 忽略选中，使用默认图标
+} as CSSProperties;
+
+const routeItemStyleText = cssToText(routeItemStyle);
+const routeItemDraggingStyleText = cssToText(routeItemDraggingStyle);
+
 function RouteTreeItem({ item }: { item: ItemInstance<RouteNode> }) {
-  const isHome = item.getItemName() === "Home";
+  const isHome = item.getItemData().isHome == true;
   const { onDragStart, ...itemProps } = isHome
     ? { draggable: false }
     : item.getProps();
@@ -193,9 +223,11 @@ function RouteTreeItem({ item }: { item: ItemInstance<RouteNode> }) {
       aria-expanded={item.isExpanded()}
       className={cn(
         "flex flex-col justify-between items-stretch rounded-md overflow-hidden border-1 border-transparent",
-        item.isSelected() && "bg-[#f3f3f3] dark:bg-[#2b2b2b]",
+        item.isSelected() &&
+          "bg-[var(--tree-item-group-background-selected)] dark:bg-[var(--tree-item-group-background-selected-dark)]",
         item.isDragTarget() && "border-blue-400"
       )}
+      style={routeItemStyle}
       // 响应拖拽事件
       {...itemProps}
       onDragStart={(e) => {
@@ -206,13 +238,13 @@ function RouteTreeItem({ item }: { item: ItemInstance<RouteNode> }) {
         }
 
         // 获取内部文字元素，避免背景色遮挡
-        const currentTarget = e.currentTarget.firstElementChild as HTMLElement;
+        const currentTarget = e.currentTarget as HTMLElement;
         if (currentTarget) {
           // 解决拖拽时，dragImage背景问题
-          currentTarget.style.opacity = "0.99";
+          currentTarget.style.cssText = routeItemDraggingStyleText;
           setTimeout(() => {
             if (currentTarget) {
-              currentTarget.style.opacity = "1";
+              currentTarget.style.cssText = routeItemStyleText;
             }
           }, 0);
 
@@ -236,7 +268,8 @@ function RouteTreeItem({ item }: { item: ItemInstance<RouteNode> }) {
         className={cn(
           "flex flex-row justify-between items-center",
           " text-[#666666] dark:text-[#999999]",
-          item.isSelected() && "text-[#000000] dark:text-[#ffffff]"
+          item.isSelected() &&
+            "text-[var(--tree-item-text-selected)] dark:text-[var(--tree-item-text-selected-dark)]"
         )}
         onClick={() => {
           // 单选模式：直接设置选中的项目，替换当前选择
@@ -261,16 +294,22 @@ function RouteTreeItem({ item }: { item: ItemInstance<RouteNode> }) {
             )}
           </div>
         </button>
-        <div className="size-3 shrink-0">
-          {item.isFolder() ? (
-            <FolderIcon className="w-full h-full" />
-          ) : (
-            <FileIcon className="w-full h-full" />
+
+        {/* 图标 */}
+        <div
+          className={cn(
+            "size-3 shrink-0",
+            " text-[#999999] dark:text-[#999999]",
+            item.isSelected() &&
+              "text-[var(--tree-item-icon-selected)] dark:text-[var(--tree-item-icon-selected-dark)]"
           )}
+        >
+          <RouteIcon isFolder={item.isFolder()} isHome={isHome} />
         </div>
 
+        {/* 文字 */}
         <div
-          className={cn("treeitem grow py-2 ml-1.75", {
+          className={cn("treeitem grow py-1.5 ml-1.75", {
             focused: item.isFocused(),
             expanded: item.isExpanded(),
             selected: item.isSelected(),
@@ -295,13 +334,17 @@ function RouteTreeItem({ item }: { item: ItemInstance<RouteNode> }) {
   );
 }
 
-const RouteIcon = memo(({ item }: { item: ItemInstance<RouteNode> }) => {
-  if (item.isFolder()) {
-    return <IconRouteFolder />;
-  } else {
-    return <IconRouteFile />;
+const RouteIcon = memo(
+  ({ isFolder, isHome }: { isFolder: boolean; isHome: boolean }) => {
+    if (isHome) {
+      return <IconRouteHome />;
+    } else if (isFolder) {
+      return <IconRouteFolder />;
+    } else {
+      return <IconRouteFile />;
+    }
   }
-});
+);
 
 // interface TreeItem {
 //   id: string;

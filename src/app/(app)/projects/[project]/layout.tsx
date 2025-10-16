@@ -9,6 +9,7 @@ import useDocumentStore from "@/store/document";
 
 import data from "../../../../../public/data/34658-converted.json";
 import { DocumentNode } from "@/nodes";
+import useStudioStore from "@/store/studio";
 
 export default function ProjectLayout({
   children,
@@ -18,6 +19,10 @@ export default function ProjectLayout({
   const [loadDocument, currentPageId, setCurrentPage] = useDocumentStore(
     (state) => [state.loadDocument, state.currentPageId, state.setCurrentPage]
   );
+
+  const [setSelectedNodeId] = useStudioStore((state) => [
+    state.setSelectedNodeId,
+  ]);
 
   useEffect(() => {
     var doc = data as unknown as DocumentNode;
@@ -36,6 +41,7 @@ export default function ProjectLayout({
       url.searchParams.set("page", currentPageId);
       window.history.replaceState({}, "", url.toString());
     }
+    // setSelectedNodeId("", "");
   }, [currentPageId]);
 
   return (

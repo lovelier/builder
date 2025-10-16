@@ -26,16 +26,32 @@
     "id": "sn7IXw6X9",
     "homePageId": "yStK3noVF",
     "thumbnailNodeId": "wc1ysiOtG",
-    "routes": [
-      {
-        "id": "home",
+    "rootRouteId": "routeSegmentRoot",
+    "routes": {
+      "routeSegmentRoot": {
+        "id": "routeSegmentRoot",
+        "name": "Root Segment",
+        "segment": "",
+        "isFolder": true,
+        "children": [
+          "yStK3noVF",
+          "kt8WzRiiX",
+          "fDBxoFq1y",
+          "Y8XZhRgBu",
+          "xkjvEP0i4",
+          "HoPQh5JeX"
+        ]
+      },
+      "yStK3noVF": {
+        "id": "yStK3noVF",
         "name": "Home",
         "parentId": "routeSegmentRoot",
         "segment": "",
         "pageId": "yStK3noVF",
-        "isFolder": false
+        "isFolder": false,
+        "isHome": true
       },
-      {
+      "kt8WzRiiX": {
         "id": "kt8WzRiiX",
         "name": "Page",
         "parentId": "routeSegmentRoot",
@@ -43,13 +59,13 @@
         "pageId": "YVHBSllYS",
         "isFolder": false
       },
-      {
+      "fDBxoFq1y": {
         "id": "fDBxoFq1y",
         "parentId": "routeSegmentRoot",
         "segment": "new-folder",
         "isFolder": true
       },
-      {
+      "Y8XZhRgBu": {
         "id": "Y8XZhRgBu",
         "name": "Page",
         "parentId": "routeSegmentRoot",
@@ -57,15 +73,18 @@
         "pageId": "ledftxBo3",
         "isFolder": true
       },
-      {
+      "xkjvEP0i4": {
         "id": "xkjvEP0i4",
         "name": "Page",
         "parentId": "routeSegmentRoot",
         "segment": "page",
         "pageId": "vFyahe1Be",
-        "isFolder": true
+        "isFolder": true,
+        "children": [
+          "P4D2nXWXu"
+        ]
       },
-      {
+      "P4D2nXWXu": {
         "id": "P4D2nXWXu",
         "name": "new-folder-2",
         "parentId": "xkjvEP0i4",
@@ -73,7 +92,7 @@
         "pageId": "d_Cw24r2q",
         "isFolder": false
       },
-      {
+      "HoPQh5JeX": {
         "id": "HoPQh5JeX",
         "name": "Page",
         "parentId": "routeSegmentRoot",
@@ -81,7 +100,7 @@
         "pageId": "h4nNgZqcM",
         "isFolder": false
       }
-    ],
+    },
     "pages": {
       "yStK3noVF": {
         "id": "yStK3noVF",

@@ -90,7 +90,7 @@ const PositionView: FunctionComponent<{
 }> = ({ breakpointId, nodeId }) => {
   const props = useDocumentStore((state) => {
     var node = state.getNodeFromCurrentPage(breakpointId, nodeId)!;
-    console.log("PositionView", breakpointId, nodeId, node);
+    // console.log("PositionView", breakpointId, nodeId, node);
     return {
       position: node.position ?? "relative",
       top: node.top,
